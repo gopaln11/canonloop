@@ -5,6 +5,7 @@ Agents are grouped by domain. A domain can hold more than one agent later. This 
 ```
 agents/
   intake/briefkeeper/       goal, audience, length, monetization
+  prep/contentprep/         sections, plates, voice, music — review before video
   research/researcher/      sourced findings only
   narrative/storywright/    hook, points, one ask
   assembly/assembler/       template and timed scenes

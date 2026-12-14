@@ -18,5 +18,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Canonloop
 
-The living spec is the product. Agents under `agents/<domain>/` each write one section. `agents/pipeline.ts` is the order, not an eighth writer. Do not add a fetch the visitor can aim, and do not shell out to HyperFrames from a route. Render stays a downloaded `index.html`.
+The living spec is the product. Agents under `agents/<domain>/` each write one section. `agents/pipeline.ts` is the order, not an eighth writer. Content prep may record whether a public https book link opened. It does not copy the book into the script. Do not shell out to Kling, ElevenLabs, or HyperFrames from a route. An illustrated story downloads a text brief. A type-led explainer still downloads `index.html`.
 

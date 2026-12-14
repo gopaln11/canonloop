@@ -2,6 +2,7 @@ import { SECTIONS, type Section } from "../types";
 
 const RULES: { pattern: RegExp; sections: Section[] }[] = [
   { pattern: /\b(audience|platform|duration|seconds|tone|monetiz|brief|goal)\b/i, sections: ["brief"] },
+  { pattern: /\b(picture|pictures|plate|plates|voice|audio|section|sections|music)\b/i, sections: ["content"] },
   { pattern: /\b(research|source|sources|fact|facts|claim|evidence|reference|input)\b/i, sections: ["research"] },
   { pattern: /\b(hook|story|beat|script|cta|call to action|logline|narrat|question|tighter|sharper|shorter)\b/i, sections: ["story"] },
   { pattern: /\b(scene|template|pacing|structure|reorder)\b/i, sections: ["structure"] },

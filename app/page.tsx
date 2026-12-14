@@ -4,10 +4,10 @@ import { SiteHeader } from "../components/site-header";
 import Link from "next/link";
 
 const steps = [
-  "File the goal, the inputs, and the references you already trust.",
-  "The bench runs. Each agent writes only its own section of the spec.",
-  "Watch the cut, then read the story, the scenes, and the disclosure.",
-  "Prompt a revision. The prompt is appended to the spec, and locked sections stay put.",
+  "File a goal and a reference. A book URL is enough to start.",
+  "Content prep writes sections, picture and video references, a voice script, and a music cue.",
+  "Review every one of those. Nothing is generated while a decision is still open.",
+  "An illustrated story leaves as a Kling 4.0 brief. A type-led explainer can still render with HyperFrames.",
 ];
 
 export default function HomePage() {
@@ -21,10 +21,9 @@ export default function HomePage() {
             The spec is the cut.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Canonloop is a bench for videos you intend to monetize. You bring inputs and references.
-            Seven agents, each allowed to write one part of the spec, turn that into a story, a scene
-            list, and a HyperFrames composition. Feedback does not disappear into a chat. It is written
-            into the spec, and the next revision starts from there.
+            Canonloop is a bench for videos you intend to monetize. A book link becomes a content page
+            first: sections, plates, a voice, and a music cue. You review that page. Only then does an
+            illustrated story go to Kling 4.0. The prompt and every decision stay on the spec.
           </p>
           <ol className="mt-8 space-y-3">
             {steps.map((step, index) => (

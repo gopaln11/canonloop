@@ -46,5 +46,5 @@ export const houseInput: CreateInput = {
 };
 
 export function buildHouseCut() {
-  return createCut(houseInput, { id: HOUSE_ID, now: HOUSE_AT });
+  return createCut(houseInput, { id: HOUSE_ID, now: HOUSE_AT, release: true });
 }

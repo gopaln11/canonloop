@@ -161,7 +161,8 @@ export function NewCutForm() {
           </button>
         </div>
         <p className="text-sm text-muted-foreground">
-          Paste an excerpt. A URL alone is filed as a pointer, and the researcher will not treat it as evidence.
+          A book URL is enough to start. Content prep writes the sections, picture references, voice, and music. Paste
+          a passage if you have one. A link is not the script.
         </p>
         {references.map((row, index) => (
           <div key={index} className="grid gap-2 border border-border p-3">
@@ -195,7 +196,7 @@ export function NewCutForm() {
                   id={`ref-locator-${index}`}
                   value={row.locator}
                   onChange={(event) => updateReference(index, { locator: event.target.value })}
-                  maxLength={300}
+                  maxLength={800}
                   className="mt-1 h-10"
                   placeholder="YouTube Help, or a URL"
                 />
@@ -218,7 +219,7 @@ export function NewCutForm() {
         </p>
       ) : null}
       <Button type="submit" disabled={busy} size="lg">
-        {busy ? "Writing the spec…" : "Open the spec"}
+        {busy ? "Writing the page…" : "Build the content page"}
       </Button>
     </form>
   );

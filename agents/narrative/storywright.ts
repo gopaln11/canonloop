@@ -55,10 +55,17 @@ export const storywright: AgentDef = {
   run({ spec, prompt }) {
     const history = spec.iterations.map((item) => item.prompt);
     const direction = readDirection(history, prompt);
-    const ranked =
-      spec.revision > 0
-        ? rank(spec.research?.findings ?? [], prompt)
-        : (spec.research?.findings ?? []);
+    const fromPage =
+      spec.content?.form === "illustrated-story"
+        ? spec.content.sections.map((section) => ({
+            id: section.id,
+            claim: section.narration,
+            support: section.sourceNote,
+            confidence: "sourced" as const,
+          }))
+        : null;
+    const pool = fromPage ?? spec.research?.findings ?? [];
+    const ranked = spec.revision > 0 ? rank(pool, prompt) : pool;
     const hookFinding = ranked[0];
     const pointBudget = direction.tighter ? 2 : 3;
     const pointFindings = ranked.slice(1, 1 + pointBudget);

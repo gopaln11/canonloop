@@ -1,5 +1,5 @@
 import { fail } from "../../../../../lib/http";
-import { projectComposition } from "../../../../../lib/projects";
+import { readProject } from "../../../../../lib/projects";
 import { ownerFor, requireViewer } from "../../../../../lib/viewer";
 
 const ID = /^[a-z0-9-]{6,80}$/;
@@ -14,12 +14,13 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   if (revision !== undefined && (!Number.isInteger(revision) || revision < 1)) {
     return fail(400, "That revision is not on the spec.");
   }
-  const html = await projectComposition(ownerFor(identity), id, revision);
-  if (html === null) return fail(404, "That cut is not on the bench.");
-  return new Response(html, {
+  const project = await readProject(ownerFor(identity), id, revision);
+  if (!project) return fail(404, "That cut is not on the bench.");
+  const kling = project.spec.video?.engine === "kling";
+  return new Response(project.compositionHtml, {
     headers: {
       "content-type": "text/plain; charset=utf-8",
-      "content-disposition": 'attachment; filename="index.html"',
+      "content-disposition": `attachment; filename="${kling ? "kling-brief.txt" : "index.html"}"`,
       "cache-control": "private, no-store",
       "x-content-type-options": "nosniff",
     },

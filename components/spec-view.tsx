@@ -20,7 +20,7 @@ export function SpecView({
 }) {
   const platform = platformOf(spec.brief.platform);
   return (
-    <article className="paper px-5 py-6 sm:px-8 sm:py-8">
+    <article className="paper min-w-0 overflow-hidden px-5 py-6 break-words sm:px-8 sm:py-8">
       <p className="font-mono text-[11px] tracking-[0.16em] text-[#8c3a2a] uppercase">
         r{spec.revision} · {spec.status === "locked" ? "Locked" : "In review"}
       </p>
@@ -136,7 +136,7 @@ export function SpecView({
             </ol>
           </>
         ) : (
-          <p>Not written.</p>
+          <p>{spec.stage === "review" ? "Closed until you accept the content page." : "Not written."}</p>
         )}
       </SectionBlock>
 
@@ -166,19 +166,24 @@ export function SpecView({
             </ol>
           </>
         ) : (
-          <p>Not written.</p>
+          <p>{spec.stage === "review" ? "Closed until you accept the content page." : "Not written."}</p>
         )}
       </SectionBlock>
 
       <SectionBlock id="video" title="Video" locked={spec.locks.includes("video")} canWrite={canWrite} onLock={onLock}>
-        {spec.video ? (
+        {spec.video?.engine === "kling" ? (
+          <p>
+            Kling 4.0, {spec.video.shots.length} shots, {spec.video.width}×{spec.video.height}, {spec.video.durationSec}s.
+            The brief is the handoff. This bench does not call Kling.
+          </p>
+        ) : spec.video ? (
           <p>
             HyperFrames composition <span className="font-mono">{spec.video.compositionId}</span>,{" "}
             {spec.video.width}×{spec.video.height}, {spec.video.palette}, {spec.video.durationSec}s. Render command:{" "}
             <span className="font-mono">{spec.video.renderCommand}</span>
           </p>
         ) : (
-          <p>Not written.</p>
+          <p>{spec.stage === "review" ? "Closed until you accept the content page." : "Not written."}</p>
         )}
       </SectionBlock>
 
@@ -204,7 +209,7 @@ export function SpecView({
             ) : null}
           </>
         ) : (
-          <p>Not written.</p>
+          <p>{spec.stage === "review" ? "Closed until you accept the content page." : "Not written."}</p>
         )}
       </SectionBlock>
 

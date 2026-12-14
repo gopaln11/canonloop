@@ -1,5 +1,6 @@
 import { readDirection } from "../direction";
-import type { AgentDef, Beat, Scene } from "../types";
+import { isImageReference } from "../text";
+import type { AgentDef, Beat, Scene, Spec } from "../types";
 
 const TEMPLATES = {
   "faceless-explainer": {
@@ -63,10 +64,11 @@ export const assembler: AgentDef = {
         start: round1(cursor),
         duration,
         purpose: beat.role === "hook" ? "Open on the point." : beat.role === "cta" ? "One ask, then stop." : "Land one sourced point.",
-        visual: template.visual(beat.role),
+        visual: visualFor(spec, template.visual(beat.role), index),
         onScreen: beat.onScreen,
         voiceover: beat.line,
-        audio: AUDIO,
+        audio: audioFor(spec),
+        referenceUrl: plateFor(spec, index),
       };
       cursor += duration;
       return scene;
@@ -110,6 +112,28 @@ function allocate(totalSec: number, count: number): number[] {
   const used = durations.reduce((sum, value) => sum + value, 0);
   durations[durations.length - 1] += total - used;
   return durations.map((value) => value / 10);
+}
+
+function audioFor(spec: Spec): string {
+  if (spec.content?.form !== "illustrated-story") return AUDIO;
+  const music = spec.content.music;
+  if (music.status === "rejected") return "Voice only. Music was rejected.";
+  return `Voice: ${spec.content.voice.tool}. Music: ${music.tool}. ${music.cue}`;
+}
+
+function plateFor(spec: Spec, index: number): string | null {
+  if (spec.content?.form !== "illustrated-story") return null;
+  const plates = spec.content.media.filter(
+    (item) => item.kind === "picture" && item.status === "accepted" && isImageReference(item.locator),
+  );
+  return plates[index % plates.length]?.locator ?? null;
+}
+
+function visualFor(spec: Spec, fallback: string, index: number): string {
+  const url = plateFor(spec, index);
+  if (!url) return fallback;
+  const plate = spec.content?.media.find((item) => item.locator === url);
+  return `Animate the accepted plate in Kling 4.0: ${plate?.title ?? "plate"}.`;
 }
 
 function round1(value: number): number {
