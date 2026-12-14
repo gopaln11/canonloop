@@ -47,7 +47,7 @@ Contracts live in `agents/<domain>/<name>/`. The in-app roster (`/agents`) lists
 
 For a story built from plates, the video stage plays a fifteen-second scratch picture: one accepted plate and the Tamil read. That file is not the finished master. Download `kling-brief.txt` for the motion pass. Do not ask Kling to speak the line. Mix a licensed bed afterwards if you extend it.
 
-The Tamil voice is installed with `scripts/install-tamil-voice.sh`. It downloads Kuyil 20M into `.voices/`, which is not committed.
+The Tamil voice is installed with `scripts/install-tamil-voice.sh`. It downloads Kuyil 20M into `.voices/`, which is not committed. Plate motion uses Depth Anything V2 Small. `scripts/install-motion.sh` puts that model in `.motion/`, which is not committed. Pace, from 0.8 to 1.25, stretches the read and the move together. Kling and Wan 2.2 are later motion tools. They are not called from the studio.
 
 For a type-led explainer, save `index.html` into an empty folder. From that folder, with Node 22 and FFmpeg:
 

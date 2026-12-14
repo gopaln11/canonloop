@@ -210,8 +210,8 @@ export function Workspace({ id }: { id: string }) {
           <div className="space-y-3 border border-border p-3">
             <p className="font-display text-xl">Video is closed</p>
             <p className="text-sm text-muted-foreground">
-              Review the sections, every picture and video, the voice, and the music. Kling 4.0 gets only what you
-              accept. HyperFrames is not the renderer for a plate-driven story.
+              Review the sections, every picture and video, the voice, and the music. The plate then moves in
+              depth. Kling is the later tool for a walk or a flight, and it is not asked to speak.
             </p>
             {project.canWrite ? (
               <Button
@@ -227,7 +227,12 @@ export function Workspace({ id }: { id: string }) {
             ) : null}
           </div>
         ) : kling ? (
-          <ScratchPlayer src={`/api/projects/${id}/preview${query}`} />
+          <ScratchPlayer
+            src={`/api/projects/${id}/preview${query ? `${query}&` : "?"}pace=${project.spec.brief.pace || 1}`}
+            pace={project.spec.brief.pace || 1}
+            canWrite={project.canWrite && !project.historical}
+            onPace={(pace) => onReview({ action: "pace", pace })}
+          />
         ) : (
           <CutPlayer key={`${project.spec.id}-${project.spec.revision}`} spec={project.spec} />
         )}

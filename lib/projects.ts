@@ -1,6 +1,7 @@
 import { specMarkdown } from "../agents/markdown";
 import {
   addMedia,
+  clampPace,
   createCut,
   decideAudio,
   decideMedia,
@@ -11,6 +12,7 @@ import {
   PrepError,
   releaseVideo,
   reopenPrep,
+  setPace,
   localizeTamil,
   repackageIllustrated,
   revise,
@@ -261,7 +263,8 @@ export async function reviewProject(
     | { action: "section"; id: string; narration: string }
     | { action: "add-media"; title: string; locator: string; kind: "picture" | "video"; note: string }
     | { action: "release" }
-    | { action: "rebuild" },
+    | { action: "rebuild" }
+    | { action: "pace"; pace: number },
   now: string,
 ) {
   const current = await owned(owner, id);
@@ -269,6 +272,9 @@ export async function reviewProject(
     if (action.action === "release") {
       const cut = releaseVideo(current, now);
       await save(owner, cut.spec, cut.html, now);
+    } else if (action.action === "pace") {
+      const spec = setPace(current, action.pace);
+      await save(owner, { ...spec, updatedAt: now }, packageBody(spec), now);
     } else if (action.action === "rebuild") {
       const cut = reopenPrep(current, now);
       const noted = await annotateRetrieval(cut.spec);
@@ -396,6 +402,7 @@ function asSpec(value: unknown): Spec {
     brief: {
       ...parsed.brief,
       language: parsed.brief?.language === "ta" || parsed.brief?.language === "en" ? parsed.brief.language : "",
+      pace: clampPace(parsed.brief?.pace),
     },
   };
 }

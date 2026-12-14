@@ -45,6 +45,7 @@ export type Brief = {
   tone: string;
   monetization: string;
   language: LanguageId | "";
+  pace: number;
   constraints: string[];
 };
 

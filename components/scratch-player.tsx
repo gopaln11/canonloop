@@ -2,10 +2,30 @@
 
 import { useEffect, useState } from "react";
 
-export function ScratchPlayer({ src }: { src: string }) {
+export function ScratchPlayer({
+  src,
+  pace,
+  canWrite,
+  onPace,
+}: {
+  src: string;
+  pace: number;
+  canWrite: boolean;
+  onPace: (pace: number) => Promise<void>;
+}) {
+  const [seen, setSeen] = useState(pace);
+  const [draft, setDraft] = useState(pace);
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
   const [readyKey, setReadyKey] = useState("");
+  if (pace !== seen) {
+    setSeen(pace);
+    setDraft(pace);
+  }
+
+  function commit(next: number) {
+    if (next !== pace) void onPace(next);
+  }
 
   useEffect(() => {
     let cancel = false;
@@ -42,10 +62,29 @@ export function ScratchPlayer({ src }: { src: string }) {
     <div className="space-y-2 border border-border p-3">
       <p className="font-display text-xl">Picture and read</p>
       <p className="text-sm text-muted-foreground">
-        Fifteen seconds. Press play to hear the Tamil read on the accepted plate. The voice is Kuyil, a native
-        Tamil speaker, not a formant voice. The picture is still. Kling has not moved it, and the licensed music
-        is not in this listen.
+        The accepted plate moves in depth, so the figures sit in front of the ground. The read is Kuyil. Pace
+        changes the voice and the move together. A walk or a flight is a later tool. Kling is not asked to speak.
       </p>
+      <label className="block text-sm">
+        Pace {draft.toFixed(2)}
+        <span className="mt-1 block text-muted-foreground">
+          {draft < 0.95 ? "Slower" : draft > 1.05 ? "Faster" : "Natural"}
+        </span>
+        <input
+          className="mt-2 w-full"
+          type="range"
+          min={0.8}
+          max={1.25}
+          step={0.05}
+          value={draft}
+          disabled={!canWrite}
+          aria-label="Pace"
+          onChange={(event) => setDraft(Number(event.currentTarget.value))}
+          onPointerUp={(event) => commit(Number(event.currentTarget.value))}
+          onKeyUp={(event) => commit(Number(event.currentTarget.value))}
+          onBlur={(event) => commit(Number(event.currentTarget.value))}
+        />
+      </label>
       {readyKey !== src ? <p className="text-sm text-muted-foreground">Building the picture and the read…</p> : null}
       {url ? (
         <video controls playsInline preload="metadata" className="mt-2 aspect-[9/16] w-full bg-black" src={url} />

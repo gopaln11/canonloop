@@ -1,3 +1,4 @@
+import { toolRecs } from "../catalog";
 import { readDirection } from "../direction";
 import { isImageReference } from "../text";
 import { platformOf, type AgentDef, type Shot, type Spec } from "../types";
@@ -13,30 +14,8 @@ export const videomaker: AgentDef = {
     "Do not call Kling, a music library, or a speech model other than the selected voice profile.",
     "Do not embed a picture, a voice, or a bed the review did not accept.",
   ],
-  job: "After review, writes the generation plan. An illustrated story goes to Kling as silent picture of the accepted plate. The Tamil read is Kuyil, laid on afterwards. A type-led explainer still gets a HyperFrames file.",
-  tools: [
-    {
-      name: "Kling, picture only",
-      phase: "now",
-      purpose:
-        "Image-to-video of the accepted plate. Do not ask Kling to speak Tamil. Its own speech list is Chinese, English, Japanese, Korean, and Spanish. A 2026 listen found its Tamil voice changes between shots, and Seedance garbled Tamil words.",
-      monetization: "Use it for motion of plates you have the right to animate. Do not monetize its generated music.",
-    },
-    {
-      name: "Kuyil",
-      phase: "now",
-      purpose:
-        "Speaks the Tamil script with the male IndicTTS voice. The studio plays that read on the scratch picture. English explainers still use eSpeak.",
-      monetization:
-        "CC BY 4.0. Credit Zhagaram Labs and IIT Madras IndicTTS. No patent royalty. Indic Parler-TTS is the next Tamil voice when a GPU is free. It is Apache-2.0 and can do a narration emotion. IndicF5 and Meta MMS Tamil are not for a monetized video: their base weights are non-commercial.",
-    },
-    {
-      name: "HyperFrames",
-      phase: "now",
-      purpose: "Type-led explainers only. One HTML file, paused GSAP timeline, rendered locally with npx hyperframes render. Not used for a story built from plates.",
-      monetization: "You own that master. It is the wrong tool once the picture has to move.",
-    },
-  ],
+  job: "After review, writes the generation plan. The studio moves the accepted plate in depth and lays the Tamil read on it. Kling or Wan is the later tool when the figures themselves have to act. A type-led explainer still gets a HyperFrames file.",
+  tools: toolRecs(["plate-depth", "kuyil", "kling-motion", "wan", "hyperframes"]),
   run({ spec, prompt }) {
     const platform = platformOf(spec.brief.platform);
     const history = spec.iterations.map((item) => item.prompt);

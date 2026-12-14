@@ -46,6 +46,7 @@ export function SpecView({
           <Item term="Platform" value={`${platform.label} · ${platform.aspect}`} />
           <Item term="Length" value={`${spec.brief.durationSec}s`} />
           <Item term="Language" value={spec.brief.language === "ta" ? "Tamil" : "English"} />
+          <Item term="Pace" value={spec.brief.pace === 1 ? "Natural" : spec.brief.pace.toFixed(2)} />
           <Item term="Tone" value={spec.brief.tone} />
         </dl>
         <p className="mt-4 text-sm">

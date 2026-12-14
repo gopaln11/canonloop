@@ -46,9 +46,9 @@ export const storywright: AgentDef = {
       monetization: "The first line has to be the point. A greeting in the opening seconds is watch time you do not get paid for.",
     },
     {
-      name: "HyperFrames style-sampling",
+      name: "Series shape",
       phase: "next",
-      purpose: "When a series has a proven shape, read /style-sampling and keep that shape across episodes. This agent still only writes the story.",
+      purpose: "When a series has a proven shape, keep that shape across episodes. This agent still only writes the story. A plate story takes its beats from the reviewed sections.",
       monetization: "A repeatable series is what turns one video into ad revenue and, later, a brand deal. Style lives in the template, not in a new gimmick each week.",
     },
   ],
