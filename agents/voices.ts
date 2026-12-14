@@ -3,26 +3,28 @@ export type VoiceProfile = {
   name: string;
   language: "en" | "ta";
   languageLabel: string;
-  espeak: string;
-  speed: string;
+  engine: "kuyil" | "espeak";
+  espeak?: string;
+  speed?: string;
+  kuyilVoice?: "male" | "female";
   speaker: string;
   license: string;
   note: string;
-  patentFree: true;
+  patentFree: boolean;
 };
 
 export const VOICE_PROFILES: readonly VoiceProfile[] = [
   {
-    id: "espeak-ta",
-    name: "eSpeak NG Tamil",
+    id: "kuyil-ta",
+    name: "Kuyil Tamil, male",
     language: "ta",
     languageLabel: "Tamil",
-    espeak: "ta",
-    speed: "118",
-    speaker: "One narrator. Male formant voice, voice name ta.",
+    engine: "kuyil",
+    kuyilVoice: "male",
+    speaker: "One narrator. The male speaker from the IIT Madras IndicTTS Tamil recordings. Literary read, not a formant voice.",
     license:
-      "GPL-3.0 engine. Formant synthesis, not a cloned speaker. No patent royalty and no per-minute fee. The spoken file can go in a video you monetize.",
-    note: "This is the patent-free Tamil read. It is plain on purpose. Do not swap in a commercial neural voice for this cut.",
+      "CC BY 4.0. Credit Zhagaram Labs and IIT Madras IndicTTS. No patent royalty. These are two real speakers. Do not present the read as their own speech.",
+    note: "Native Tamil, trained only on Tamil. eSpeak is not used. The picture does not speak this line.",
     patentFree: true,
   },
   {
@@ -30,12 +32,13 @@ export const VOICE_PROFILES: readonly VoiceProfile[] = [
     name: "eSpeak NG English",
     language: "en",
     languageLabel: "English",
+    engine: "espeak",
     espeak: "en-us",
     speed: "148",
     speaker: "One narrator. Male formant voice, voice name en-us.",
     license:
-      "GPL-3.0 engine. Formant synthesis, not a cloned speaker. No patent royalty and no per-minute fee. The spoken file can go in a video you monetize.",
-    note: "Patent-free English read for a type-led explainer or an English draft.",
+      "GPL-3.0 engine. Formant synthesis, not a cloned speaker. No patent royalty and no per-minute fee.",
+    note: "English only. It is the wrong voice for Tamil.",
     patentFree: true,
   },
 ];

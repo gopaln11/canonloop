@@ -68,10 +68,11 @@ export const contentprep: AgentDef = {
       monetization: "A plate you cannot name a license for does not go into a monetized video. The review rejects it.",
     },
     {
-      name: "ElevenLabs",
+      name: "Gemini",
       phase: "next",
-      purpose: "Reads the accepted script. Tamil is not in Kling’s own speech list, so the narration is recorded here and handed to Kling as a voice reference.",
-      monetization: "A commercial voice plan is what you can monetize. A preview voice is not.",
+      purpose:
+        "Writes the next Tamil lines from the reference. Prompt in Tamil, and ask for spoken literary Tamil, not a translation of an English outline. Claude is the edit pass after that draft.",
+      monetization: "A template cannot carry a monetized series. The model is wired when a key is present. This opening was written for the read, not fetched from the linked file.",
     },
   ],
   run({ spec, prompt }) {
@@ -93,8 +94,11 @@ export function needsTamil(spec: Spec): boolean {
   const blob = `${spec.title}\n${spec.brief.goal}\n${spec.content.workTitle}`;
   const vikram = spec.brief.language === "ta" || /vikram|kathaigal|vetal|baital|வேதாள/i.test(blob);
   if (!vikram) return false;
-  if (!/[\u0B80-\u0BFF]/.test(spec.content.voice.script)) return true;
-  return spec.brief.language === "ta" && !/[\u0B80-\u0BFF]/.test(spec.content.retrieval);
+  return !(
+    spec.content.voice.profileId === "kuyil-ta" &&
+    spec.content.sections.some((section) => section.id === "sec-riddle") &&
+    /[\u0B80-\u0BFF]/.test(spec.content.voice.script)
+  );
 }
 
 function keepFetchNote(existing: string, told: string): string {
@@ -222,70 +226,43 @@ function vikramPage(spec: Spec): ContentPage {
   ];
   return {
     form: "illustrated-story",
-    workTitle: tamil ? "விக்கிரமாதித்தனும் வேதாளமும்" : "Vikramaditya and the Vetala",
+    workTitle: tamil ? "மதுமாவதியும் மூன்று மாப்பிள்ளைகளும்" : "Vikramaditya and the Vetala",
     retrieval: tamil
-      ? "இணைத்த கோப்பு நகலெடுக்கப்படவில்லை. கீழே இருப்பது வேதாளக் கதைகளின் பொதுச் சட்டகம். அந்தப் பதிவிலிருந்து எடுக்கப்படவில்லை."
+      ? "இணைத்த கோப்பு நகலெடுக்கப்படவில்லை. இணையத்தில் மீண்டும் வரும் கதை, மதுமாவதியும் மூன்று மாப்பிள்ளைகளும். இது அந்தப் புதிரின் தொடக்கம்."
       : "The linked file was not copied into this page. What follows is the public frame of the twenty-five Vetala tales, which is the story these books are known for.",
     chosenStory: tamil
-      ? "அரசர், பிணம், மரத்துக்குத் திரும்பும் புதிர்."
+      ? "மதுமாவதி, பாம்புக்கடி, மூன்று வாக்குறுதி."
       : "The frame: the king, the corpse, and the riddle that sends the spirit back.",
     why: tamil
-      ? "தமிழ் தொகுப்புகள் இந்தச் சட்டகக் கதையாலேயே அறியப்படுகின்றன. உள்ளே உள்ள கதைகளை அடுத்த பகுதியாகச் சொல்லலாம்."
+      ? "வேதாளக் கதைகளில் மக்கள் மீண்டும் சொல்லும் புதிர் இது. பதிலை அடுத்த நீட்டலில் சொல்லலாம்."
       : "The Tamil collections are known by this frame. Inner tales can be later episodes once you name the one you want.",
     sections,
     media: [...media, ...imageInputs(spec)],
     voice: voicePlan(sections, tamil ? "ta" : "en"),
     music: musicPlan("Night walk. Low strings, a soft drum, no lyrics."),
-    openQuestions: [
-      "Confirm this short is the frame, not one of the inner riddles.",
-      "Accept or reject every plate, the empty video slot, the voice, and the music before generation.",
-    ],
+    openQuestions: tamil
+      ? [
+          "This is the opening of the three-suitor riddle, fifteen seconds. The answer stays out until you extend it.",
+          "Accept or reject every plate, the voice, and the music before a longer cut.",
+        ]
+      : [
+          "Confirm this short is the frame, not one of the inner riddles.",
+          "Accept or reject every plate, the empty video slot, the voice, and the music before generation.",
+        ],
     reviewed: false,
   };
 }
 
 function tamilSections(): ContentSection[] {
-  const sourceNote = "வேதாளக் கதைகளின் பொதுச் சட்டகம். இணைத்த கோப்பிலிருந்து எடுக்கப்படவில்லை.";
   return [
     {
-      id: "sec-errand",
-      heading: "பணி",
+      id: "sec-riddle",
+      heading: "புதிர்",
       narration:
-        "அரசர் விக்கிரமாதித்தன் இரவில் சுடுகாட்டுக்குள் நடக்கிறார். மரத்தில் தொங்கும் பிணத்தைக் கொண்டு வர வேண்டும்.",
-      motion: "Slow push in. One figure walks toward a tree in a dark ground. Keep the accepted plate’s drawing. Do not invent a new face.",
-      sourceNote,
-    },
-    {
-      id: "sec-spirit",
-      heading: "பிணம் பேசுகிறது",
-      narration:
-        "அந்த உடல் வெறுமையாக இல்லை. இறந்த உடலில் இருக்கும் வேதாளம், அரசர் அதைத் தூக்க விட்டு, ஒரு கதையைத் தொடங்குகிறது.",
-      motion: "The carried figure shifts once. The king keeps walking. No cut to a new character.",
-      sourceNote,
-    },
-    {
-      id: "sec-rule",
-      heading: "விதி",
-      narration:
-        "ஒவ்வொரு கதையும் ஒரு புதிரில் முடிகிறது. விடை தெரிந்தும் அரசர் பேசாவிட்டால் தலை வெடிக்கும். பதில் சொன்னால் வேதாளம் மரத்துக்குத் திரும்பிப் பறக்கும்.",
-      motion: "Hold on the two figures. A small motion of the spirit leaving upward, then stop.",
-      sourceNote,
-    },
-    {
-      id: "sec-nights",
-      heading: "இருபத்து நான்கு முறை",
-      narration:
-        "அவர் பதில் சொல்கிறார். ஆவி தப்பித்துவிடுகிறது. நடை மீண்டும் தொடங்குகிறது. புத்தகத்தின் வடிவம் இதுவே. ஒரு கதை, ஒரு தீர்ப்பு, பிறகு வழி.",
-      motion: "Repeat the walk with a slightly wider frame. Same plate, same king, no new costume.",
-      sourceNote,
-    },
-    {
-      id: "sec-warning",
-      heading: "எச்சரிக்கை",
-      narration:
-        "கடைசிப் புதிருக்கு அவர் பொய்யான பதிலைச் சொல்ல மாட்டார். தன்னை அனுப்பியவன் தன் உயிரை எடுக்க நினைப்பதாக வேதாளம் எச்சரிக்கிறது.",
-      motion: "The spirit settles. The king stops. End on that stillness. No triumph pose.",
-      sourceNote,
+        "வேதாளம் அரசரிடம் ஒரு புதிரைக் கேட்டது. மதுமாவதி என்ற பெண்ணுக்கு மூன்று மாப்பிள்ளை. பாம்பு கடித்து இறந்தாள். ஒருவன் எலும்பைக் காத்தான். ஒருவன் சாம்பலருகே தங்கினான். ஒருவன் மந்திரம் சொல்லி உயிர் கொடுத்தான். அரசே, அவள் யாருக்கு மனைவி?",
+      motion:
+        "Hold on the accepted plate of the king and the spirit. A slight sway, then stillness. Do not invent a new face. The picture does not speak. The Tamil read is separate.",
+      sourceNote: "பொதுவுடைமையான பைத்தால் கதை. இணைத்த கோப்பிலிருந்து எடுக்கப்படவில்லை.",
     },
   ];
 }

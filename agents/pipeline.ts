@@ -74,6 +74,9 @@ export function createCut(
     summaries.push({ agentId: agent.id, summary: result.summary });
     ran.push(agent.id);
   }
+  if (spec.brief.language === "ta" && spec.content?.sections.some((section) => section.id === "sec-riddle")) {
+    spec = { ...spec, brief: { ...spec.brief, durationSec: 15 } };
+  }
   if (opts.release && spec.content) {
     spec = {
       ...spec,
@@ -311,12 +314,16 @@ export function releaseVideo(spec: Spec, now: string): { spec: Spec; html: strin
 export function localizeTamil(spec: Spec, now: string): { spec: Spec; html: string } | null {
   const content = retellInTamil(spec);
   if (!content) return null;
-  let next: Spec = { ...spec, brief: { ...spec.brief, language: "ta" }, content };
+  let next: Spec = {
+    ...spec,
+    brief: { ...spec.brief, language: "ta", durationSec: 15 },
+    content,
+  };
   const summaries: { agentId: string; summary: string }[] = [];
   const ran = ["contentprep"];
   summaries.push({
     agentId: "contentprep",
-    summary: "Told the frame in Tamil and selected the patent-free Tamil voice.",
+    summary: "Opened the three-suitor riddle in Tamil, fifteen seconds, with the Kuyil male voice.",
   });
   if (next.stage === "video") {
     for (const agent of VIDEO_BENCH) {
@@ -339,7 +346,7 @@ export function localizeTamil(spec: Spec, now: string): { spec: Spec; html: stri
         at: now,
         kind: "feedback",
         prompt:
-          "Language is Tamil. Sections, the voice script, and the read use eSpeak NG Tamil, which is patent-free.",
+          "Rebuilt from the reference as a fifteen-second Tamil opening of the three-suitor riddle. The read is Kuyil, a native Tamil voice.",
         agentIds: ran,
         reopened: next.stage === "video" ? ["content", "story", "structure", "video", "packaging"] : ["content"],
         skippedLocks: [],
