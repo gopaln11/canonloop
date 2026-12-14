@@ -1,0 +1,39 @@
+import type { DomainId } from "./types";
+
+export const domains: { id: DomainId; label: string; line: string }[] = [
+  {
+    id: "intake",
+    label: "Intake",
+    line: "The goal, the audience, and the material you already trust.",
+  },
+  {
+    id: "research",
+    label: "Research",
+    line: "Claims that can be traced to an input or a pasted excerpt.",
+  },
+  {
+    id: "narrative",
+    label: "Narrative",
+    line: "The hook, the points, and one ask.",
+  },
+  {
+    id: "assembly",
+    label: "Assembly",
+    line: "A template turns beats into timed scenes.",
+  },
+  {
+    id: "production",
+    label: "Production",
+    line: "A HyperFrames composition you can render to MP4.",
+  },
+  {
+    id: "packaging",
+    label: "Packaging",
+    line: "Titles, chapters, the thumbnail, and the disclosure.",
+  },
+  {
+    id: "revision",
+    label: "Revision",
+    line: "A prompt reopens only the sections it names. The prompt stays on the spec.",
+  },
+];

@@ -1,0 +1,82 @@
+import Link from "next/link";
+import { domains } from "../../agents/domains";
+import { roster } from "../../agents/pipeline";
+import { SiteHeader } from "../../components/site-header";
+
+export default function AgentsPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+        <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Domains</p>
+        <h1 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">Seven agents, one section each.</h1>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          Canonloop starts with a small bench. Each agent reads the spec and may write only the sections
+          named on its card. Adding a tool later does not widen that write list. The runner today is
+          deterministic, so a cut can be revised with no model key. The “next” tools are what to wire when
+          that agent is ready to mature.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3 text-sm">
+          {domains.map((domain) => (
+            <Link key={domain.id} href={`#${domain.id}`} className="text-primary">
+              {domain.label}
+            </Link>
+          ))}
+        </div>
+        <div className="mt-10 space-y-12">
+          {domains.map((domain) => (
+            <section key={domain.id} id={domain.id}>
+              <h2 className="font-display text-3xl">{domain.label}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{domain.line}</p>
+              <div className="mt-4 space-y-6">
+                {roster
+                  .filter((agent) => agent.domain === domain.id)
+                  .map((agent) => (
+                    <article key={agent.id} id={agent.id} className="border border-border bg-card px-4 py-4">
+                      <h3 className="font-display text-2xl">{agent.name}</h3>
+                      <p className="mt-2 text-sm leading-relaxed">{agent.job}</p>
+                      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+                        <div>
+                          <dt className="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">Reads</dt>
+                          <dd className="mt-1">{agent.reads.join(", ")}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">Writes</dt>
+                          <dd className="mt-1">{agent.writes.join(", ")}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">Must not</dt>
+                          <dd className="mt-1">{agent.mustNot[0]}</dd>
+                        </div>
+                      </dl>
+                      <ul className="mt-4 space-y-3">
+                        {agent.tools.map((tool) => (
+                          <li key={tool.name} className="border-t border-border pt-3 text-sm">
+                            <p>
+                              <span className="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">
+                                {tool.phase}
+                              </span>{" "}
+                              <span className="font-medium">{tool.name}</span>
+                            </p>
+                            <p className="mt-1 text-muted-foreground">{tool.purpose}</p>
+                            <p className="mt-1">{tool.monetization}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <p className="mt-12 text-sm text-muted-foreground">
+          Video output is a HyperFrames HTML composition.{" "}
+          <a className="text-primary" href="https://github.com/heygen-com/hyperframes">
+            heygen-com/hyperframes
+          </a>{" "}
+          renders it to MP4. The studio does not call the renderer.
+        </p>
+      </main>
+    </>
+  );
+}
