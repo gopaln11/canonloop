@@ -7,6 +7,7 @@ export function specMarkdown(spec: Spec): string {
     `id: ${spec.id}`,
     `revision: ${spec.revision}`,
     `status: ${spec.status}`,
+    `stage: ${spec.stage ?? "review"}`,
     "---",
     "",
     `# ${spec.title}`,
@@ -46,6 +47,57 @@ export function specMarkdown(spec: Spec): string {
           "",
         ])
       : ["None filed.", ""]),
+    "## Content",
+    "",
+    ...(spec.content
+      ? [
+          spec.content.workTitle,
+          "",
+          spec.content.retrieval,
+          "",
+          spec.content.chosenStory,
+          "",
+          spec.content.why,
+          "",
+          "### Sections",
+          "",
+          ...spec.content.sections.flatMap((section) => [
+            `#### ${section.heading}`,
+            "",
+            section.narration,
+            "",
+            `Motion: ${section.motion}`,
+            "",
+            section.sourceNote,
+            "",
+          ]),
+          "### Pictures and video",
+          "",
+          ...spec.content.media.flatMap((item) => [
+            `- ${item.status} · ${item.kind} · ${item.origin} · ${item.title}`,
+            item.locator ? `  - ${item.locator}` : "  - No link yet.",
+            `  - ${item.license}`,
+            `  - ${item.note}`,
+            "",
+          ]),
+          "### Voice",
+          "",
+          `${spec.content.voice.status}. ${spec.content.voice.tool}. ${spec.content.voice.language}`,
+          "",
+          spec.content.voice.script,
+          "",
+          spec.content.voice.note,
+          "",
+          "### Music",
+          "",
+          `${spec.content.music.status}. ${spec.content.music.tool}. ${spec.content.music.mood}`,
+          "",
+          spec.content.music.cue,
+          "",
+          spec.content.music.license,
+          "",
+        ]
+      : ["Not written.", ""]),
     "## Research",
     "",
   ];
@@ -65,7 +117,7 @@ export function specMarkdown(spec: Spec): string {
     lines.push("");
   }
   lines.push("## Story", "");
-  if (!spec.story) lines.push("Not written.", "");
+  if (!spec.story) lines.push(spec.stage === "review" ? "Closed until the content page is accepted." : "Not written.", "");
   else {
     lines.push(spec.story.logline, "");
     for (const beat of spec.story.beats) {
@@ -92,8 +144,28 @@ export function specMarkdown(spec: Spec): string {
     }
   }
   lines.push("## Video", "");
-  if (!spec.video) lines.push("Not written.", "");
-  else {
+  if (!spec.video) lines.push(spec.stage === "review" ? "Closed until the content page is accepted." : "Not written.", "");
+  else if (spec.video.engine === "kling") {
+    lines.push(
+      `Kling 4.0. ${spec.video.width}×${spec.video.height}, ${spec.video.durationSec}s.`,
+      "",
+      spec.video.renderCommand,
+      "",
+    );
+    for (const shot of spec.video.shots) {
+      lines.push(
+        `### ${shot.id} · ${shot.seconds}s · ${shot.heading}`,
+        "",
+        shot.narration,
+        "",
+        shot.plateTitle ? `Plate: ${shot.plateTitle}` : "Plate: none accepted.",
+        shot.plateUrl ?? "No reference URL.",
+        "",
+        shot.motion,
+        "",
+      );
+    }
+  } else {
     lines.push(
       `${spec.video.width}×${spec.video.height}, ${spec.video.fps}fps, ${spec.video.durationSec}s, ${spec.video.palette}.`,
       "",

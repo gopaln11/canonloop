@@ -1,11 +1,11 @@
 import { clip, keywords, paidPlacement, stamp } from "../text";
-import { platformOf, type AgentDef, type Packaging } from "../types";
+import { platformOf, type AgentDef, type Packaging, type Spec } from "../types";
 
 export const packager: AgentDef = {
   id: "packager",
   name: "Packager",
   domain: "packaging",
-  reads: ["brief", "story", "structure", "video"],
+  reads: ["brief", "story", "structure", "video", "content"],
   writes: ["packaging"],
   mustNot: [
     "Do not change the story or the scenes.",
@@ -28,6 +28,9 @@ export const packager: AgentDef = {
     },
   ],
   run({ spec }) {
+    if (spec.content?.form === "illustrated-story" && spec.video?.engine === "kling") {
+      return illustratedPackage(spec);
+    }
     const platform = platformOf(spec.brief.platform);
     const hook = spec.story?.beats.find((beat) => beat.role === "hook");
     const point = spec.story?.beats.find((beat) => beat.role === "point");
@@ -70,6 +73,51 @@ export const packager: AgentDef = {
     };
   },
 };
+
+function illustratedPackage(spec: Spec): { summary: string; packaging: Packaging } {
+  const content = spec.content;
+  const platform = platformOf(spec.brief.platform);
+  const work = content?.workTitle || spec.title;
+  const first = content?.sections[0];
+  const titles = unique([
+    clip(work, 70),
+    clip(first ? `${work}: ${first.heading}` : spec.title, 70),
+    clip(spec.brief.audience ? `${work}, for ${spec.brief.audience}` : work, 70),
+  ]);
+  const chapters = (content?.sections ?? []).map((section, index) => {
+    const seconds = spec.structure?.scenes[index]?.start ?? 0;
+    return { at: stamp(seconds), seconds, label: section.heading };
+  });
+  const disclosure = disclosureLine(spec.brief.monetization);
+  const music =
+    content?.music.status === "rejected"
+      ? "No music bed."
+      : `Music: ${content?.music.tool ?? "a licensed library"}.`;
+  const description = [
+    content?.chosenStory || spec.brief.goal,
+    "",
+    chapters.map((chapter) => `${chapter.at} ${chapter.label}`).join("\n"),
+    "",
+    `Voice: ${content?.voice.tool ?? "the accepted read"}. ${music}`,
+    "",
+    disclosure,
+  ].join("\n");
+  const hashtags = keywords(work).slice(0, 3).map((word) => `#${word}`);
+  return {
+    summary: `${titles.length} titles for ${work}.`,
+    packaging: {
+      titles,
+      description,
+      chapters,
+      thumbnailBrief: `The accepted plate, with the title “${work}”. No extra type card. ${platform.label}.`,
+      hashtags,
+      sponsorSlot: paidPlacement(spec.brief.monetization).sponsor
+        ? "After the last section, before the end. Speak the disclosure."
+        : null,
+      disclosure,
+    },
+  };
+}
 
 function thirdTitle(monetization: string, audience: string): string {
   const paid = paidPlacement(monetization);

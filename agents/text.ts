@@ -101,6 +101,17 @@ export function paidPlacement(text: string): { affiliate: boolean; sponsor: bool
   };
 }
 
+export function isImageReference(locator: string): boolean {
+  if (!locator.startsWith("https://")) return false;
+  try {
+    const url = new URL(locator);
+    if (url.hostname === "commons.wikimedia.org" || url.hostname.endsWith(".wikimedia.org")) return true;
+    return /\.(png|jpe?g|gif|webp)$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 export function stamp(seconds: number): string {
   const whole = Math.max(0, Math.floor(seconds));
   const minutes = Math.floor(whole / 60);

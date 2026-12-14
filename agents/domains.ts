@@ -7,6 +7,11 @@ export const domains: { id: DomainId; label: string; line: string }[] = [
     line: "The goal, the audience, and the material you already trust.",
   },
   {
+    id: "prep",
+    label: "Content prep",
+    line: "Sections, pictures, voice, and music. Nothing is generated until you review them.",
+  },
+  {
     id: "research",
     label: "Research",
     line: "Claims that can be traced to an input or a pasted excerpt.",

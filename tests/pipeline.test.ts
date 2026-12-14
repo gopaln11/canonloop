@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { keepWrites, revise } from "../agents/pipeline";
+import { decideAudio, decideMedia, keepWrites, releaseVideo, revise } from "../agents/pipeline";
 import { researcher } from "../agents/research/researcher";
 import { buildHouseCut, HOUSE_AT, houseInput } from "../agents/sample";
 import { createCut } from "../agents/pipeline";
@@ -26,17 +26,47 @@ test("the house cut only claims what was filed", () => {
   assert.equal(Math.round(sum * 10), spec.brief.durationSec * 10);
 });
 
-test("a url without an excerpt is a gap, not a finding", () => {
-  const { spec } = createCut(
+test("a url without an excerpt is not the script", () => {
+  const { spec, html } = createCut(
     {
       ...houseInput,
       references: [{ title: "Bare link", kind: "url", locator: "https://example.com/watch", excerpt: "" }],
     },
     { id: "bare-link", now: HOUSE_AT },
   );
-  const claims = (spec.research?.findings ?? []).map((finding) => finding.claim).join("\n");
-  assert.equal(claims.includes("example.com"), false);
-  assert.ok((spec.research?.gaps ?? []).some((gap) => gap.includes("Bare link")));
+  assert.equal(spec.stage, "review");
+  assert.equal(spec.story, null);
+  assert.equal(html, "");
+  const narrations = (spec.content?.sections ?? []).map((section) => section.narration).join("\n");
+  assert.equal(narrations.includes("example.com"), false);
+  assert.match(spec.content?.retrieval ?? "", /Bare link/);
+});
+
+test("a book url pasted into the excerpt is a pointer, not the script", () => {
+  const { spec } = createCut(
+    {
+      title: "vikramathithan kathaigal",
+      goal: "Tell the famous story.",
+      audience: "Kids",
+      platform: "youtube-short",
+      durationSec: 30,
+      tone: "Clear.",
+      monetization: "",
+      inputs: [],
+      references: [
+        {
+          title: "Book",
+          kind: "url",
+          locator: "URL",
+          excerpt: "https://www.scribd.com/document/658933187/example",
+        },
+      ],
+    },
+    { id: "excerpt-url", now: HOUSE_AT },
+  );
+  const narrations = (spec.content?.sections ?? []).map((section) => section.narration).join("\n");
+  assert.equal(narrations.includes("scribd.com"), false);
+  assert.ok(spec.content?.media.some((item) => item.locator.includes("scribd.com")));
 });
 
 test("user text is escaped in the composition", () => {
@@ -46,7 +76,7 @@ test("user text is escaped in the composition", () => {
       inputs: [{ label: "Hostile", body: "Before <script>alert(1)</script> the line ends." }],
       references: [],
     },
-    { id: "hostile", now: HOUSE_AT },
+    { id: "hostile", now: HOUSE_AT, release: true },
   );
   assert.equal(html.includes("<script>alert"), false);
   assert.ok(html.includes("&lt;script&gt;"));
@@ -98,11 +128,68 @@ test("saying no affiliate does not write an affiliate disclosure", () => {
       monetization: "Sell the lamp. No affiliate. No sponsor.",
       platform: "product-demo",
     },
-    { id: "lamp", now: HOUSE_AT },
+    { id: "lamp", now: HOUSE_AT, release: true },
   );
   assert.match(lamp.spec.packaging?.disclosure ?? "", /No paid placement/);
   assert.equal(lamp.spec.packaging?.sponsorSlot, null);
   assert.doesNotMatch(lamp.spec.story?.beats.at(-1)?.line ?? "", /link sits/i);
+});
+
+test("a book page is reviewed before Kling, and a rejected plate stays out", () => {
+  const draft = createCut(
+    {
+      title: "vikramathithan kathaigal",
+      goal: "Create a short from the most famous of the stories.",
+      audience: "Kids, adults, seniors",
+      platform: "youtube-short",
+      durationSec: 45,
+      tone: "Clear.",
+      monetization: "",
+      inputs: [],
+      references: [
+        {
+          title: "vikramathithan kathaigal",
+          kind: "url",
+          locator: "https://www.scribd.com/document/658933187/example",
+          excerpt: "",
+        },
+      ],
+    },
+    { id: "vikram", now: HOUSE_AT },
+  );
+  assert.equal(draft.spec.stage, "review");
+  assert.equal(draft.spec.story, null);
+  assert.equal(draft.html, "");
+  assert.ok((draft.spec.content?.sections.length ?? 0) >= 4);
+  assert.equal(draft.spec.content?.voice.status, "proposed");
+  assert.equal(draft.spec.content?.music.status, "proposed");
+  assert.ok(draft.spec.content?.media.some((item) => item.origin === "open-web" && item.kind === "picture"));
+  assert.throws(() => releaseVideo(draft.spec, HOUSE_AT), /Accept or reject/);
+
+  let spec = draft.spec;
+  for (const item of spec.content?.media ?? []) {
+    const usable =
+      (item.kind === "picture" && item.locator.includes("wikimedia.org")) ||
+      (item.kind === "video" && item.locator.startsWith("https://"));
+    const status = item.id === "pic-frontispiece" || !usable ? "rejected" : "accepted";
+    spec = decideMedia(spec, item.id, status);
+  }
+  spec = decideAudio(spec, "music", "accepted");
+  spec = decideAudio(spec, "voice", "rejected");
+  assert.throws(() => releaseVideo(spec, HOUSE_AT), /voice/);
+  spec = decideAudio(spec, "voice", "accepted");
+  const released = releaseVideo(spec, "2026-12-14T00:00:00.000Z");
+  assert.equal(released.spec.stage, "video");
+  assert.equal(released.spec.video?.engine, "kling");
+  assert.doesNotMatch(released.spec.story?.beats[0]?.line ?? "", /scribd|https?:\/\//i);
+  assert.match(released.html, /Kling 4\.0/);
+  assert.match(released.html, /ElevenLabs/);
+  assert.match(released.html, /Epidemic Sound/);
+  assert.equal(released.html.includes("frontispiece"), false);
+  assert.equal(released.html.includes("scribd.com"), false);
+  assert.match(released.html, /Title: Vikramaditya and the Vetala/);
+  assert.doesNotMatch(released.spec.packaging?.thumbnailBrief ?? "", /Big type/);
+  assert.match(released.spec.packaging?.titles[0] ?? "", /Vikramaditya/);
 });
 
 test("a writer cannot keep a section it does not own", () => {

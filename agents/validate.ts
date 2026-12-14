@@ -1,4 +1,11 @@
-import { PLATFORMS, type CreateInput, type PlatformId, type ReferenceItem, type Section } from "./types";
+import {
+  PLATFORMS,
+  type CreateInput,
+  type MediaStatus,
+  type PlatformId,
+  type ReferenceItem,
+  type Section,
+} from "./types";
 import { SECTIONS } from "./types";
 
 const PLATFORM_IDS = new Set<string>(PLATFORMS.map((item) => item.id));
@@ -24,8 +31,9 @@ export function parseCreate(body: unknown): { ok: true; value: CreateInput } | {
   const references = parseReferences(record.references);
   if (!references.ok) return references;
   const sourced =
-    inputs.value.some((item) => item.body) || references.value.some((item) => item.excerpt);
-  if (!sourced) return { ok: false, error: "File at least one input or a reference excerpt." };
+    inputs.value.some((item) => item.body) ||
+    references.value.some((item) => item.excerpt || item.locator);
+  if (!sourced) return { ok: false, error: "File a book URL, a pasted passage, or an input." };
   return {
     ok: true,
     value: {
@@ -144,11 +152,61 @@ function parseReferences(value: unknown):
     references.push({
       title: stringField(record.title, 120),
       kind: kind as ReferenceItem["kind"],
-      locator: stringField(record.locator, 300),
+      locator: stringField(record.locator, 800),
       excerpt: stringField(record.excerpt, 2000),
     });
   }
   return { ok: true, value: references.filter((item) => item.excerpt || item.locator) };
+}
+
+const STATUSES = new Set<MediaStatus>(["proposed", "accepted", "rejected"]);
+
+export function parseReview(
+  body: unknown,
+):
+  | { ok: true; action: "media"; id: string; status: MediaStatus }
+  | { ok: true; action: "audio"; track: "voice" | "music"; status: MediaStatus }
+  | { ok: true; action: "section"; id: string; narration: string }
+  | { ok: true; action: "add-media"; title: string; locator: string; kind: "picture" | "video"; note: string }
+  | { ok: true; action: "release" }
+  | { ok: true; action: "rebuild" }
+  | { ok: false; error: string } {
+  if (!body || typeof body !== "object") return { ok: false, error: "Nothing to review." };
+  const record = body as Record<string, unknown>;
+  if (record.action === "release") return { ok: true, action: "release" };
+  if (record.action === "rebuild") return { ok: true, action: "rebuild" };
+  if (record.action === "media" || record.action === "audio") {
+    if (typeof record.status !== "string" || !STATUSES.has(record.status as MediaStatus)) {
+      return { ok: false, error: "Accept or reject it." };
+    }
+    const status = record.status as MediaStatus;
+    if (record.action === "audio") {
+      if (record.track !== "voice" && record.track !== "music") return { ok: false, error: "Name the voice or the music." };
+      return { ok: true, action: "audio", track: record.track, status };
+    }
+    const id = stringField(record.id, 80);
+    if (!id) return { ok: false, error: "Name the reference." };
+    return { ok: true, action: "media", id, status };
+  }
+  if (record.action === "section") {
+    const id = stringField(record.id, 80);
+    const narration = stringField(record.narration, 2000);
+    if (!id || !narration) return { ok: false, error: "A section needs a line." };
+    return { ok: true, action: "section", id, narration };
+  }
+  if (record.action === "add-media") {
+    const kind = record.kind === "video" ? "video" : record.kind === "picture" ? "picture" : "";
+    if (!kind) return { ok: false, error: "Say whether this is a picture or a video." };
+    return {
+      ok: true,
+      action: "add-media",
+      title: stringField(record.title, 120),
+      locator: stringField(record.locator, 800),
+      kind,
+      note: stringField(record.note, 400),
+    };
+  }
+  return { ok: false, error: "That review action is not on the page." };
 }
 
 function stringField(value: unknown, max: number): string {

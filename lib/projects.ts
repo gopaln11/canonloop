@@ -1,14 +1,25 @@
 import { specMarkdown } from "../agents/markdown";
 import {
+  addMedia,
   createCut,
+  decideAudio,
+  decideMedia,
+  editSection,
   fileInput,
   fileReference,
+  packageBody,
+  PrepError,
+  releaseVideo,
+  reopenPrep,
+  repackageIllustrated,
   revise,
   setLock,
 } from "../agents/pipeline";
+import { bookUrl } from "../agents/prep/contentprep";
 import { buildHouseCut, HOUSE_AT, HOUSE_ID, HOUSE_OWNER } from "../agents/sample";
-import type { CreateInput, Section, Spec } from "../agents/types";
+import type { CreateInput, MediaStatus, Section, Spec } from "../agents/types";
 import { sql } from "./db";
+import { readPublicPage } from "./retrieve";
 
 export class BenchError extends Error {}
 
@@ -97,10 +108,30 @@ export async function readProject(
     "select revision from project_revisions where project_id = $1 order by revision",
     [id],
   );
-  const numbers = revisions.map((item) => Number(item.revision));
+  let numbers = revisions.map((item) => Number(item.revision));
   let spec = asSpec(row.spec);
   let html = row.composition_html;
   let historical = false;
+  const viewingCurrent = revision === undefined || revision === spec.revision;
+  if (viewingCurrent && row.owner === owner && (skippedPrep(spec) || missedBookLink(spec))) {
+    const opened = reopenPrep(spec, new Date().toISOString());
+    const noted = await annotateRetrieval(opened.spec);
+    await save(owner, noted, "", new Date().toISOString());
+    spec = noted;
+    html = "";
+    if (!numbers.includes(spec.revision)) numbers = [...numbers, spec.revision];
+  }
+  const refreshed = viewingCurrent && row.owner === owner ? repackageIllustrated(spec) : null;
+  if (refreshed) {
+    const now = new Date().toISOString();
+    await save(owner, refreshed.spec, refreshed.html, now);
+    await sql(
+      `update project_revisions set spec = $1::jsonb, composition_html = $2 where project_id = $3 and revision = $4`,
+      [JSON.stringify(refreshed.spec), refreshed.html, spec.id, spec.revision],
+    );
+    spec = refreshed.spec;
+    html = refreshed.html;
+  }
   if (revision !== undefined && revision !== spec.revision) {
     const snap = await sql<{ spec: unknown; composition_html: string }>(
       "select spec, composition_html from project_revisions where project_id = $1 and revision = $2",
@@ -134,7 +165,8 @@ export async function createProject(owner: string, input: CreateInput, now: stri
   }
   const id = `cut-${crypto.randomUUID()}`;
   const cut = createCut(input, { id, now });
-  await insertProject(owner, cut.spec, cut.html, now);
+  const spec = await annotateRetrieval(cut.spec);
+  await insertProject(owner, spec, packageBody(spec), now);
   const project = await readProject(owner, id);
   if (!project) throw new BenchError("The cut was written and then could not be read.");
   return project;
@@ -209,6 +241,45 @@ export async function lockProject(owner: string, id: string, section: Section, l
   const spec = setLock(current, section, locked, now);
   const html = await currentHtml(id);
   await save(owner, spec, html, now);
+  return readProject(owner, id);
+}
+
+export async function reviewProject(
+  owner: string,
+  id: string,
+  action:
+    | { action: "media"; id: string; status: MediaStatus }
+    | { action: "audio"; track: "voice" | "music"; status: MediaStatus }
+    | { action: "section"; id: string; narration: string }
+    | { action: "add-media"; title: string; locator: string; kind: "picture" | "video"; note: string }
+    | { action: "release" }
+    | { action: "rebuild" },
+  now: string,
+) {
+  const current = await owned(owner, id);
+  try {
+    if (action.action === "release") {
+      const cut = releaseVideo(current, now);
+      await save(owner, cut.spec, cut.html, now);
+    } else if (action.action === "rebuild") {
+      const cut = reopenPrep(current, now);
+      const noted = await annotateRetrieval(cut.spec);
+      await save(owner, noted, "", now);
+    } else {
+      const spec =
+        action.action === "media"
+          ? decideMedia(current, action.id, action.status)
+          : action.action === "audio"
+            ? decideAudio(current, action.track, action.status)
+            : action.action === "section"
+              ? editSection(current, action.id, action.narration)
+              : addMedia(current, action);
+      await save(owner, { ...spec, updatedAt: now }, packageBody(spec), now);
+    }
+  } catch (error) {
+    if (error instanceof PrepError) throw new BenchError(error.message);
+    throw error;
+  }
   return readProject(owner, id);
 }
 
@@ -309,8 +380,40 @@ async function ensureHouse() {
 }
 
 function asSpec(value: unknown): Spec {
-  if (typeof value === "string") return JSON.parse(value) as Spec;
-  return value as Spec;
+  const parsed = (typeof value === "string" ? JSON.parse(value) : value) as Spec;
+  return {
+    ...parsed,
+    stage: parsed.stage ?? (parsed.video ? "video" : "review"),
+    content: parsed.content ?? null,
+  };
+}
+
+function skippedPrep(spec: Spec): boolean {
+  if (spec.content) return false;
+  return (spec.story?.beats ?? []).some((beat) => /^https?:\/\//i.test(beat.line.trim()));
+}
+
+function missedBookLink(spec: Spec): boolean {
+  if (!spec.content || spec.stage === "video") return false;
+  const url = bookUrl(spec);
+  if (!url) return false;
+  let host = "";
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    return false;
+  }
+  const seen =
+    spec.content.retrieval.includes(host) || spec.content.media.some((item) => item.locator.startsWith(url));
+  return !seen;
+}
+
+async function annotateRetrieval(spec: Spec): Promise<Spec> {
+  if (!spec.content) return spec;
+  const link = bookUrl(spec);
+  if (!link) return spec;
+  const note = await readPublicPage(link);
+  return { ...spec, content: { ...spec.content, retrieval: `${note} ${spec.content.retrieval}` } };
 }
 
 function iso(value: unknown): string {

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Section, Spec } from "../agents/types";
 import { api, ApiError } from "../lib/api";
+import { ContentBoard } from "./content-board";
 import { CutPlayer } from "./cut-player";
 import { SpecView } from "./spec-view";
 import { Button } from "./ui/button";
@@ -77,6 +78,17 @@ export function Workspace({ id }: { id: string }) {
   if (!project) return <p className="text-sm text-muted-foreground">Opening the cut…</p>;
 
   const query = project.historical ? `?rev=${project.spec.revision}` : "";
+  const page = project.spec.content;
+  const inReview = project.spec.stage !== "video";
+  const kling = project.spec.video?.engine === "kling";
+  const showBoard = Boolean(page) && (inReview || page?.form === "illustrated-story");
+  const waiting = page
+    ? [
+        ...page.media.filter((item) => item.status === "proposed").map((item) => item.title),
+        page.voice.status === "proposed" ? "the voice" : "",
+        page.music.status === "proposed" ? "the music" : "",
+      ].filter(Boolean)
+    : [];
 
   async function revise(event: React.FormEvent) {
     event.preventDefault();
@@ -103,6 +115,23 @@ export function Workspace({ id }: { id: string }) {
       body: JSON.stringify({ section, locked }),
     });
     setProject(next);
+  }
+
+  async function onReview(body: Record<string, unknown>) {
+    setBusy(true);
+    setActionError("");
+    try {
+      const next = await api<Project>(`/api/projects/${id}/review`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+      setProject(next);
+      if (rev) router.replace(`/projects/${id}`);
+    } catch (caught) {
+      setActionError(caught instanceof Error ? caught.message : "The review could not be saved.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function onMaterial(body: Record<string, unknown>) {
@@ -138,8 +167,8 @@ export function Workspace({ id }: { id: string }) {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div className="order-2 space-y-4 lg:order-1">
+    <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="order-2 min-w-0 space-y-4 lg:order-1">
         <div className="flex flex-wrap items-center gap-3 text-sm">
           {project.revisions.map((revision) => (
             <Link
@@ -165,28 +194,65 @@ export function Workspace({ id }: { id: string }) {
             House sample. Duplicate it if you want to revise the spec.
           </p>
         ) : null}
+        {showBoard ? (
+          <ContentBoard spec={project.spec} canWrite={project.canWrite && !project.historical} onReview={onReview} />
+        ) : null}
         <SpecView spec={project.spec} canWrite={project.canWrite} onLock={onLock} onMaterial={onMaterial} />
       </div>
-      <aside className="order-1 space-y-5 lg:sticky lg:top-6 lg:order-2 lg:self-start">
+      <aside className="order-1 min-w-0 space-y-5 lg:sticky lg:top-6 lg:order-2 lg:self-start">
         {!project.canWrite ? (
           <Button type="button" onClick={duplicate} disabled={busy}>
             {busy ? "Duplicating…" : "Duplicate this cut"}
           </Button>
         ) : null}
-        <CutPlayer key={`${project.spec.id}-${project.spec.revision}`} spec={project.spec} />
+        {inReview ? (
+          <div className="space-y-3 border border-border p-3">
+            <p className="font-display text-xl">Video is closed</p>
+            <p className="text-sm text-muted-foreground">
+              Review the sections, every picture and video, the voice, and the music. Kling 4.0 gets only what you
+              accept. HyperFrames is not the renderer for a plate-driven story.
+            </p>
+            {project.canWrite ? (
+              <Button
+                type="button"
+                disabled={busy || waiting.length > 0}
+                onClick={() => onReview({ action: "release" })}
+              >
+                {busy ? "Sending…" : "Send accepted page to video"}
+              </Button>
+            ) : null}
+            {waiting.length ? (
+              <p className="text-xs text-muted-foreground">Still open: {waiting.join(", ")}.</p>
+            ) : null}
+          </div>
+        ) : kling ? (
+          <div className="space-y-2 border border-border p-3">
+            <p className="font-display text-xl">Kling 4.0 brief</p>
+            <p className="text-sm text-muted-foreground">
+              {project.spec.video?.shots.length ?? 0} shots. Voice is the accepted ElevenLabs script. Music is the
+              licensed bed, not the model’s generated stereo.
+            </p>
+          </div>
+        ) : (
+          <CutPlayer key={`${project.spec.id}-${project.spec.revision}`} spec={project.spec} />
+        )}
         <div className="flex flex-wrap gap-3 text-sm">
-          <a className="text-primary" href={`/api/projects/${id}/composition${query}`}>
-            Download index.html
-          </a>
+          {project.spec.video ? (
+            <a className="text-primary" href={`/api/projects/${id}/composition${query}`}>
+              {kling ? "Download the Kling brief" : "Download index.html"}
+            </a>
+          ) : null}
           <a className="text-primary" href={`/api/projects/${id}/spec${query}`}>
             Download spec.md
           </a>
         </div>
-        <p className="font-mono text-xs text-muted-foreground">npx hyperframes render</p>
+        {project.spec.video?.engine === "hyperframes" ? (
+          <p className="font-mono text-xs text-muted-foreground">npx hyperframes render</p>
+        ) : null}
         {project.canWrite ? (
           <form onSubmit={revise} className="space-y-3 border border-border p-3">
             <label htmlFor="prompt" className="font-display text-xl">
-              Prompt the next revision
+              {inReview ? "A note on this page" : "Prompt the next revision"}
             </label>
             <Textarea
               id="prompt"
@@ -196,6 +262,7 @@ export function Workspace({ id }: { id: string }) {
               maxLength={1000}
               placeholder="What should change, and which part of the spec."
             />
+            {inReview ? null : (
             <div className="flex flex-wrap gap-2">
               {PROMPTS.map((sample) => (
                 <button
@@ -208,11 +275,14 @@ export function Workspace({ id }: { id: string }) {
                 </button>
               ))}
             </div>
+            )}
             <Button type="submit" disabled={busy || !prompt.trim()}>
-              {busy ? "Revising…" : "Revise the spec"}
+              {busy ? "Saving…" : inReview ? "Save the note" : "Revise the spec"}
             </Button>
             <p className="text-xs text-muted-foreground">
-              The prompt is stored on the spec. Locked sections are left as they are.
+              {inReview
+                ? "The note is stored on the spec. It does not generate a video."
+                : "The prompt is stored on the spec. Locked sections are left as they are."}
             </p>
           </form>
         ) : null}

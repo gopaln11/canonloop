@@ -2,8 +2,8 @@
 
 Domain: production. Writes: `video`.
 
-Writes the HyperFrames plan: size, palette, duration, and the render command. `hyperframes.ts` writes `index.html` from the scene list. The studio plays that scene list. It does not render MP4 on the server.
+After review, writes the generation plan. An illustrated story becomes a Kling 4.0 shot list (`kling.ts`): accepted plates, the ElevenLabs script, and a licensed music bed. A type-led explainer still becomes HyperFrames HTML. The studio does not call Kling, ElevenLabs, or HyperFrames.
 
-Must not rewrite the voiceover, shell out to a renderer, or embed music or footage the spec does not license.
+Must not rewrite the voiceover, call a generator, or include a plate, a voice, or a bed the review did not accept.
 
-Now: HyperFrames HTML (Apache 2.0, no per-render fee). Next: `/media-use` for a commercial voice (ElevenLabs or HeyGen) and a Content ID-safe bed (Artlist or Epidemic Sound). A HeyGen avatar only when a face earns the click, on a commercial plan. Catalog caption blocks before hand-drawn type.
+Kling 4.0 is the picture tool: it animates still references and can take a voice reference. ElevenLabs records the accepted script, including Tamil, which Kling’s own speech list does not cover. Epidemic Sound or Artlist supplies the bed. Kling’s generated stereo is ambience, not the track you monetize. HyperFrames remains the renderer only when the video is type on a timeline.

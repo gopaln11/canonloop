@@ -1,6 +1,8 @@
 # Canonloop
 
-Canonloop is a spec-driven bench for videos you intend to monetize. A cut starts from a goal, a list of inputs, and reference excerpts. Seven agents, grouped by domain, each write one section of a living spec: brief, research, story, structure, a HyperFrames composition, and packaging. Feedback is not a side chat. The prompt is appended to the spec, locked sections stay put, and the open sections are written again.
+Canonloop is a spec-driven bench for videos you intend to monetize. A cut starts from a goal and a reference. A book URL is enough. Content prep writes the first page: sections, picture and video references, a voice script, and a music cue. You review that page. Video generation stays closed until every item is accepted or rejected.
+
+An illustrated story, such as a tale from a book, is handed to Kling 4.0 as a shot list. Kling animates the accepted plates and can take a voice reference. The voice is an ElevenLabs read, because Tamil is not in Kling’s own speech list. The music is a licensed bed from Epidemic Sound or Artlist, not the stereo Kling generates with the picture. A type-led explainer can still render with HyperFrames. The studio does not call those tools itself.
 
 The studio preview plays the scene list in the browser. The render artifact is `index.html`. [HyperFrames](https://github.com/heygen-com/hyperframes) turns that file into an MP4. Canonloop does not call the renderer and does not upload the video.
 
@@ -14,23 +16,24 @@ npm test
 npm run dev
 ```
 
-Open the bench, play the house sample (“The first three seconds”), duplicate it, and prompt a revision. Or file a new cut. The first revision is written as soon as the spec opens.
+Open the bench, play the house sample (“The first three seconds”), duplicate it, and prompt a revision. Or file a new cut. A new cut stops on the content page. The house sample is a type-led explainer that has already been released, so its player still uses HyperFrames.
 
 The dev server uses a local Postgres-compatible database in `.pglite/`. A published bench uses its own Postgres database. No API keys are required for this pass. The runners are deterministic on purpose, so the loop is reviewable before any model is wired in.
 
 ## The loop
 
-1. File a goal, inputs, and references. A URL without an excerpt is kept and is not treated as evidence.
-2. Briefkeeper, Researcher, Storywright, Assembler, Videomaker, and Packager run in that order. Each may write only its own section.
-3. Read the spec. Play the cut. Download `index.html` and `spec.md`.
-4. Prompt the next revision, or lock a section first. Revisionist records the prompt, reopens the sections the prompt names (and everything after them), and skips locks.
-5. Every prompt remains in the Iterations section of the spec. Older revisions stay addressable.
+1. File a goal and a reference. A book URL starts content prep. A pasted passage is used. The link itself is not the script.
+2. Content prep writes sections, plates, a voice script, and a music cue. Each stays proposed.
+3. Accept or reject every picture, video, the voice, and the music. Edit a section if the line is wrong.
+4. Send the accepted page on. An illustrated story downloads as a Kling brief. A type-led explainer downloads as HyperFrames `index.html`.
+5. Prompt a later revision, or lock a section first. The prompt stays in Iterations. A content change pulls a finished video back to review.
 
 ## Agents
 
 | Domain | Agent | Writes |
 | --- | --- | --- |
 | Intake | Briefkeeper | brief |
+| Content prep | Content prep | content |
 | Research | Researcher | research |
 | Narrative | Storywright | story |
 | Assembly | Assembler | structure |
@@ -42,7 +45,9 @@ Contracts live in `agents/<domain>/<name>/`. The in-app roster (`/agents`) lists
 
 ## Render the video
 
-Save `index.html` into an empty folder. From that folder, with Node 22 and FFmpeg:
+For a story built from plates, open `kling-brief.txt` in Kling 4.0. Animate each accepted plate, lay the ElevenLabs take in as the voice reference, and mix the licensed bed under it.
+
+For a type-led explainer, save `index.html` into an empty folder. From that folder, with Node 22 and FFmpeg:
 
 ```bash
 npx hyperframes render

@@ -1,5 +1,6 @@
 export const SECTIONS = [
   "brief",
+  "content",
   "research",
   "story",
   "structure",
@@ -82,6 +83,7 @@ export type Scene = {
   onScreen: string;
   voiceover: string;
   audio: string;
+  referenceUrl: string | null;
 };
 
 export type Structure = {
@@ -91,7 +93,76 @@ export type Structure = {
   totalSec: number;
 };
 
+export type Stage = "review" | "video";
+
+export type ContentSection = {
+  id: string;
+  heading: string;
+  narration: string;
+  motion: string;
+  sourceNote: string;
+};
+
+export type MediaStatus = "proposed" | "accepted" | "rejected";
+
+export type MediaRef = {
+  id: string;
+  kind: "picture" | "video";
+  use: "animation-reference" | "footage";
+  title: string;
+  origin: "book" | "open-web" | "input" | "research";
+  locator: string;
+  license: string;
+  note: string;
+  status: MediaStatus;
+};
+
+export type VoicePlan = {
+  id: string;
+  tool: string;
+  language: string;
+  speaker: string;
+  script: string;
+  note: string;
+  status: MediaStatus;
+};
+
+export type MusicPlan = {
+  id: string;
+  tool: string;
+  mood: string;
+  cue: string;
+  license: string;
+  note: string;
+  status: MediaStatus;
+};
+
+export type ContentPage = {
+  form: "illustrated-story" | "explainer";
+  workTitle: string;
+  retrieval: string;
+  chosenStory: string;
+  why: string;
+  sections: ContentSection[];
+  media: MediaRef[];
+  voice: VoicePlan;
+  music: MusicPlan;
+  openQuestions: string[];
+  reviewed: boolean;
+};
+
+export type Shot = {
+  id: string;
+  heading: string;
+  seconds: number;
+  narration: string;
+  motion: string;
+  plateTitle: string | null;
+  plateUrl: string | null;
+};
+
 export type VideoPlan = {
+  engine: "hyperframes" | "kling";
   compositionId: string;
   width: number;
   height: number;
@@ -99,6 +170,7 @@ export type VideoPlan = {
   durationSec: number;
   palette: "darkroom" | "paper";
   renderCommand: string;
+  shots: Shot[];
 };
 
 export type Chapter = {
@@ -141,9 +213,11 @@ export type Spec = {
   updatedAt: string;
   lineage: string | null;
   locks: Section[];
+  stage: Stage;
   brief: Brief;
   inputs: InputItem[];
   references: ReferenceItem[];
+  content: ContentPage | null;
   research: Research | null;
   story: Story | null;
   structure: Structure | null;
@@ -172,6 +246,7 @@ export type CreateInput = {
 export type AgentResult = {
   summary: string;
   brief?: Brief;
+  content?: ContentPage;
   research?: Research;
   story?: Story;
   structure?: Structure;
@@ -188,6 +263,7 @@ export type ToolRec = {
 
 export type DomainId =
   | "intake"
+  | "prep"
   | "research"
   | "narrative"
   | "assembly"
