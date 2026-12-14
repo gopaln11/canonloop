@@ -46,6 +46,47 @@ export async function readPublicPage(raw: string): Promise<string> {
   }
 }
 
+export async function readPublicBytes(raw: string, maxBytes: number): Promise<Uint8Array> {
+  let current = raw;
+  for (let hop = 0; hop < 4; hop += 1) {
+    let url: URL;
+    try {
+      url = new URL(current);
+    } catch {
+      throw new Error("That picture link could not be opened.");
+    }
+    if (url.protocol !== "https:") throw new Error("That picture link could not be opened.");
+    if (await isPrivateHost(url.hostname)) throw new Error("That picture link could not be opened.");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(url, {
+        redirect: "manual",
+        signal: controller.signal,
+        headers: { "user-agent": "Canonloop/preview" },
+      });
+      if (response.status >= 300 && response.status < 400) {
+        const next = response.headers.get("location");
+        if (!next) throw new Error("That picture link could not be opened.");
+        current = new URL(next, url).toString();
+        continue;
+      }
+      if (!response.ok) throw new Error("That picture link could not be opened.");
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) {
+        throw new Error("That picture is too large to preview.");
+      }
+      return bytes;
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith("That picture")) throw error;
+      throw new Error("That picture link could not be opened.");
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw new Error("That picture link could not be opened.");
+}
+
 async function isPrivateHost(hostname: string): Promise<boolean> {
   const blockedName = /^(localhost|.*\.local|metadata\.google\.internal)$/i.test(hostname);
   if (blockedName) return true;

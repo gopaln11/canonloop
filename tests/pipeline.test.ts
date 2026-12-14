@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { decideAudio, decideMedia, keepWrites, releaseVideo, revise } from "../agents/pipeline";
+import { scratchShots } from "../lib/preview";
 import { researcher } from "../agents/research/researcher";
 import { buildHouseCut, HOUSE_AT, houseInput } from "../agents/sample";
 import { createCut } from "../agents/pipeline";
@@ -190,6 +191,9 @@ test("a book page is reviewed before Kling, and a rejected plate stays out", () 
   assert.match(released.html, /Title: Vikramaditya and the Vetala/);
   assert.doesNotMatch(released.spec.packaging?.thumbnailBrief ?? "", /Big type/);
   assert.match(released.spec.packaging?.titles[0] ?? "", /Vikramaditya/);
+  const shots = scratchShots(released.spec);
+  assert.ok(shots.length >= 2);
+  assert.equal(shots.some((shot) => shot.plateUrl.includes("frontispiece")), false);
 });
 
 test("a writer cannot keep a section it does not own", () => {
