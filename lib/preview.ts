@@ -1,12 +1,15 @@
+import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { access, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isImageReference } from "../agents/text";
 import type { Spec } from "../agents/types";
+import { voiceById, type VoiceProfile } from "../agents/voices";
 import { readPublicBytes } from "./retrieve";
 
 const ROOT = path.join(process.cwd(), ".previews");
 const FONT = "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf";
+const TAMIL_FONT = "/usr/share/fonts/truetype/noto/NotoSansTamil-Regular.ttf";
 const inflight = new Map<string, Promise<string>>();
 
 export function scratchShots(spec: Spec): { heading: string; narration: string; plateUrl: string }[] {
@@ -22,10 +25,15 @@ export function scratchVideo(spec: Spec): Promise<string> {
   if (shots.length === 0) {
     return Promise.reject(new Error("Accept a picture plate before a picture can be played."));
   }
-  const key = `${spec.id}-r${spec.revision}`;
+  const profile = voiceById(spec.content?.voice.profileId);
+  const hash = createHash("sha256")
+    .update(shots.map((shot) => shot.narration).join("\n"))
+    .digest("hex")
+    .slice(0, 12);
+  const key = `${spec.id}-r${spec.revision}-${profile.id}-${hash}`;
   const running = inflight.get(key);
   if (running) return running;
-  const job = build(shots, key).finally(() => inflight.delete(key));
+  const job = build(shots, key, profile).finally(() => inflight.delete(key));
   inflight.set(key, job);
   return job;
 }
@@ -33,6 +41,7 @@ export function scratchVideo(spec: Spec): Promise<string> {
 async function build(
   shots: { heading: string; narration: string; plateUrl: string }[],
   key: string,
+  profile: VoiceProfile,
 ): Promise<string> {
   await mkdir(ROOT, { recursive: true });
   const target = path.join(ROOT, `${key}.mp4`);
@@ -67,7 +76,7 @@ async function build(
       const title = path.join(work, `title-${index}.txt`);
       await writeFile(spoken, shot.narration);
       await writeFile(title, shot.heading.replace(/\s+/g, " ").trim());
-      await run("espeak-ng", ["-v", "en-us", "-s", "148", "-f", spoken, "-w", voice]);
+      await run("espeak-ng", ["-v", profile.espeak, "-s", profile.speed, "-f", spoken, "-w", voice]);
       await run("ffmpeg", [
         "-y",
         "-loop",
@@ -79,7 +88,7 @@ async function build(
         "-i",
         voice,
         "-vf",
-        frameFilter(title),
+        frameFilter(title, shot.heading),
         "-af",
         "apad=pad_dur=0.45",
         "-c:v",
@@ -139,8 +148,9 @@ async function build(
   }
 }
 
-function frameFilter(titleFile: string): string {
-  const caption = `drawtext=fontfile=${FONT}:textfile=${titleFile}:fontsize=42:fontcolor=0xF3ECDF:x=(w-text_w)/2:y=72:box=1:boxcolor=0x141210CC:boxborderw=18`;
+function frameFilter(titleFile: string, heading: string): string {
+  const font = /[\u0B80-\u0BFF]/.test(heading) ? TAMIL_FONT : FONT;
+  const caption = `drawtext=fontfile=${font}:textfile=${titleFile}:fontsize=42:fontcolor=0xF3ECDF:x=(w-text_w)/2:y=72:box=1:boxcolor=0x141210CC:boxborderw=18`;
   return `scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x141210,format=yuv420p,${caption}`;
 }
 

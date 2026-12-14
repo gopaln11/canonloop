@@ -2,7 +2,7 @@ import { assembler } from "./assembly/assembler";
 import { briefkeeper } from "./intake/briefkeeper";
 import { storywright } from "./narrative/storywright";
 import { packager } from "./packaging/packager";
-import { contentprep } from "./prep/contentprep";
+import { contentprep, retellInTamil } from "./prep/contentprep";
 import { videomaker } from "./production/videomaker";
 import { compositionHtml } from "./production/hyperframes";
 import { klingBrief } from "./production/kling";
@@ -308,6 +308,49 @@ export function releaseVideo(spec: Spec, now: string): { spec: Spec; html: strin
   return { spec: next, html: packageBody(next) };
 }
 
+export function localizeTamil(spec: Spec, now: string): { spec: Spec; html: string } | null {
+  const content = retellInTamil(spec);
+  if (!content) return null;
+  let next: Spec = { ...spec, brief: { ...spec.brief, language: "ta" }, content };
+  const summaries: { agentId: string; summary: string }[] = [];
+  const ran = ["contentprep"];
+  summaries.push({
+    agentId: "contentprep",
+    summary: "Told the frame in Tamil and selected the patent-free Tamil voice.",
+  });
+  if (next.stage === "video") {
+    for (const agent of VIDEO_BENCH) {
+      const result = keepWrites(agent, agent.run({ spec: next, prompt: "Tell this in Tamil." }));
+      next = apply(next, result);
+      summaries.push({ agentId: agent.id, summary: result.summary });
+      ran.push(agent.id);
+    }
+  }
+  const revision = spec.revision + 1;
+  next = {
+    ...next,
+    revision,
+    updatedAt: now,
+    iterations: [
+      ...spec.iterations,
+      {
+        id: `r${revision}`,
+        revision,
+        at: now,
+        kind: "feedback",
+        prompt:
+          "Language is Tamil. Sections, the voice script, and the read use eSpeak NG Tamil, which is patent-free.",
+        agentIds: ran,
+        reopened: next.stage === "video" ? ["content", "story", "structure", "video", "packaging"] : ["content"],
+        skippedLocks: [],
+        assumed: false,
+        summaries,
+      },
+    ],
+  };
+  return { spec: next, html: next.stage === "video" ? packageBody(next) : "" };
+}
+
 export function repackageIllustrated(spec: Spec): { spec: Spec; html: string } | null {
   if (spec.video?.engine !== "kling") return null;
   if (!spec.packaging?.thumbnailBrief.includes("Big type")) return null;
@@ -443,6 +486,7 @@ function blank(input: CreateInput, id: string, now: string): Spec {
       durationSec: input.durationSec,
       tone: input.tone.trim() || "Direct.",
       monetization: input.monetization.trim(),
+      language: input.language === "ta" ? "ta" : "en",
       constraints: [],
     },
     inputs: input.inputs

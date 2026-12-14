@@ -13,7 +13,7 @@ export const videomaker: AgentDef = {
     "Do not call Kling, ElevenLabs, or a music library from the studio server.",
     "Do not embed a picture, a voice, or a bed the review did not accept.",
   ],
-  job: "After review, writes the generation plan. An illustrated story goes to Kling 4.0 with the accepted plates, the ElevenLabs script, and a licensed bed. A type-led explainer still gets a HyperFrames file.",
+  job: "After review, writes the generation plan. An illustrated story goes to Kling 4.0 with the accepted plates, the selected voice profile, and a licensed bed. A type-led explainer still gets a HyperFrames file.",
   tools: [
     {
       name: "Kling 4.0",
@@ -22,10 +22,18 @@ export const videomaker: AgentDef = {
       monetization: "Use it for motion of plates you have the right to animate. Do not monetize its generated music. Lay a licensed bed under the voice.",
     },
     {
-      name: "ElevenLabs",
+      name: "eSpeak NG",
       phase: "now",
-      purpose: "Records the accepted script. Tamil is not in Kling’s speech list, so the take is made here and passed to Kling as the voice reference.",
-      monetization: "A commercial voice plan is the one you can put on a monetized channel.",
+      purpose:
+        "Speaks the accepted script with a patent-free formant voice. Tamil uses voice ta. English uses en-us. The studio plays that read in the scratch picture.",
+      monetization:
+        "GPL-3.0 engine, no patent royalty and no per-minute fee. The spoken file can sit in a video you monetize. It is not a cloned speaker.",
+    },
+    {
+      name: "ElevenLabs",
+      phase: "next",
+      purpose: "A commercial neural take, if you later replace the formant read. It is not the profile on a cut that asked for a patent-free voice.",
+      monetization: "Only a commercial plan is cleared for a monetized channel, and it is not patent-free.",
     },
     {
       name: "HyperFrames",
@@ -53,7 +61,7 @@ export const videomaker: AgentDef = {
           durationSec: spec.brief.durationSec,
           palette,
           renderCommand:
-            "In Kling 4.0, animate each accepted plate. Use the ElevenLabs take as the voice reference. Mix the licensed bed under the voice. Do not render this brief with HyperFrames.",
+            "In Kling 4.0, animate each accepted plate. Use the selected voice profile as the read. Mix the licensed bed under the voice. Do not render this brief with HyperFrames.",
           shots,
         },
       };

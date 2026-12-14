@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { domains } from "../../agents/domains";
 import { roster } from "../../agents/pipeline";
+import { VOICE_PROFILES } from "../../agents/voices";
 import { SiteHeader } from "../../components/site-header";
 
 export default function AgentsPage() {
@@ -69,12 +70,29 @@ export default function AgentsPage() {
             </section>
           ))}
         </div>
+        <section id="voices" className="mt-12">
+          <h2 className="font-display text-3xl">Voice profiles</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            The read on a cut is one of these. Each is a formant voice with no patent royalty.
+          </p>
+          <ul className="mt-4 space-y-4">
+            {VOICE_PROFILES.map((profile) => (
+              <li key={profile.id} className="border border-border bg-card px-4 py-4 text-sm">
+                <p className="font-display text-2xl">{profile.name}</p>
+                <p className="mt-2">
+                  {profile.languageLabel}. Voice name {profile.espeak}. {profile.speaker}
+                </p>
+                <p className="mt-2 text-muted-foreground">{profile.license}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
         <p className="mt-12 text-sm text-muted-foreground">
-          Video output is a HyperFrames HTML composition.{" "}
+          An illustrated story leaves as a Kling shot list. A type-led explainer leaves as HyperFrames HTML.{" "}
           <a className="text-primary" href="https://github.com/heygen-com/hyperframes">
             heygen-com/hyperframes
           </a>{" "}
-          renders it to MP4. The studio does not call the renderer.
+          renders that HTML to MP4. The studio does not call the renderer.
         </p>
       </main>
     </>

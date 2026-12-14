@@ -11,6 +11,7 @@ import {
   PrepError,
   releaseVideo,
   reopenPrep,
+  localizeTamil,
   repackageIllustrated,
   revise,
   setLock,
@@ -119,6 +120,13 @@ export async function readProject(
     await save(owner, noted, "", new Date().toISOString());
     spec = noted;
     html = "";
+    if (!numbers.includes(spec.revision)) numbers = [...numbers, spec.revision];
+  }
+  const spoken = viewingCurrent && row.owner === owner ? localizeTamil(spec, new Date().toISOString()) : null;
+  if (spoken) {
+    await save(owner, spoken.spec, spoken.html, spoken.spec.updatedAt);
+    spec = spoken.spec;
+    html = spoken.html;
     if (!numbers.includes(spec.revision)) numbers = [...numbers, spec.revision];
   }
   const refreshed = viewingCurrent && row.owner === owner ? repackageIllustrated(spec) : null;
@@ -385,6 +393,10 @@ function asSpec(value: unknown): Spec {
     ...parsed,
     stage: parsed.stage ?? (parsed.video ? "video" : "review"),
     content: parsed.content ?? null,
+    brief: {
+      ...parsed.brief,
+      language: parsed.brief?.language === "ta" || parsed.brief?.language === "en" ? parsed.brief.language : "",
+    },
   };
 }
 

@@ -1,5 +1,6 @@
 import { clean, firstSentence } from "../text";
-import type { AgentDef, ContentPage, ContentSection, MediaRef, MusicPlan, Spec, VoicePlan } from "../types";
+import type { AgentDef, ContentPage, ContentSection, LanguageId, MediaRef, MusicPlan, Spec, VoicePlan } from "../types";
+import { voiceProfile } from "../voices";
 
 const PLATE = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 
@@ -86,9 +87,41 @@ export const contentprep: AgentDef = {
   },
 };
 
+export function needsTamil(spec: Spec): boolean {
+  if (!spec.content || spec.content.form !== "illustrated-story") return false;
+  if (spec.brief.language === "en") return false;
+  const blob = `${spec.title}\n${spec.brief.goal}\n${spec.content.workTitle}`;
+  const vikram = spec.brief.language === "ta" || /vikram|kathaigal|vetal|baital|வேதாள/i.test(blob);
+  if (!vikram) return false;
+  if (!/[\u0B80-\u0BFF]/.test(spec.content.voice.script)) return true;
+  return spec.brief.language === "ta" && !/[\u0B80-\u0BFF]/.test(spec.content.retrieval);
+}
+
+function keepFetchNote(existing: string, told: string): string {
+  const kept = existing
+    .split(/(?<=\.)\s+/)
+    .filter((sentence) => /returned a public page|was not copied into the script/i.test(sentence))
+    .join(" ");
+  return `${kept} ${told}`.replace(/\s+/g, " ").trim();
+}
+
+export function retellInTamil(spec: Spec): ContentPage | null {
+  if (!needsTamil(spec) || !spec.content) return null;
+  const told = vikramPage({ ...spec, brief: { ...spec.brief, language: "ta" } });
+  return {
+    ...told,
+    retrieval: keepFetchNote(spec.content.retrieval, told.retrieval),
+    media: spec.content.media,
+    music: { ...told.music, status: spec.content.music.status },
+    voice: { ...told.voice, status: spec.content.voice.status },
+    reviewed: spec.content.reviewed,
+  };
+}
+
 function vikramPage(spec: Spec): ContentPage {
   const source = bookUrl(spec);
-  const sections: ContentSection[] = [
+  const tamil = spec.brief.language === "ta";
+  const sections: ContentSection[] = tamil ? tamilSections() : [
     {
       id: "sec-errand",
       heading: "The errand",
@@ -189,22 +222,72 @@ function vikramPage(spec: Spec): ContentPage {
   ];
   return {
     form: "illustrated-story",
-    workTitle: "Vikramaditya and the Vetala",
-    retrieval:
-      "The linked file was not copied into this page. What follows is the public frame of the twenty-five Vetala tales, which is the story these books are known for.",
-    chosenStory: "The frame: the king, the corpse, and the riddle that sends the spirit back.",
-    why: "The Tamil collections are known by this frame. Inner tales can be later episodes once you name the one you want.",
+    workTitle: tamil ? "விக்கிரமாதித்தனும் வேதாளமும்" : "Vikramaditya and the Vetala",
+    retrieval: tamil
+      ? "இணைத்த கோப்பு நகலெடுக்கப்படவில்லை. கீழே இருப்பது வேதாளக் கதைகளின் பொதுச் சட்டகம். அந்தப் பதிவிலிருந்து எடுக்கப்படவில்லை."
+      : "The linked file was not copied into this page. What follows is the public frame of the twenty-five Vetala tales, which is the story these books are known for.",
+    chosenStory: tamil
+      ? "அரசர், பிணம், மரத்துக்குத் திரும்பும் புதிர்."
+      : "The frame: the king, the corpse, and the riddle that sends the spirit back.",
+    why: tamil
+      ? "தமிழ் தொகுப்புகள் இந்தச் சட்டகக் கதையாலேயே அறியப்படுகின்றன. உள்ளே உள்ள கதைகளை அடுத்த பகுதியாகச் சொல்லலாம்."
+      : "The Tamil collections are known by this frame. Inner tales can be later episodes once you name the one you want.",
     sections,
     media: [...media, ...imageInputs(spec)],
-    voice: voicePlan(sections, "Tamil for the finished short. This draft is English, because the linked file was not read."),
+    voice: voicePlan(sections, tamil ? "ta" : "en"),
     music: musicPlan("Night walk. Low strings, a soft drum, no lyrics."),
     openQuestions: [
       "Confirm this short is the frame, not one of the inner riddles.",
-      "Paste the Tamil lines if the voice should not be this English draft.",
       "Accept or reject every plate, the empty video slot, the voice, and the music before generation.",
     ],
     reviewed: false,
   };
+}
+
+function tamilSections(): ContentSection[] {
+  const sourceNote = "வேதாளக் கதைகளின் பொதுச் சட்டகம். இணைத்த கோப்பிலிருந்து எடுக்கப்படவில்லை.";
+  return [
+    {
+      id: "sec-errand",
+      heading: "பணி",
+      narration:
+        "அரசர் விக்கிரமாதித்தன் இரவில் சுடுகாட்டுக்குள் நடக்கிறார். மரத்தில் தொங்கும் பிணத்தைக் கொண்டு வர வேண்டும்.",
+      motion: "Slow push in. One figure walks toward a tree in a dark ground. Keep the accepted plate’s drawing. Do not invent a new face.",
+      sourceNote,
+    },
+    {
+      id: "sec-spirit",
+      heading: "பிணம் பேசுகிறது",
+      narration:
+        "அந்த உடல் வெறுமையாக இல்லை. இறந்த உடலில் இருக்கும் வேதாளம், அரசர் அதைத் தூக்க விட்டு, ஒரு கதையைத் தொடங்குகிறது.",
+      motion: "The carried figure shifts once. The king keeps walking. No cut to a new character.",
+      sourceNote,
+    },
+    {
+      id: "sec-rule",
+      heading: "விதி",
+      narration:
+        "ஒவ்வொரு கதையும் ஒரு புதிரில் முடிகிறது. விடை தெரிந்தும் அரசர் பேசாவிட்டால் தலை வெடிக்கும். பதில் சொன்னால் வேதாளம் மரத்துக்குத் திரும்பிப் பறக்கும்.",
+      motion: "Hold on the two figures. A small motion of the spirit leaving upward, then stop.",
+      sourceNote,
+    },
+    {
+      id: "sec-nights",
+      heading: "இருபத்து நான்கு முறை",
+      narration:
+        "அவர் பதில் சொல்கிறார். ஆவி தப்பித்துவிடுகிறது. நடை மீண்டும் தொடங்குகிறது. புத்தகத்தின் வடிவம் இதுவே. ஒரு கதை, ஒரு தீர்ப்பு, பிறகு வழி.",
+      motion: "Repeat the walk with a slightly wider frame. Same plate, same king, no new costume.",
+      sourceNote,
+    },
+    {
+      id: "sec-warning",
+      heading: "எச்சரிக்கை",
+      narration:
+        "கடைசிப் புதிருக்கு அவர் பொய்யான பதிலைச் சொல்ல மாட்டார். தன்னை அனுப்பியவன் தன் உயிரை எடுக்க நினைப்பதாக வேதாளம் எச்சரிக்கிறது.",
+      motion: "The spirit settles. The king stops. End on that stillness. No triumph pose.",
+      sourceNote,
+    },
+  ];
 }
 
 function genericPage(spec: Spec): ContentPage {
@@ -268,7 +351,7 @@ function genericPage(spec: Spec): ContentPage {
       })),
       ...imageInputs(spec),
     ],
-    voice: voicePlan(sections, "One narrator reads the accepted sections. Nothing is spoken before you accept it."),
+    voice: voicePlan(sections, spec.brief.language === "ta" ? "ta" : "en"),
     music: musicPlan("Under the voice. No lyrics."),
     openQuestions: unread.map((item) => `Paste a passage from ${item.title || "the linked book"}, or reject it as a source.`),
     reviewed: false,
@@ -302,14 +385,16 @@ function imageInputs(spec: Spec): MediaRef[] {
   return found.slice(0, 4);
 }
 
-function voicePlan(sections: ContentSection[], note: string): VoicePlan {
+function voicePlan(sections: ContentSection[], language: LanguageId): VoicePlan {
+  const profile = voiceProfile(language);
   return {
     id: "voice",
-    tool: "ElevenLabs, multilingual, on a commercial plan",
-    language: "Match the book. English is only the draft.",
-    speaker: "One narrator. No character voices until a face plate is accepted.",
+    profileId: profile.id,
+    tool: profile.name,
+    language: profile.languageLabel,
+    speaker: profile.speaker,
     script: sections.map((section) => section.narration).join(" "),
-    note,
+    note: profile.note,
     status: "proposed",
   };
 }
