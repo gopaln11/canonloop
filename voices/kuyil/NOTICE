@@ -1,0 +1,7 @@
+Kuyil's frontend, acoustic model, and vocoder glue are adapted from
+https://github.com/zhagaramlabs/kuyil (Apache-2.0). See LICENSE in this folder.
+
+The released weights are not in this folder. They are Kuyil 20M from
+Zhagaram Labs, CC BY 4.0, trained on the IIT Madras IndicTTS Tamil speakers.
+Credit Zhagaram Labs and IIT Madras IndicTTS when the voice is heard.
+The speakers are real people. Do not present the read as their own speech.

@@ -2,8 +2,8 @@
 
 Domain: production. Writes: `video`.
 
-After review, writes the generation plan. An illustrated story becomes a Kling 4.0 shot list (`kling.ts`): accepted plates, the selected voice profile, and a licensed music bed. A type-led explainer still becomes HyperFrames HTML. The studio does not call Kling or HyperFrames. The scratch picture speaks with eSpeak NG.
+After review, writes the generation plan. An illustrated story becomes a Kling shot list (`kling.ts`): the accepted plate moves, and the Tamil read is laid on afterwards. A type-led explainer still becomes HyperFrames HTML. The studio does not call Kling or HyperFrames. The scratch picture speaks Tamil with Kuyil.
 
 Must not rewrite the voiceover, call a generator, or include a plate, a voice, or a bed the review did not accept.
 
-Kling 4.0 is the picture tool: it animates still references. The spoken read is a voice profile in `agents/voices.ts`. Tamil uses eSpeak NG voice `ta`. English uses `en-us`. Both are GPL-3.0 formant voices with no patent royalty. Epidemic Sound or Artlist supplies the bed. Kling’s generated stereo is ambience, not the track you monetize. HyperFrames remains the renderer only when the video is type on a timeline.
+Kling animates the accepted plate and does not speak Tamil. Its own speech list is Chinese, English, Japanese, Korean, and Spanish. The Tamil read is Kuyil in `agents/voices.ts`, the male speaker from IIT Madras IndicTTS, CC BY 4.0. English uses eSpeak NG `en-us`. Epidemic Sound or Artlist supplies a bed only after this listen. HyperFrames remains the renderer only when the video is type on a timeline.

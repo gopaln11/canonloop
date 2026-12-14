@@ -217,9 +217,11 @@ test("Tamil is told in Tamil with the patent-free voice", () => {
   };
   const told = createCut({ ...book, language: "ta" }, { id: "vikram-ta", now: HOUSE_AT });
   assert.equal(told.spec.brief.language, "ta");
-  assert.equal(told.spec.content?.voice.profileId, "espeak-ta");
-  assert.match(told.spec.content?.voice.script ?? "", /[\u0B80-\u0BFF]/);
-  assert.match(told.spec.content?.sections[0]?.heading ?? "", /பணி/);
+  assert.equal(told.spec.brief.durationSec, 15);
+  assert.equal(told.spec.content?.sections.length, 1);
+  assert.equal(told.spec.content?.voice.profileId, "kuyil-ta");
+  assert.match(told.spec.content?.voice.script ?? "", /மதுமாவதி/);
+  assert.match(told.spec.content?.sections[0]?.heading ?? "", /புதிர்/);
   assert.doesNotMatch(told.spec.content?.sections[0]?.motion ?? "", /[\u0B80-\u0BFF]/);
   assert.equal(localizeTamil(told.spec, HOUSE_AT), null);
 
@@ -241,18 +243,19 @@ test("Tamil is told in Tamil with the patent-free voice", () => {
   );
   assert.ok(migrated);
   assert.equal(migrated.spec.brief.language, "ta");
+  assert.equal(migrated.spec.brief.durationSec, 15);
   assert.equal(migrated.spec.stage, "video");
-  assert.equal(migrated.spec.content?.voice.profileId, "espeak-ta");
+  assert.equal(migrated.spec.content?.voice.profileId, "kuyil-ta");
   assert.equal(migrated.spec.content?.voice.status, "accepted");
-  assert.match(migrated.spec.content?.voice.script ?? "", /[\u0B80-\u0BFF]/);
+  assert.match(migrated.spec.content?.voice.script ?? "", /மதுமாவதி/);
   assert.equal(migrated.spec.content?.media.find((item) => item.id === "pic-frontispiece")?.status, "rejected");
   assert.equal(migrated.spec.content?.media.find((item) => item.id === "pic-tree")?.status, "accepted");
   assert.match(migrated.spec.content?.retrieval ?? "", /[\u0B80-\u0BFF]/);
   assert.equal(localizeTamil(migrated.spec, "2026-12-14T02:00:00.000Z"), null);
-  assert.match(migrated.html, /eSpeak NG Tamil/);
+  assert.match(migrated.html, /Kuyil/);
   assert.match(migrated.spec.packaging?.titles[0] ?? "", /[\u0B80-\u0BFF]/);
   const shots = scratchShots(migrated.spec);
-  assert.ok(shots.length >= 2);
+  assert.equal(shots.length, 1);
   assert.match(shots[0]?.narration ?? "", /[\u0B80-\u0BFF]/);
   assert.equal(shots.some((shot) => shot.plateUrl.includes("frontispiece")), false);
 });

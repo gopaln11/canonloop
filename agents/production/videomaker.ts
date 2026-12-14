@@ -10,30 +10,25 @@ export const videomaker: AgentDef = {
   writes: ["video"],
   mustNot: [
     "Do not rewrite the voiceover or the story.",
-    "Do not call Kling, ElevenLabs, or a music library from the studio server.",
+    "Do not call Kling, a music library, or a speech model other than the selected voice profile.",
     "Do not embed a picture, a voice, or a bed the review did not accept.",
   ],
-  job: "After review, writes the generation plan. An illustrated story goes to Kling 4.0 with the accepted plates, the selected voice profile, and a licensed bed. A type-led explainer still gets a HyperFrames file.",
+  job: "After review, writes the generation plan. An illustrated story goes to Kling as silent picture of the accepted plate. The Tamil read is Kuyil, laid on afterwards. A type-led explainer still gets a HyperFrames file.",
   tools: [
     {
-      name: "Kling 4.0",
-      phase: "now",
-      purpose: "Image-to-video for an accepted plate: up to 30 seconds, reference images, and a voice reference. The studio writes the shot list. You run it in Kling.",
-      monetization: "Use it for motion of plates you have the right to animate. Do not monetize its generated music. Lay a licensed bed under the voice.",
-    },
-    {
-      name: "eSpeak NG",
+      name: "Kling, picture only",
       phase: "now",
       purpose:
-        "Speaks the accepted script with a patent-free formant voice. Tamil uses voice ta. English uses en-us. The studio plays that read in the scratch picture.",
-      monetization:
-        "GPL-3.0 engine, no patent royalty and no per-minute fee. The spoken file can sit in a video you monetize. It is not a cloned speaker.",
+        "Image-to-video of the accepted plate. Do not ask Kling to speak Tamil. Its own speech list is Chinese, English, Japanese, Korean, and Spanish. A 2026 listen found its Tamil voice changes between shots, and Seedance garbled Tamil words.",
+      monetization: "Use it for motion of plates you have the right to animate. Do not monetize its generated music.",
     },
     {
-      name: "ElevenLabs",
-      phase: "next",
-      purpose: "A commercial neural take, if you later replace the formant read. It is not the profile on a cut that asked for a patent-free voice.",
-      monetization: "Only a commercial plan is cleared for a monetized channel, and it is not patent-free.",
+      name: "Kuyil",
+      phase: "now",
+      purpose:
+        "Speaks the Tamil script with the male IndicTTS voice. The studio plays that read on the scratch picture. English explainers still use eSpeak.",
+      monetization:
+        "CC BY 4.0. Credit Zhagaram Labs and IIT Madras IndicTTS. No patent royalty. Indic Parler-TTS is the next Tamil voice when a GPU is free. It is Apache-2.0 and can do a narration emotion. IndicF5 and Meta MMS Tamil are not for a monetized video: their base weights are non-commercial.",
     },
     {
       name: "HyperFrames",
@@ -51,7 +46,7 @@ export const videomaker: AgentDef = {
     if (spec.content?.form === "illustrated-story") {
       const shots = klingShots(spec);
       return {
-        summary: `Kling 4.0 brief, ${shots.length} shots, voice and music from the review.`,
+        summary: `Kling picture brief, ${shots.length} shots. The read is the selected voice, not Kling’s.`,
         video: {
           engine: "kling",
           compositionId: "cut",
@@ -61,7 +56,7 @@ export const videomaker: AgentDef = {
           durationSec: spec.brief.durationSec,
           palette,
           renderCommand:
-            "In Kling 4.0, animate each accepted plate. Use the selected voice profile as the read. Mix the licensed bed under the voice. Do not render this brief with HyperFrames.",
+            "Animate the accepted plate in Kling. Do not ask Kling to speak. Lay the selected voice on the picture, then a licensed bed. Do not render this brief with HyperFrames.",
           shots,
         },
       };

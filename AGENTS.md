@@ -18,5 +18,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Canonloop
 
-The living spec is the product. Agents under `agents/<domain>/` each write one section. `agents/pipeline.ts` is the order, not an eighth writer. Content prep may record whether a public https book link opened. It does not copy the book into the script. The brief’s language is `en` or `ta`. A Tamil illustrated story is told in Tamil, and the scratch read uses the patent-free profile in `agents/voices.ts` (`espeak-ng`). Do not shell out to Kling or HyperFrames from a route. An illustrated story downloads a text brief. A type-led explainer still downloads `index.html`.
+The living spec is the product. Agents under `agents/<domain>/` each write one section. `agents/pipeline.ts` is the order, not an eighth writer. Content prep may record whether a public https book link opened. It does not copy the book into the script. The brief’s language is `en` or `ta`. A Tamil illustrated story opens as a fifteen-second read of one public-domain riddle. The scratch speaks it with Kuyil (`voices/kuyil`, weights in `.voices/`, not committed). Do not shell out to Kling or HyperFrames from a route. An illustrated story downloads a text brief. A type-led explainer still downloads `index.html`.
 
