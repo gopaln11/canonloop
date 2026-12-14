@@ -45,7 +45,7 @@ Contracts live in `agents/<domain>/<name>/`. The in-app roster (`/agents`) lists
 
 ## Render the video
 
-For a story built from plates, open `kling-brief.txt` in Kling 4.0. Animate each accepted plate, lay the ElevenLabs take in as the voice reference, and mix the licensed bed under it.
+For a story built from plates, the video stage plays a scratch picture in the browser: the accepted plates, the script read aloud, and a quiet bed. That file is not the finished master. Download `kling-brief.txt` and open it in Kling 4.0 for the motion pass. Record the accepted script in ElevenLabs, and mix a licensed bed from Epidemic Sound or Artlist under the voice.
 
 For a type-led explainer, save `index.html` into an empty folder. From that folder, with Node 22 and FFmpeg:
 

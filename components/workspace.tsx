@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { Section, Spec } from "../agents/types";
 import { api, ApiError } from "../lib/api";
 import { ContentBoard } from "./content-board";
+import { ScratchPlayer } from "./scratch-player";
 import { CutPlayer } from "./cut-player";
 import { SpecView } from "./spec-view";
 import { Button } from "./ui/button";
@@ -226,13 +227,7 @@ export function Workspace({ id }: { id: string }) {
             ) : null}
           </div>
         ) : kling ? (
-          <div className="space-y-2 border border-border p-3">
-            <p className="font-display text-xl">Kling 4.0 brief</p>
-            <p className="text-sm text-muted-foreground">
-              {project.spec.video?.shots.length ?? 0} shots. Voice is the accepted ElevenLabs script. Music is the
-              licensed bed, not the model’s generated stereo.
-            </p>
-          </div>
+          <ScratchPlayer src={`/api/projects/${id}/preview${query}`} />
         ) : (
           <CutPlayer key={`${project.spec.id}-${project.spec.revision}`} spec={project.spec} />
         )}
@@ -240,6 +235,11 @@ export function Workspace({ id }: { id: string }) {
           {project.spec.video ? (
             <a className="text-primary" href={`/api/projects/${id}/composition${query}`}>
               {kling ? "Download the Kling brief" : "Download index.html"}
+            </a>
+          ) : null}
+          {kling ? (
+            <a className="text-primary" href={`/api/projects/${id}/preview${query}${query ? "&" : "?"}download=1`}>
+              Download the scratch mp4
             </a>
           ) : null}
           <a className="text-primary" href={`/api/projects/${id}/spec${query}`}>

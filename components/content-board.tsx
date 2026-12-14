@@ -86,7 +86,7 @@ export function ContentBoard({
         onReject={() => onReview({ action: "audio", track: "music", status: "rejected" })}
       />
 
-      {page.openQuestions.length ? (
+      {open && page.openQuestions.length ? (
         <>
           <h2 className="font-display mt-8 text-3xl">Still open</h2>
           <ul className="mt-3 space-y-2 text-sm">
