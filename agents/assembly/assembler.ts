@@ -38,7 +38,7 @@ export const assembler: AgentDef = {
       monetization: "Captions and a stable layout are what keep watch time. A new visual language every video makes the channel look unfinished.",
     },
     {
-      name: "HyperFrames catalog",
+      name: "HyperFrames, explainers only",
       phase: "next",
       purpose: "Swap the visual note for a catalog block (kinetic type, captions, charts) once the scene list is locked. Install with npx hyperframes add.",
       monetization: "On-screen captions lift completion rate, which is the number a short actually gets paid on.",

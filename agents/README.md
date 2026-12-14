@@ -9,7 +9,7 @@ agents/
   research/researcher/      sourced findings only
   narrative/storywright/    hook, points, one ask
   assembly/assembler/       template and timed scenes
-  production/videomaker/    HyperFrames plan
+  production/videomaker/    plate depth now, Kling or Wan later
   packaging/packager/       titles, chapters, disclosure
   revision/revisionist/     which sections reopen
 ```
@@ -22,7 +22,7 @@ agents/
 2. Add `agents/<domain>/<name>/AGENT.md` with reads, writes, and must-not.
 3. Add a runner that returns only those writes. Keep side effects out of the runner. No fetches the visitor can aim, no shell, no renderer.
 4. Register it on `bench` in `agents/pipeline.ts` if it writes a spec section, in pipeline order.
-5. Give it a tool list: what it uses now, and the next tool, including why that tool is safe to monetize with.
+5. Add a tool in `agents/catalog.ts` as `later` if it is not the default. Point the agent at it with `toolRecs`. A new tool does not get its own agent.
 6. Add a test that a poisoned return cannot keep a section it does not own.
 
 Do not let a new tool write a second section. If the work needs a new section, add the section to `SECTIONS` and to the spec markdown, and say so in `SPEC.md`.

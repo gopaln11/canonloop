@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { access, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { clampPace } from "../agents/pipeline";
 import { isImageReference } from "../agents/text";
 import type { Spec } from "../agents/types";
 import { voiceById, type VoiceProfile } from "../agents/voices";
@@ -30,11 +31,12 @@ export function scratchVideo(spec: Spec): Promise<string> {
     .update(shots.map((shot) => shot.narration).join("\n"))
     .digest("hex")
     .slice(0, 12);
-  const key = `${spec.id}-r${spec.revision}-${profile.id}-${hash}`;
+  const pace = clampPace(spec.brief.pace);
+  const key = `${spec.id}-r${spec.revision}-${profile.id}-${hash}-p${pace}`;
   const running = inflight.get(key);
   if (running) return running;
   const hold = shots.length === 1 && spec.brief.durationSec === 15 ? 15 : 0;
-  const job = build(shots, key, profile, hold).finally(() => inflight.delete(key));
+  const job = build(shots, key, profile, hold, pace).finally(() => inflight.delete(key));
   inflight.set(key, job);
   return job;
 }
@@ -44,6 +46,7 @@ async function build(
   key: string,
   profile: VoiceProfile,
   hold: number,
+  pace: number,
 ): Promise<string> {
   await mkdir(ROOT, { recursive: true });
   const target = path.join(ROOT, `${key}.mp4`);
@@ -79,33 +82,31 @@ async function build(
       await writeFile(spoken, shot.narration);
       await writeFile(title, shot.heading.replace(/\s+/g, " ").trim());
       await speakLine(profile, spoken, voice);
-      const audioFilter = hold > 0 ? `apad=whole_dur=${hold}` : "apad=pad_dur=0.45";
-      const length = hold > 0 ? ["-t", String(hold)] : ["-shortest"];
+      const natural = Number(await probeDuration(voice));
+      const seconds = (hold > 0 ? hold / pace : Math.max(2, natural / pace)).toFixed(2);
+      const motion = path.join(work, `motion-${index}.mp4`);
+      const plateHash = createHash("sha256").update(shot.plateUrl).digest("hex").slice(0, 16);
+      await movePlate(plate, motion, seconds, path.join(ROOT, `depth-${plateHash}.npy`));
       await run("ffmpeg", [
         "-y",
-        "-loop",
-        "1",
-        "-framerate",
-        "30",
         "-i",
-        plate,
+        motion,
         "-i",
         voice,
         "-vf",
-        frameFilter(title, shot.heading),
+        `fps=30,${frameFilter(title, shot.heading)}`,
         "-af",
-        audioFilter,
+        `atempo=${pace.toFixed(2)},apad=whole_dur=${seconds}`,
+        "-t",
+        seconds,
         "-c:v",
         "libx264",
         "-preset",
         "veryfast",
-        "-tune",
-        "stillimage",
         "-pix_fmt",
         "yuv420p",
         "-c:a",
         "aac",
-        ...length,
         "-movflags",
         "+faststart",
         clip,
@@ -117,39 +118,7 @@ async function build(
     await writeFile(list, clips.map((clip) => `file '${clip.replaceAll("'", "'\\''")}'`).join("\n"));
     const joined = path.join(work, "joined.mp4");
     await run("ffmpeg", ["-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", joined]);
-    if (profile.engine === "kuyil") {
-      await rename(joined, target);
-      return target;
-    }
-    const duration = await probeDuration(joined);
-    const withBed = path.join(work, "with-bed.mp4");
-    await run("ffmpeg", [
-      "-y",
-      "-i",
-      joined,
-      "-f",
-      "lavfi",
-      "-i",
-      `sine=frequency=98:sample_rate=44100:duration=${duration}`,
-      "-f",
-      "lavfi",
-      "-i",
-      `sine=frequency=147:sample_rate=44100:duration=${duration}`,
-      "-filter_complex",
-      "[1:a]volume=0.045[low];[2:a]volume=0.028[high];[low][high]amix=inputs=2:duration=longest[bed];[0:a][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0:weights=6 1[aout]",
-      "-map",
-      "0:v",
-      "-map",
-      "[aout]",
-      "-c:v",
-      "copy",
-      "-c:a",
-      "aac",
-      "-movflags",
-      "+faststart",
-      withBed,
-    ]);
-    await rename(withBed, target);
+    await rename(joined, target);
     return target;
   } finally {
     await rm(work, { recursive: true, force: true });
@@ -175,6 +144,24 @@ async function probeDuration(file: string): Promise<string> {
   const seconds = Number(text.trim());
   if (!Number.isFinite(seconds) || seconds <= 0) return "30";
   return seconds.toFixed(2);
+}
+
+function movePlate(image: string, out: string, seconds: string, cache: string): Promise<void> {
+  const root = process.cwd();
+  const python = path.join(root, ".voices/venv/bin/python");
+  return run(python, [
+    path.join(root, "motion/plate.py"),
+    "--image",
+    image,
+    "--out",
+    out,
+    "--seconds",
+    seconds,
+    "--model",
+    path.join(root, ".motion/depth.onnx"),
+    "--cache",
+    cache,
+  ]);
 }
 
 function speakLine(profile: VoiceProfile, spoken: string, voice: string): Promise<void> {

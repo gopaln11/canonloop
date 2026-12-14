@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createCut, decideAudio, decideMedia, keepWrites, localizeTamil, releaseVideo, revise, setLock } from "../agents/pipeline";
+import { clampPace, createCut, decideAudio, decideMedia, keepWrites, localizeTamil, releaseVideo, revise, setLock, setPace } from "../agents/pipeline";
+import { CATALOG } from "../agents/catalog";
 import { scratchShots } from "../lib/preview";
 import { researcher } from "../agents/research/researcher";
 import { buildHouseCut, HOUSE_AT, houseInput } from "../agents/sample";
@@ -258,6 +259,17 @@ test("Tamil is told in Tamil with the patent-free voice", () => {
   assert.equal(shots.length, 1);
   assert.match(shots[0]?.narration ?? "", /[\u0B80-\u0BFF]/);
   assert.equal(shots.some((shot) => shot.plateUrl.includes("frontispiece")), false);
+});
+
+test("pace stays in range and plate depth stays the default", () => {
+  const house = buildHouseCut();
+  assert.equal(house.spec.brief.pace, 1);
+  assert.equal(setPace(house.spec, 4).brief.pace, 1.25);
+  assert.equal(setPace(house.spec, 0.1).brief.pace, 0.8);
+  assert.equal(clampPace(1), 1);
+  const motion = CATALOG.find((tool) => tool.slot === "motion" && tool.standing === "default");
+  assert.equal(motion?.id, "plate-depth");
+  assert.equal(CATALOG.find((tool) => tool.id === "kling-motion")?.standing, "later");
 });
 
 test("a writer cannot keep a section it does not own", () => {

@@ -1,3 +1,4 @@
+import { toolRecs } from "../catalog";
 import { clean, firstSentence } from "../text";
 import type { AgentDef, ContentPage, ContentSection, LanguageId, MediaRef, MusicPlan, Spec, VoicePlan } from "../types";
 import { voiceProfile } from "../voices";
@@ -54,27 +55,7 @@ export const contentprep: AgentDef = {
     "Do not mark a picture, a voice, or a music cue accepted. Review does that.",
   ],
   job: "Builds the first content page from the reference: sections, picture and video references, a voice script, and a music cue. Video generation stays closed until that page is reviewed.",
-  tools: [
-    {
-      name: "Reference ledger",
-      phase: "now",
-      purpose: "Reads the book link, pasted excerpts, and inputs. Writes sections only from pasted text, or from a named public-domain outline when the book itself cannot be read.",
-      monetization: "A short that pretends a paywalled upload was the script will not survive a copyright or reused-content claim.",
-    },
-    {
-      name: "Public-domain plates",
-      phase: "now",
-      purpose: "For the Vikramaditya cycle, proposes Ernest Griset’s 1870 plates from Wikimedia Commons as animation references, plus an empty slot for a page from the reader’s own copy.",
-      monetization: "A plate you cannot name a license for does not go into a monetized video. The review rejects it.",
-    },
-    {
-      name: "Gemini",
-      phase: "next",
-      purpose:
-        "Writes the next Tamil lines from the reference. Prompt in Tamil, and ask for spoken literary Tamil, not a translation of an English outline. Claude is the edit pass after that draft.",
-      monetization: "A template cannot carry a monetized series. The model is wired when a key is present. This opening was written for the read, not fetched from the linked file.",
-    },
-  ],
+  tools: toolRecs(["bench-writer", "gemini"]),
   run({ spec, prompt }) {
     const page = isVikram(spec) ? vikramPage(spec) : genericPage(spec);
     const asked = clean(prompt);

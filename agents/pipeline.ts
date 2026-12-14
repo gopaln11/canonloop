@@ -436,6 +436,15 @@ export function fileReference(
   );
 }
 
+export function clampPace(pace: number): number {
+  if (!Number.isFinite(pace)) return 1;
+  return Math.min(1.25, Math.max(0.8, Math.round(pace * 20) / 20));
+}
+
+export function setPace(spec: Spec, pace: number): Spec {
+  return { ...spec, brief: { ...spec.brief, pace: clampPace(pace) } };
+}
+
 export function setLock(spec: Spec, section: Section, locked: boolean, now: string): Spec {
   const locks = locked
     ? spec.locks.includes(section)
@@ -494,6 +503,7 @@ function blank(input: CreateInput, id: string, now: string): Spec {
       tone: input.tone.trim() || "Direct.",
       monetization: input.monetization.trim(),
       language: input.language === "ta" ? "ta" : "en",
+      pace: 1,
       constraints: [],
     },
     inputs: input.inputs

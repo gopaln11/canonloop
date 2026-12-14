@@ -171,9 +171,15 @@ export function parseReview(
   | { ok: true; action: "add-media"; title: string; locator: string; kind: "picture" | "video"; note: string }
   | { ok: true; action: "release" }
   | { ok: true; action: "rebuild" }
+  | { ok: true; action: "pace"; pace: number }
   | { ok: false; error: string } {
   if (!body || typeof body !== "object") return { ok: false, error: "Nothing to review." };
   const record = body as Record<string, unknown>;
+  if (record.action === "pace") {
+    const pace = typeof record.pace === "number" ? record.pace : Number(record.pace);
+    if (!Number.isFinite(pace)) return { ok: false, error: "Set a pace between 0.8 and 1.25." };
+    return { ok: true, action: "pace", pace };
+  }
   if (record.action === "release") return { ok: true, action: "release" };
   if (record.action === "rebuild") return { ok: true, action: "rebuild" };
   if (record.action === "media" || record.action === "audio") {

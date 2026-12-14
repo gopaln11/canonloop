@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { catalogSlots } from "../../agents/catalog";
 import { domains } from "../../agents/domains";
 import { roster } from "../../agents/pipeline";
 import { VOICE_PROFILES } from "../../agents/voices";
@@ -14,9 +15,30 @@ export default function AgentsPage() {
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
           Canonloop starts with a small bench. Each agent reads the spec and may write only the sections
           named on its card. Adding a tool later does not widen that write list. The runner today is
-          deterministic, so a cut can be revised with no model key. The “next” tools are what to wire when
-          that agent is ready to mature.
+          deterministic, so a cut can be revised with no model key. A cut uses the default in each slot.
+          A later tool is a place to extend that slot. It does not write a second section.
         </p>
+        <section id="defaults" className="mt-10">
+          <h2 className="font-display text-3xl">Defaults</h2>
+          <div className="mt-4 space-y-6">
+            {catalogSlots().map(({ slot, tools }) => (
+              <div key={slot}>
+                <h3 className="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">{slot}</h3>
+                <ul className="mt-2 space-y-3">
+                  {tools.map((tool) => (
+                    <li key={tool.id} className="border border-border px-3 py-3 text-sm">
+                      <p className="font-medium">
+                        {tool.standing === "default" ? "Default · " : "Later · "}
+                        {tool.name}
+                      </p>
+                      <p className="mt-1 text-muted-foreground">{tool.purpose}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
         <div className="mt-6 flex flex-wrap gap-3 text-sm">
           {domains.map((domain) => (
             <Link key={domain.id} href={`#${domain.id}`} className="text-primary">

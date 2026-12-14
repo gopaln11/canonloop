@@ -44,5 +44,6 @@ next-env.d.ts
 .pglite/
 .previews/
 .voices/
+.motion/
 __pycache__/
 *.pyc

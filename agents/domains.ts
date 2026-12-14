@@ -29,7 +29,7 @@ export const domains: { id: DomainId; label: string; line: string }[] = [
   {
     id: "production",
     label: "Production",
-    line: "A HyperFrames composition you can render to MP4.",
+    line: "The accepted plate moves in depth. Character action is a later tool.",
   },
   {
     id: "packaging",
