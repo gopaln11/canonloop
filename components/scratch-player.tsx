@@ -42,9 +42,9 @@ export function ScratchPlayer({ src }: { src: string }) {
     <div className="space-y-2 border border-border p-3">
       <p className="font-display text-xl">Picture and read</p>
       <p className="text-sm text-muted-foreground">
-        This cut is already on the video stage. Press play to see the accepted plates and hear the script, with a quiet
-        bed under the voice. It is a scratch picture: not the Kling motion, not the ElevenLabs take, and not the
-        licensed music.
+        This cut is already on the video stage. Press play to see the accepted plates and hear the script in the
+        voice selected on this page, with a quiet bed under it. It is a scratch picture: not the Kling motion, and
+        not the licensed music.
       </p>
       {readyKey !== src ? <p className="text-sm text-muted-foreground">Building the picture and the read…</p> : null}
       {url ? (

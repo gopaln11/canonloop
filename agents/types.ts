@@ -35,6 +35,8 @@ export type ReferenceItem = {
   excerpt: string;
 };
 
+export type LanguageId = "en" | "ta";
+
 export type Brief = {
   goal: string;
   audience: string;
@@ -42,6 +44,7 @@ export type Brief = {
   durationSec: number;
   tone: string;
   monetization: string;
+  language: LanguageId | "";
   constraints: string[];
 };
 
@@ -119,6 +122,7 @@ export type MediaRef = {
 
 export type VoicePlan = {
   id: string;
+  profileId: string;
   tool: string;
   language: string;
   speaker: string;
@@ -234,6 +238,7 @@ export type CreateInput = {
   durationSec: number;
   tone: string;
   monetization: string;
+  language?: LanguageId;
   inputs: { label: string; body: string }[];
   references: {
     title: string;

@@ -2,7 +2,7 @@
 
 Canonloop is a spec-driven bench for videos you intend to monetize. A cut starts from a goal and a reference. A book URL is enough. Content prep writes the first page: sections, picture and video references, a voice script, and a music cue. You review that page. Video generation stays closed until every item is accepted or rejected.
 
-An illustrated story, such as a tale from a book, is handed to Kling 4.0 as a shot list. Kling animates the accepted plates and can take a voice reference. The voice is an ElevenLabs read, because Tamil is not in Kling’s own speech list. The music is a licensed bed from Epidemic Sound or Artlist, not the stereo Kling generates with the picture. A type-led explainer can still render with HyperFrames. The studio does not call those tools itself.
+An illustrated story, such as a tale from a book, is handed to Kling 4.0 as a shot list. Kling animates the accepted plates. The spoken read is the voice profile you pick with the language: eSpeak NG Tamil or eSpeak NG English, both patent-free formant voices. The music is a licensed bed from Epidemic Sound or Artlist, not the stereo Kling generates with the picture. A type-led explainer can still render with HyperFrames. The studio does not call those tools itself.
 
 The studio preview plays the scene list in the browser. The render artifact is `index.html`. [HyperFrames](https://github.com/heygen-com/hyperframes) turns that file into an MP4. Canonloop does not call the renderer and does not upload the video.
 
@@ -45,7 +45,7 @@ Contracts live in `agents/<domain>/<name>/`. The in-app roster (`/agents`) lists
 
 ## Render the video
 
-For a story built from plates, the video stage plays a scratch picture in the browser: the accepted plates, the script read aloud, and a quiet bed. That file is not the finished master. Download `kling-brief.txt` and open it in Kling 4.0 for the motion pass. Record the accepted script in ElevenLabs, and mix a licensed bed from Epidemic Sound or Artlist under the voice.
+For a story built from plates, the video stage plays a scratch picture in the browser: the accepted plates, the script read in the selected voice, and a quiet bed. That file is not the finished master. Download `kling-brief.txt` and open it in Kling 4.0 for the motion pass. Mix a licensed bed from Epidemic Sound or Artlist under the voice.
 
 For a type-led explainer, save `index.html` into an empty folder. From that folder, with Node 22 and FFmpeg:
 

@@ -44,6 +44,7 @@ export function parseCreate(body: unknown): { ok: true; value: CreateInput } | {
       durationSec: duration,
       tone,
       monetization,
+      language: record.language === "ta" ? "ta" : "en",
       inputs: inputs.value,
       references: references.value,
     },

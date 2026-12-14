@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { PLATFORMS, type PlatformId } from "../agents/types";
+import { PLATFORMS, type LanguageId, type PlatformId } from "../agents/types";
 import { api } from "../lib/api";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -21,6 +21,7 @@ export function NewCutForm() {
   const [audience, setAudience] = useState("");
   const [platform, setPlatform] = useState<PlatformId>("youtube-short");
   const [durationSec, setDurationSec] = useState(24);
+  const [language, setLanguage] = useState<LanguageId>("en");
   const [tone, setTone] = useState("Direct. No hype words.");
   const [monetization, setMonetization] = useState("");
   const [inputs, setInputs] = useState<InputRow[]>([
@@ -47,6 +48,7 @@ export function NewCutForm() {
           platform,
           durationSec,
           tone,
+          language,
           monetization,
           inputs: inputs.filter((item) => item.body.trim()),
           references: references.filter((item) => item.excerpt.trim() || item.locator.trim()),
@@ -75,6 +77,30 @@ export function NewCutForm() {
           <Input id="tone" value={tone} onChange={(event) => setTone(event.target.value)} maxLength={160} className="h-10" />
         </Field>
       </div>
+      <fieldset>
+        <legend className="text-sm">Language</legend>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Sections, the voice script, and the read are built in this language.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {(
+            [
+              ["en", "English"],
+              ["ta", "Tamil"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={language === id}
+              onClick={() => setLanguage(id)}
+              className={`border px-3 py-1.5 text-sm ${language === id ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
       <fieldset>
         <legend className="text-sm">Platform</legend>
         <div className="mt-2 flex flex-wrap gap-2">

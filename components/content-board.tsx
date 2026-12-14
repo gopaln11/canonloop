@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ContentPage, MediaRef, Spec } from "../agents/types";
 import { isImageReference } from "../agents/text";
+import { VOICE_PROFILES } from "../agents/voices";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
@@ -32,7 +33,7 @@ export function ContentBoard({
         <li className={open ? "font-medium" : ""}>2. Review pictures, voice, and music</li>
         <li className={open ? "text-[#8a8175]" : "font-medium"}>{open ? "3. Video stays closed" : "3. Video package"}</li>
       </ol>
-      <h1 className="font-display mt-4 text-4xl leading-none tracking-tight">{page.workTitle}</h1>
+      <h1 className="font-display mt-4 text-3xl leading-tight break-words sm:text-4xl">{page.workTitle}</h1>
       <p className="mt-3 text-sm leading-relaxed text-[#3f382f]">{page.retrieval}</p>
       <p className="mt-3 text-lg leading-snug">{page.chosenStory}</p>
       <p className="mt-2 text-sm text-[#5c5348]">{page.why}</p>
@@ -75,6 +76,22 @@ export function ContentBoard({
         onAccept={() => onReview({ action: "audio", track: "voice", status: "accepted" })}
         onReject={() => onReview({ action: "audio", track: "voice", status: "rejected" })}
       />
+      <ul className="mt-4 space-y-3">
+        {VOICE_PROFILES.map((profile) => {
+          const selected = profile.id === page.voice.profileId;
+          return (
+            <li key={profile.id} className="border border-border px-3 py-3 text-sm">
+              <p className="font-medium">
+                {selected ? "In use · " : "Available · "}
+                {profile.name}
+              </p>
+              <p className="mt-1 text-muted-foreground">
+                {profile.languageLabel}. {profile.license}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
 
       <h2 className="font-display mt-8 text-3xl">Music</h2>
       <AudioCard
@@ -149,7 +166,9 @@ function SectionEditor({
   const dirty = text.trim() !== narration;
   return (
     <li>
-      <p className="font-mono text-[11px] tracking-[0.14em] text-[#8c3a2a] uppercase">
+      <p
+        className={`font-mono text-[11px] text-[#8c3a2a] ${/[\u0B80-\u0BFF]/.test(heading) ? "" : "tracking-[0.14em] uppercase"}`}
+      >
         {index}. {heading}
       </p>
       {editable ? (

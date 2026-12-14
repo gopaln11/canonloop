@@ -1,13 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { decideAudio, decideMedia, keepWrites, releaseVideo, revise } from "../agents/pipeline";
+import { createCut, decideAudio, decideMedia, keepWrites, localizeTamil, releaseVideo, revise, setLock } from "../agents/pipeline";
 import { scratchShots } from "../lib/preview";
 import { researcher } from "../agents/research/researcher";
 import { buildHouseCut, HOUSE_AT, houseInput } from "../agents/sample";
-import { createCut } from "../agents/pipeline";
 import { sectionsForFeedback } from "../agents/revision/revisionist";
 import { wordCount } from "../agents/text";
-import { setLock } from "../agents/pipeline";
 
 test("the house cut only claims what was filed", () => {
   const { spec, html } = buildHouseCut();
@@ -184,7 +182,9 @@ test("a book page is reviewed before Kling, and a rejected plate stays out", () 
   assert.equal(released.spec.video?.engine, "kling");
   assert.doesNotMatch(released.spec.story?.beats[0]?.line ?? "", /scribd|https?:\/\//i);
   assert.match(released.html, /Kling 4\.0/);
-  assert.match(released.html, /ElevenLabs/);
+  assert.match(released.html, /eSpeak NG English/);
+  assert.equal(released.spec.content?.voice.profileId, "espeak-en");
+  assert.equal(released.spec.brief.language, "en");
   assert.match(released.html, /Epidemic Sound/);
   assert.equal(released.html.includes("frontispiece"), false);
   assert.equal(released.html.includes("scribd.com"), false);
@@ -193,6 +193,67 @@ test("a book page is reviewed before Kling, and a rejected plate stays out", () 
   assert.match(released.spec.packaging?.titles[0] ?? "", /Vikramaditya/);
   const shots = scratchShots(released.spec);
   assert.ok(shots.length >= 2);
+  assert.equal(shots.some((shot) => shot.plateUrl.includes("frontispiece")), false);
+});
+
+test("Tamil is told in Tamil with the patent-free voice", () => {
+  const book = {
+    title: "vikramathithan kathaigal",
+    goal: "Create a short from the most famous of the stories.",
+    audience: "Kids, adults, seniors",
+    platform: "youtube-short" as const,
+    durationSec: 45,
+    tone: "Clear.",
+    monetization: "",
+    inputs: [],
+    references: [
+      {
+        title: "vikramathithan kathaigal",
+        kind: "url" as const,
+        locator: "https://www.scribd.com/document/658933187/example",
+        excerpt: "",
+      },
+    ],
+  };
+  const told = createCut({ ...book, language: "ta" }, { id: "vikram-ta", now: HOUSE_AT });
+  assert.equal(told.spec.brief.language, "ta");
+  assert.equal(told.spec.content?.voice.profileId, "espeak-ta");
+  assert.match(told.spec.content?.voice.script ?? "", /[\u0B80-\u0BFF]/);
+  assert.match(told.spec.content?.sections[0]?.heading ?? "", /பணி/);
+  assert.doesNotMatch(told.spec.content?.sections[0]?.motion ?? "", /[\u0B80-\u0BFF]/);
+  assert.equal(localizeTamil(told.spec, HOUSE_AT), null);
+
+  let older = createCut(book, { id: "vikram-old", now: HOUSE_AT }).spec;
+  assert.equal(localizeTamil(older, HOUSE_AT), null);
+  older = { ...older, brief: { ...older.brief, language: "" } };
+  older = decideMedia(older, "pic-frontispiece", "rejected");
+  older = decideMedia(older, "pic-tree", "accepted");
+  older = decideMedia(older, "pic-road", "accepted");
+  for (const item of older.content?.media ?? []) {
+    if (item.status === "proposed") older = decideMedia(older, item.id, "rejected");
+  }
+  older = decideAudio(older, "music", "accepted");
+  older = decideAudio(older, "voice", "accepted");
+  const released = releaseVideo(older, HOUSE_AT);
+  const migrated = localizeTamil(
+    { ...released.spec, brief: { ...released.spec.brief, language: "" } },
+    "2026-12-14T01:00:00.000Z",
+  );
+  assert.ok(migrated);
+  assert.equal(migrated.spec.brief.language, "ta");
+  assert.equal(migrated.spec.stage, "video");
+  assert.equal(migrated.spec.content?.voice.profileId, "espeak-ta");
+  assert.equal(migrated.spec.content?.voice.status, "accepted");
+  assert.match(migrated.spec.content?.voice.script ?? "", /[\u0B80-\u0BFF]/);
+  assert.equal(migrated.spec.content?.media.find((item) => item.id === "pic-frontispiece")?.status, "rejected");
+  assert.equal(migrated.spec.content?.media.find((item) => item.id === "pic-tree")?.status, "accepted");
+  assert.match(migrated.spec.content?.retrieval ?? "", /[\u0B80-\u0BFF]/);
+  assert.equal(localizeTamil(migrated.spec, "2026-12-14T02:00:00.000Z"), null);
+  assert.match(migrated.html, /eSpeak NG Tamil/);
+  assert.match(migrated.spec.packaging?.titles[0] ?? "", /[\u0B80-\u0BFF]/);
+  const shots = scratchShots(migrated.spec);
+  assert.ok(shots.length >= 2);
+  assert.match(shots[0]?.narration ?? "", /[\u0B80-\u0BFF]/);
   assert.equal(shots.some((shot) => shot.plateUrl.includes("frontispiece")), false);
 });
 
