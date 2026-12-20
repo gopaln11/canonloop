@@ -35,7 +35,7 @@ People and the path are built before scale.
 Standards and ownership stay shared.
 
 - Standard layer and curation layer
-- Source-aligned and domain-aligned catalogs
+- Source and domain catalogs
 - The line owns the product
 
 **Point of View**

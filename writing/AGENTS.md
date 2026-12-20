@@ -32,7 +32,8 @@ A piece is files, not a runner. Each role below writes one file. A later model m
 - The leadership section carries no company names.
 - Enterprise engineers enable the domain, then transition ownership to it.
 - The standard layer covers integrating, ingestion, and standardisation, and removes redundant pipelines and process. Curation is the rest.
-- The marketplace holds technical, business, and operational metadata. Each domain has an application catalog as a sandbox. Teams must always consume from a source-aligned or domain-aligned product. A research catalog is for prototyping and carries an expiry date.
+- Call the shared catalog views the source catalog and the domain catalog. A domain builds a new product in its application catalog from the source catalog and from other domain catalogs, then promotes it to the domain catalog. The application catalog and the research catalog are for local use and are not shared. A research catalog is for prototyping and carries an expiry date.
+- The marketplace holds technical, business, and operational metadata. It is where a consumer discovers a product, requests access, monitors health and quality, and submits an intake request. DPLC is the streamlined process. The marketplace is the place to consume the product.
 - Run the validator and the evaluator before calling a draft done. Picture checks and Decker checks are in `writing/validate.ts`.
 
 ## This piece

@@ -93,8 +93,11 @@ export function articleFindings(article: string): Finding[] {
     "application catalog",
     "research catalog",
     "expiry date",
-    "source-aligned",
-    "domain-aligned",
+    "source catalog",
+    "domain catalog",
+    "promotes it",
+    "request access",
+    "intake request",
     "ten cohorts",
     "Data Product Life Cycle",
   ];
@@ -174,8 +177,15 @@ export async function pictureFindings(slug: string): Promise<Finding[]> {
     }
   }
   const catalog = await readFile(path.join(piece, "sources", "diagrams", "catalogs.html"), "utf8");
-  for (const phrase of ["Application catalog", "Research catalog", "expiry date", "Source-aligned", "Domain-aligned", "Marketplace"]) {
+  for (const phrase of ["Application catalog", "Research catalog", "expiry date", "Source catalog", "Domain catalog", "Promote"]) {
     if (!catalog.includes(phrase)) findings.push({ rule: "picture-catalog", detail: `Catalog diagram is missing ${phrase}` });
+  }
+  if (/Source-aligned|Domain-aligned/.test(catalog)) {
+    findings.push({ rule: "picture-catalog", detail: "The catalog diagram still uses the old view names" });
+  }
+  const counter = await readFile(path.join(piece, "sources", "diagrams", "marketplace-counter.html"), "utf8");
+  for (const phrase of ["Discover", "Request access", "health and quality", "intake request"]) {
+    if (!counter.includes(phrase)) findings.push({ rule: "picture-marketplace", detail: `Marketplace picture is missing ${phrase}` });
   }
   const before = await readFile(path.join(piece, "sources", "diagrams", "02-before-cibc.html"), "utf8");
   if (!before.includes("Enterprise data office") || /Central team/.test(before)) {

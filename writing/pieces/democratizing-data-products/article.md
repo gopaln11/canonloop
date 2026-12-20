@@ -52,7 +52,7 @@ Architecture sat in that conversation from the start. A domain cannot own a prod
 
 An operating-model workstream lined up groups that had never had to agree on how data work gets done. Other workstreams took the rollout itself: who goes first, what a line must have before it builds, and how a later line joins without starting over.
 
-The model that came out of it has four roles: consumers, owners, creators, and platform providers. They pass work around a loop. A consumer looks for a trusted product and, if one exists, uses it without asking anyone. If not, the owner of that domain decides whether the gap is worth filling. A creator builds the product to shared standards and publishes it. The platform provider supplies the tools, policy, and support that make every step possible.
+The model that came out of it has four roles: consumers, owners, creators, and platform providers. They pass work around a loop. A consumer looks for a trusted product in the marketplace and requests access when it is there. If it is not, the consumer submits an intake request, and the owner of that domain decides whether the gap is worth filling. A creator builds the product to shared standards and publishes it. The platform provider supplies the tools, policy, and support that make every step possible.
 
 ![The operating model is a loop of four roles: consumers, owners, creators, and platform providers.](images/03-operating-model-loop.png)
 
@@ -97,11 +97,17 @@ The standard layer covers integrating, ingestion, and standardisation. It remove
 
 The curation layer is the rest. dbt frameworks build bitemporal views, which track change along more than one time dimension. One clock records when something happened. The other records when it was stored. Regulators and auditors ask both questions, and a bitemporal record answers both without a rebuild. Curation also names the definitive source, so two lines do not publish two versions of the same fact.
 
-Data governance works with architecture on the catalog definition. They define source-aligned catalogs, which describe data as the source system records it, and domain-aligned catalogs, which describe the data products a domain owns and shares. A team owns its product. Another team finds that product, reads the data contract, and uses it. Definitions, quality rules, and the contract travel with the product.
+Data governance works with architecture on the catalog definition. A source catalog describes data as the source system records it. A domain catalog holds the data products a domain owns and shares. A team owns its product. Another team finds that product, reads the data contract, and uses it. Definitions, quality rules, and the contract travel with the product.
 
-![The marketplace, with source-aligned and domain-aligned catalogs, each domain's application catalog, and a research catalog with an expiry date.](images/catalogs.png)
+A domain does not build in the open. It takes source data from the source catalog, and it takes products that other domains have already published. It builds the new data product in its application catalog. That catalog is local. Other teams do not use it. When the product is ready, the domain promotes it to the domain catalog, and only then can another team use it. The research catalog is local too. It is for prototyping, every entry comes with an expiry date, and it is not shared.
 
-The marketplace is how a product becomes discoverable. It holds technical, business, and operational metadata, enough to answer the questions a consumer asks before taking the product. Each domain also has an application catalog. That catalog is a sandbox. A product stays there until the domain publishes it. Teams must always consume from a source-aligned product or a domain-aligned product. Research catalogs are only for prototyping, and every entry comes with an expiry date. Interoperability is the point of that rule: a consumer uses a published product, not a private extract and not a prototype that was never meant to last. The product has to be trustworthy, or the marketplace only lists a doubt.
+![A domain builds in its application catalog from the source catalog and other domain catalogs, then promotes the product to its domain catalog.](images/catalogs.png)
+
+Teams must always consume from a source catalog or a domain catalog. The application catalog and the research catalog are for local use. They are not a production source, and they are not shared with other teams. Interoperability is the point of that rule: a consumer uses a published product, not a private extract and not a prototype that was never meant to last. The product has to be trustworthy, or the marketplace only lists a doubt.
+
+The marketplace is the outcome a consumer meets. It is how a product becomes discoverable, and it is the counter for data products, read in business context. It holds technical, business, and operational metadata, enough to answer the questions a consumer asks before taking the product. From that counter a consumer can discover a product, request access, monitor the end-to-end health and quality of the data product, and submit an intake request when the product is not there yet. The intake request is the entry point back to the owner.
+
+![Consumers use the marketplace to discover a product, request access, monitor its health and quality, and submit an intake request.](images/marketplace-counter.png)
 
 Ownership stays with the line that knows the data. The Enterprise data office keeps the path, the standards, and the liaison work that brings sponsors along. A product without an owner is not ready to share.
 
@@ -121,7 +127,7 @@ The same path is now moving into a Data Product Life Cycle, or DPLC. The four ph
 
 Generative AI belongs on the steps that repeat: requirements, relationships, transformation, and quality checks. The skill does not become the owner. The line still answers for the product.
 
-That is the next form of the same goal. The organization gets trusted data products, built by the teams that know the domain, on a path the Enterprise data office can support, and with skills that can carry more of the life cycle without taking ownership away from the line.
+DPLC and the marketplace are the outcomes. DPLC is the streamlined process for building and running the product. The marketplace is the place to consume that product in business context: discover it, request access, watch its health and quality, and submit an intake request. The organization gets trusted data products, built by the teams that know the domain, on a path the Enterprise data office can support, and with skills that can carry more of the life cycle without taking ownership away from the line.
 
 ## Sources
 
