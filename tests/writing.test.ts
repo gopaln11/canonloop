@@ -10,8 +10,11 @@ test("the rewrite carries the causeway and drops the refinery", async () => {
   const grid = await readFile(path.join(piece, "grid.md"), "utf8");
   const first = await readFile(path.join(piece, "sources", "article-v1.md"), "utf8");
   assert.match(first, /refinery/i);
-  assert.match(article, /causeway/i);
-  assert.match(article, /ferry/i);
+  const saved = await readFile(path.join(piece, "sources", "article-v3-causeway.md"), "utf8");
+  assert.match(saved, /causeway/i);
+  assert.match(article, /source-aligned/i);
+  assert.match(article, /bitemporal/i);
+  assert.match(article, /four-roles\.svg/);
   assert.doesNotMatch(article, /oil|refinery|refineries|crude/i);
   assert.doesNotMatch(article, /[—–]/);
   const order = [
