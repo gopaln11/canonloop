@@ -30,6 +30,15 @@ async function PieceView({ slug }: { slug: string }) {
         </div>
       </section>
       <section>
+        <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Saved causeway version</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Kept as filed. This draft carries the causeway through the whole article.
+        </p>
+        <div className="mt-4">
+          <WritingBody markdown={piece.savedVersion} />
+        </div>
+      </section>
+      <section>
         <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">First version</p>
         <p className="mt-2 text-sm text-muted-foreground">
           Stored as filed. This draft still uses the refinery.

@@ -1,55 +1,55 @@
 **Opening SHARP**
 
-A lake does not care how many people need to cross it. For years, one ferry did the crossing. The teams who knew the far shore best stood on the dock and waited for the boat.
+A data lake is useful only after someone turns raw data into a product a team can trust. For years, one central team did that work. The ferry and the causeway are the context. The work itself has technical names.
 
 **Point of View**
 
-You have a chance to let your teams cross the lake themselves and still arrive with data you can trust.
+You can let domain teams build data products they can support, on a path the enterprise has already paved.
 
 **General Action Step**
 
-Build the road once.
+Pave one reusable path.
 
 **Benefit**
 
-Teams cross without waiting.
+Domains build without waiting.
 
 **Key Point 1**
 
-The ferry was the right first crossing.
+Leadership named the roles.
 
-- Rare skills, few hands
-- One team, first products
-- Hard tools, slow training
+- Committees bought in sponsorship
+- Owners stayed accountable
+- Creators took the build
 
 **Key Point 2**
 
-A dock queue is not a plan.
+Catalogs made sharing possible.
 
-- Requests outgrew one boat
-- Domains know their water
-- Waiting hides the insight
+- Source-aligned catalogs
+- Domain-aligned catalogs
+- Contracts traveled with products
 
 **Key Point 3**
 
-Pave the road, then teach the drive.
+The platform made the path real.
 
-- One raised path, agreed rules
-- Lessons before the keys
-- Cohorts grow the drivers
+- Workspaces on request
+- dbt and bitemporal views
+- Monitoring from day one
 
 **Point of View**
 
-You have a chance to let your teams cross the lake themselves and still arrive with data you can trust.
+You can let domain teams build data products they can support, on a path the enterprise has already paved.
 
 **Specific Action Step**
 
-Pick one domain this quarter.
+Certify one domain this quarter.
 
 **Benefit**
 
-A second team starts crossing.
+A second team can publish.
 
 **Closing SHARP**
 
-The ferry is still there for the hard spans. Most mornings, the road is enough. The point was never the boat. The point was the work waiting on the far shore.
+The central team still runs the platform. The domain team builds the product, publishes it to the catalog, and supports it.

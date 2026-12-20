@@ -4,7 +4,7 @@ Slug: `democratizing-data-products`
 
 ## Thoughts
 
-The first blog told how a large enterprise moved data product creation from one central build team to domain teams on a paved path. The first version used oil and a refinery as the picture. That picture is gone. The rewrite uses one everyday crossing and keeps it to the last line.
+The first blog told how a large enterprise moved data product creation from one central build team to domain teams on a paved path. The first version used oil and a refinery as the picture. That picture is gone. The causeway rewrite is saved as `sources/article-v3-causeway.md`. The current article uses that crossing only as context, then stays with the technical names.
 
 ## Listener
 
@@ -39,4 +39,4 @@ This is the same shape as the causeway and paved path used at work, where the la
 
 ## Pictures
 
-Six photographs, 1280 by 720, under `public/writing/democratizing-data-products/`. Each one is a step on the same crossing: the road, the ferry, the lane, the bridge, the lesson, the far shore.
+The current article uses the causeway photograph as context, then four diagrams: the four roles, the two catalogs, the platform products, and the data factory with bitemporal views. The earlier photographs stay with the saved causeway version.

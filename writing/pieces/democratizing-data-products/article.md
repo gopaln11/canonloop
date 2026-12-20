@@ -1,73 +1,58 @@
-# Cross the lake on a road you can trust
+# Domain teams can build their own data products
 
-*How domain teams learned to build and support their own data products.*
+*How one enterprise set the roles, the catalogs, and a paved path that teams can reuse.*
 
 ![A single car on a long causeway crossing a calm lake toward the far shore.](/writing/democratizing-data-products/cover.jpg)
 
-A lake does not care how many people need to cross it. For years, one ferry did the crossing. The teams who knew the far shore best stood on the dock and waited for the boat.
+A data lake is useful only after someone turns raw data into a product a team can trust. For years, one central team did that work for everyone else. The picture is a ferry and a causeway. The ferry is the central team. The causeway is a shared path other teams can drive. That picture is only the context. The rest of this article uses the technical names.
 
-You have a chance to let your teams cross the lake themselves and still arrive with data you can trust.
+The problem is capacity. A central team grows only as fast as it can hire. Demand for data products grows with every domain. The teams that know the source data best wait for a team that knows it less well. In 2019, Zhamak Dehghani wrote that a central lake team does not scale when sources and consumers multiply. Ownership has to move to the domains, with a self-serve platform under them.
 
-Build the road once. Then teams cross without waiting.
+## Leadership, sponsorship, and roles
 
-## The ferry was the right first crossing
+The enterprise did not start with a tool purchase. It started by assembling leadership and buying in sponsorship. Leadership committees gave the work a mandate and kept it tied to the business. Each domain named a business owner and a data owner, so one leader was accountable for that domain's data. A data governance role kept definitions and quality rules day to day. An operating-model workstream brought together groups that had never had to agree on how data work gets done.
 
-In the early years, the water was hard to work. The tools were new. The people who could run them were few. One central team made sense. You pooled the rare skill, and the first data products got built.
+Four roles pass the work around. A consumer looks for a trusted data product and, if one exists, uses it without filing a request. If none exists, the owner of that domain decides whether the gap is worth filling. A creator builds the product to the shared standards, supports it, and publishes it. The platform provider supplies the tools, the policy, and the support that make each step possible. Owners drive demand. Creators manage supply.
 
-That ferry was the right boat for that water. A small crew can cross a lake. A small crew cannot carry every team that later wants the same trip.
+![Four roles in a line: consumer, owner, creator, and platform provider, with the work returning to the next consumer.](/writing/democratizing-data-products/four-roles.svg)
 
-The skills were scarce because the tools were heavy. Parallel processing and the lakes built on it needed specialists. Hiring them was slow. Training them was slower. One crew, in one place, was how the first crossings happened.
+Two creator roles carry the build. A Data Product Creator is accountable for the data products a business domain needs. Most do this part time, from business-aligned IT. An Enterprise Data Product Creator is a full-time specialist in the central data office, for complex or cross-domain work. Simple, local work stays in the domain. Complex or cross-cutting work goes to the specialist. A data steward sits with them and keeps the definitions.
 
-## A dock queue is not a plan
+The sources for this article do not name the business domains. They describe domain teams that can build and support their own data products once the roles, the curriculum, and the platform are in place. No domain name is added here.
 
-The tools got easier. The demand did not. Every group wanted a product of its own. The ferry still had one deck. The line on the dock grew with every new team, and the crew grew only as fast as you could hire.
+## A curriculum before a wider rollout
 
-The people waiting knew their own water. The crew on the boat knew the tools. A queue put the people who understood the data least in charge of the wait.
+A platform nobody knows how to use is only a cost. A separate workstream wrote the curriculum. It covers the life of a data product in four phases: define and plan, implement, deploy, and operate. Each phase names one paved path of technologies for the work at hand. The curriculum was written when coding assistants were already in use, so the lessons assume that help.
 
-![Cars and people waiting on a dock for a small ferry, with the far shore across the lake.](/writing/democratizing-data-products/ferry.jpg)
+Training runs in cohorts. A pilot of experienced engineers came first. Larger cohorts followed. Each cohort gets a readiness check, a hands-on week in a training environment, and a capstone that shows the team can build on the path. Badges add up to a certification. People who pass are certified to build and support data products.
 
-In 2019, Zhamak Dehghani wrote that a central lake team does not scale when the sources and the readers multiply. The work has to move to the domains, with a shared platform under them. That is the same dock problem, said in data words.
+## Governance and architecture define the catalogs
 
-## Pave the road, then teach the drive
+Data governance and architecture work together on the catalogs. They define source-aligned catalogs, which describe data as the source system records it, and domain-aligned catalogs, which describe the data products a domain owns and shares. A team owns its product. Another team finds that product in the catalog, reads the data contract, and uses it. Definitions, quality rules, and the contract travel with the product, so sharing does not depend on a private hand-off.
 
-You did not start with the asphalt. You started with who may open a lane. Leaders gave the work a mandate. Each domain got a business owner and a data owner. A governance role kept the definitions and the quality rules. Groups that had never agreed on how data work gets done sat together until they did.
+![Two catalogs side by side: a source-aligned catalog and a domain-aligned catalog.](/writing/democratizing-data-products/catalogs.svg)
 
-Four roles pass the work around. A consumer looks for a trusted product and uses it, without asking anyone. If none exists, the owner decides the gap is worth filling. A creator builds the product and publishes it. The platform team keeps the road open: the tools, the rules, and the support. Each product a creator publishes is one more crossing the next consumer can make alone.
+Guidelines say what good looks like. Governance says who decides. Guardrails stop the mistakes that a guideline only warns about. Those three rules sit on the path, so a domain team does not invent its own controls for each product.
 
-A road nobody can drive is only a cost. So you taught the path before you called it paved. The lessons follow the trip from start to finish: define and plan, implement, deploy, and operate. Each phase names one way to do the work. You wrote them while assistants were already helping people write code, so the lessons assume that help.
+## The paved path is a reusable framework
 
-Two kinds of drivers came out of that. A data product creator is accountable for a domain's products, often part time, close to the business. An enterprise data product creator is a full-time specialist, for work that crosses domains or gets too hard for one team. Owners ask for the trip. Creators make it.
+The paved path is not a slide. It is a reusable framework, built by platform engineers, data engineers, product managers, governance specialists, and operations teams over years of use. It settles the questions that have one right answer, so a domain team spends its time on the questions that do not. A team may still build off the path. The path is the supported way, and it is faster because the hard choices are already made.
 
-![A learner at the wheel and an instructor in the passenger seat, on a road beside a lake.](/writing/democratizing-data-products/lesson.jpg)
+The platform team and the advanced data engineering team build the platform products and the reusable components. They vend engineering workspaces and analytical workspaces. A team requests a workspace and starts with the access it needs. They provide the orchestration engines. Airflow on Astro schedules the work, and a pipeline can wait for another team's pipeline without a manual hand-off. They provide monitoring and alerting dashboards, tied to the service level the product promised. A product that cannot be supported is not finished.
 
-The road itself is six parts, in the order a creator meets them.
+![Three platform products: workspaces, orchestration, and monitoring with alerting.](/writing/democratizing-data-products/platform.svg)
 
-1. A workspace, ready to use. One request, and the team can start. This is the lake in the box.
-2. A timetable. Airflow on Astro runs the jobs. One team's work can wait for another team's work, without a person carrying a message.
-3. One on-ramp. Datasets come in by a single route, so the first step looks the same for every team.
-4. Marked lanes. Bring the data in, store it, clean it, and publish it, the same way each time. Around those lanes sit three rules: guidelines, governance, and guardrails. Guidelines are the signs. Governance is who may open a lane. Guardrails stop the mistake the sign only warns about.
-5. A log with two clocks. The curation tools keep a record of when a thing happened, and of when you learned it. An auditor asks both questions. The log answers both, without a rebuild.
-6. A road crew from day one. Written steps, and monitors tied to the service level you promised. A product you cannot support is not finished.
+## The data factory, dbt, and bitemporal views
 
-![An empty paved lane on a causeway, with rails and water on both sides.](/writing/democratizing-data-products/road.jpg)
+The data factory is the shared route for onboarding and curating datasets of several flavors. The first step looks the same for every team, whether the source is a file, a database, or a feed the domain already runs. Ingestion, storage, curation, and publishing follow one pattern.
 
-![A short bridge span on the crossing, with one car on the deck and open water below.](/writing/democratizing-data-products/bridge.jpg)
+Curation uses dbt frameworks that teams reuse rather than rewrite. Those frameworks build bitemporal views. One clock records when a fact was true. The other records when the firm stored that fact. Audit and regulatory review ask both questions. A bitemporal view answers both without a rebuild.
 
-None of these parts is clever alone. They matter because they arrive together, already agreed with the people who govern the data and the people who support it.
+![The data factory path: onboard, curate with dbt, keep a bitemporal view, and publish.](/writing/democratizing-data-products/data-factory.svg)
 
-Then the classes. A pilot of experienced engineers went first. Larger groups followed. Each group gets a readiness check, a hands-on week on a practice road, and a final drive where they show they can use the real one. People who pass are certified.
+## What changes for a domain
 
-![The far end of the causeway, where the road meets a quiet street and people walk on.](/writing/democratizing-data-products/far-shore.jpg)
-
-Group after group, domain teams gain people who can build and support their own products. Capacity no longer depends on how fast the central team hires. It grows with every team you certify.
-
-The central team has not gone away. It keeps the causeway, keeps the rules honest, and teaches. The domain teams are no longer standing on the dock. They build what they need, support what they build, and spend their time on what the data tells them.
-
-You have a chance to let your teams cross the lake themselves and still arrive with data you can trust.
-
-Pick one domain this quarter. A second team starts crossing.
-
-The ferry is still there for the hard spans. Most mornings, the road is enough. The point was never the boat. The point was the work waiting on the far shore.
+A certified creator in a domain can request a workspace, take a dataset through the data factory, curate it with the shared dbt framework, publish the product to the domain catalog, and support it with the monitoring the platform already runs. The central team has not gone away. It runs the platform, keeps the standards, and teaches. Domain teams are no longer waiting on one build queue. They build what they need and support what they build.
 
 ## Source
 

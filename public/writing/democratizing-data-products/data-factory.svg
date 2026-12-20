@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Data factory, dbt curation, and bitemporal views">
+  <rect width="1280" height="720" fill="#f6f3ee"/>
+  <text x="640" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#1c1917">Data factory, then a record an auditor can use</text>
+  <rect x="60" y="150" width="250" height="180" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="185" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1c1917">Onboard</text>
+  <text x="185" y="275" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">Datasets of</text>
+  <text x="185" y="302" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">several flavors</text>
+  <rect x="360" y="150" width="250" height="180" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="485" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1c1917">Curate</text>
+  <text x="485" y="275" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">dbt frameworks</text>
+  <text x="485" y="302" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">shared by teams</text>
+  <rect x="660" y="150" width="250" height="180" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="785" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1c1917">Bitemporal</text>
+  <text x="785" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1c1917">view</text>
+  <text x="785" y="300" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">Two clocks</text>
+  <rect x="960" y="150" width="250" height="180" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="1085" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1c1917">Publish</text>
+  <text x="1085" y="275" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">To the catalog</text>
+  <text x="1085" y="302" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">for other teams</text>
+  <path d="M310 240 H360" stroke="#9a3412" stroke-width="3"/>
+  <path d="M610 240 H660" stroke="#9a3412" stroke-width="3"/>
+  <path d="M910 240 H960" stroke="#9a3412" stroke-width="3"/>
+  <text x="640" y="430" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#1c1917">One clock: when the fact was true.</text>
+  <text x="640" y="475" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#1c1917">The other clock: when the firm recorded it.</text>
+  <text x="640" y="545" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#44403c">Audit and regulatory review ask both questions. The view answers both.</text>
+</svg>

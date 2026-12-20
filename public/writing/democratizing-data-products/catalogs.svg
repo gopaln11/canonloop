@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Source-aligned and domain-aligned catalogs">
+  <rect width="1280" height="720" fill="#f6f3ee"/>
+  <text x="640" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#1c1917">Governance and architecture define the catalogs</text>
+  <rect x="80" y="130" width="500" height="280" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="330" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1c1917">Source-aligned catalog</text>
+  <text x="330" y="250" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#44403c">Data as the source system</text>
+  <text x="330" y="282" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#44403c">records it</text>
+  <text x="330" y="340" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#78716c">Owned with the source</text>
+  <rect x="700" y="130" width="500" height="280" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="950" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1c1917">Domain-aligned catalog</text>
+  <text x="950" y="250" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#44403c">Data products a domain</text>
+  <text x="950" y="282" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#44403c">owns and shares</text>
+  <text x="950" y="340" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#78716c">Published for other teams</text>
+  <path d="M580 270 H700" stroke="#9a3412" stroke-width="3"/>
+  <text x="640" y="500" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1c1917">A team owns its product. Another team finds it, trusts the contract, and uses it.</text>
+  <text x="640" y="560" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">Data contracts, definitions, and quality rules travel with the product.</text>
+</svg>

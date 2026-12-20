@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Four roles: consumers, owners, creators, and platform providers">
+  <rect width="1280" height="720" fill="#f6f3ee"/>
+  <text x="640" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#1c1917">Four roles pass the work around</text>
+  <rect x="70" y="140" width="250" height="200" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="195" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1c1917">Consumer</text>
+  <text x="195" y="255" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">Finds a trusted</text>
+  <text x="195" y="282" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">product and uses it</text>
+  <rect x="370" y="140" width="250" height="200" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="495" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1c1917">Owner</text>
+  <text x="495" y="255" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">Decides a gap</text>
+  <text x="495" y="282" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">is worth filling</text>
+  <rect x="670" y="140" width="250" height="200" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="795" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1c1917">Creator</text>
+  <text x="795" y="255" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">Builds, supports,</text>
+  <text x="795" y="282" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">and publishes</text>
+  <rect x="970" y="140" width="250" height="200" rx="8" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <text x="1095" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1c1917">Platform</text>
+  <text x="1095" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1c1917">provider</text>
+  <text x="1095" y="278" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">Tools, rules,</text>
+  <text x="1095" y="305" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#44403c">and support</text>
+  <path d="M320 240 H370" stroke="#9a3412" stroke-width="3"/>
+  <path d="M620 240 H670" stroke="#9a3412" stroke-width="3"/>
+  <path d="M920 240 H970" stroke="#9a3412" stroke-width="3"/>
+  <path d="M1095 340 V430 H195 V340" fill="none" stroke="#9a3412" stroke-width="3"/>
+  <text x="640" y="500" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1c1917">Owners drive demand. Creators manage supply.</text>
+  <text x="640" y="545" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#44403c">A published product is one more thing the next consumer can find alone.</text>
+  <text x="640" y="640" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#78716c">Business owner and data owner sit with the domain. A steward keeps the definitions.</text>
+</svg>
