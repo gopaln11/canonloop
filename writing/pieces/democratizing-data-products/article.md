@@ -6,7 +6,7 @@
 
 Democratizing data product creation is a collaborative effort. It needs buy-in from leadership, from the domains, and from the teams that govern, design, and run the platform. The aim is practical. The organization needs trusted data products, and the teams that know the data should be able to build and support them, without giving up standards, support, or control.
 
-The Enterprise data office was the right start. Early on, the skills were rare. Parallel-processing frameworks and the data lakes built on them needed specialists who were hard to hire and slow to train. Until then, the work was machine learning models built by data science teams. The Enterprise data office pooled that talent and got the first models out.
+The Enterprise data office was the right start. Early on, the skills were rare. Parallel-processing frameworks and the data lakes built on them needed data engineers, platform engineers, data product managers, data architects, and data analysts. Those people were hard to hire and slow to train. The Enterprise data office pooled that talent and got the first analytics and ML solutions out.
 
 The limit later was capacity and domain knowledge. The tools got better, and building a pipeline needed a rare skill set less and less. Demand did not slow down. The Enterprise data office grows only as fast as it can hire. Business teams understand their data best. The org cannot hold the detail of every line.
 

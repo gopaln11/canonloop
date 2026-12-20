@@ -80,8 +80,12 @@ export function articleFindings(article: string): Finding[] {
   const need = [
     "Democratize data product creation through domain teams",
     "Enterprise data office",
-    "machine learning",
-    "data science",
+    "data engineers",
+    "platform engineers",
+    "data product managers",
+    "data architects",
+    "data analysts",
+    "analytics and ML",
     "Enterprise engineers",
     "transitioned ownership",
     "standardisation",
@@ -101,7 +105,10 @@ export function articleFindings(article: string): Finding[] {
   }
   if (/central team/i.test(article)) findings.push({ rule: "article-office", detail: "central team is still in the article" });
   if (/analytics and AI solutions/i.test(article)) {
-    findings.push({ rule: "article-ml", detail: "The early work is still described as analytics and AI solutions" });
+    findings.push({ rule: "article-ml", detail: "The early work still says analytics and AI solutions" });
+  }
+  if (/machine learning models built by data science/i.test(article)) {
+    findings.push({ rule: "article-ml", detail: "The removed machine-learning sentence is back" });
   }
   const standard = section(article, "Standards, catalogs, and ownership");
   const standardPara = standard.split("\n\n").find((para) => para.startsWith("The standard layer")) ?? "";

@@ -26,7 +26,7 @@ A piece is files, not a runner. Each role below writes one file. A later model m
 
 - Save the current article before a rewrite.
 - Call the central function the Enterprise data office. Use org or organization for the wider firm.
-- The early work was machine learning models built by data science teams.
+- Name the early specialists: data engineers, platform engineers, data product managers, data architects, and data analysts. The first work out was analytics and ML solutions. Do not add a sentence that the early work was machine learning models built by data science teams.
 - Industry quotes must speak to data products, domain ownership, or the bottleneck. Do not quote a firm only to prove it has lines of business.
 - Do not stack publisher or company names in one paragraph. Use the idea to frame the statement. A name may appear at most four times before Sources.
 - The leadership section carries no company names.
