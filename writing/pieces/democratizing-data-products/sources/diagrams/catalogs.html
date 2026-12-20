@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; background: #0B2545; }
+    body { width: 1100px; height: 860px; font-family: Inter, "Noto Sans", sans-serif; color: #F7F4EE; }
+    .wrap { padding: 36px 42px 28px; }
+    .kicker { color: #B08D57; letter-spacing: 0.16em; font-size: 13px; text-transform: uppercase; }
+    h1 { margin: 8px 0 6px; font-size: 34px; font-weight: 650; }
+    .sub { color: #D9D3C7; font-size: 16px; margin-bottom: 22px; }
+    .row { display: flex; gap: 18px; align-items: stretch; }
+    .blob { border-radius: 36px 64px 32px 58px; padding: 28px 28px 24px; min-height: 132px; overflow: visible; }
+    .source { background: #102A43; border: 2px solid #B08D57; flex: 1; }
+    .domain { background: #B08D57; color: #0B2545; flex: 1; }
+    .app { background: #EFE6D6; color: #0B2545; flex: 1; }
+    .research { background: #16324F; border: 2px dashed #B08D57; flex: 1; }
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    p { margin: 0; font-size: 15px; line-height: 1.35; }
+    .market { margin-top: 22px; background: #102A43; border-radius: 40px 80px 36px 70px; padding: 18px 26px; border: 2px solid #B08D57; }
+    .market h2 { color: #EFE6D6; }
+    .foot { margin-top: 18px; color: #EFE6D6; font-size: 16px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">Marketplace</div>
+    <h1>Find a product, and see what it is</h1>
+    <div class="sub">Technical, business, and operational metadata answer the consumer's questions.</div>
+    <div class="row">
+      <div class="blob source">
+        <h2>Source-aligned</h2>
+        <p>Data as the source system records it. Owned with the source.</p>
+      </div>
+      <div class="blob domain">
+        <h2>Domain-aligned</h2>
+        <p>Products a domain owns and shares. Published for other teams.</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 16px;">
+      <div class="blob app">
+        <h2>Application catalog</h2>
+        <p>Each domain's sandbox. A product stays here until the domain publishes it.</p>
+      </div>
+      <div class="blob research">
+        <h2>Research catalog</h2>
+        <p>Prototyping only. Every entry carries an expiry date.</p>
+      </div>
+    </div>
+    <div class="market">
+      <h2>Consume from source or domain</h2>
+      <p>Teams must always consume a published product from the source-aligned catalog or the domain-aligned catalog. The application catalog and the research catalog are not a production source.</p>
+    </div>
+    <div class="foot">Governance and architecture define the catalogs. A product without an owner is not ready to share.</div>
+  </div>
+</body>
+</html>

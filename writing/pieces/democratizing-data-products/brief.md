@@ -4,7 +4,7 @@ Slug: `democratizing-data-products`
 
 ## Thoughts
 
-The first blog told how a large enterprise moved data product creation from one central build team to domain teams on a paved path. Later drafts drifted: a causeway carried through the whole piece, then a technical case write-up, then a strategy article. The current article starts from the first version and takes the later technical pieces that still serve the core objective. Domain teams can build and support their own data products. The work is collaborative and needs buy-in. The limit is domain knowledge and capacity.
+The first blog told how a large enterprise moved data product creation from the Enterprise data office to domain teams on a paved path. Later drafts drifted: a causeway carried through the whole piece, then a technical case write-up, then a strategy article. The current article starts from the first version and takes the later technical pieces that still serve the core objective. Domain teams can build and support their own data products. The work is collaborative and needs buy-in. The limit is domain knowledge and capacity.
 
 ## Listener
 
@@ -38,6 +38,7 @@ The pictures use one industry case, CIBC's Retail and Commercial Banking lines. 
 - `sources/article-v6-readable.md` is the readable draft before the banking pictures.
 - `sources/article-v7-banking.md` is the banking-lines draft.
 - `sources/article-v8-cibc.md` is the accepted CIBC article, saved before the publisher pass.
+- `sources/article-v9-publishers.md` is the publisher pass, saved before the Enterprise data office rewrite.
 - `sources/style-notes.md` records the publisher articles and the three words taken from each.
 - `sources/diagrams/02-banking-lines.html` is the source for the v7 picture. The current article does not use it.
 - `sources/images-v1/` holds the first version's diagrams.
@@ -46,7 +47,7 @@ The pictures use one industry case, CIBC's Retail and Commercial Banking lines. 
 
 ## Pictures
 
-The current article uses PNG diagrams: CIBC before and after, the four roles, the two catalogs, the paved path, and the path from curriculum to certification. The files sit in `images/` beside the article, and the studio serves the same files from `/writing/democratizing-data-products/images/`. Older pictures stay because saved drafts still name them.
+The current article uses PNG diagrams: CIBC before and after, the four roles, the marketplace, the paved path, and the path from curriculum to certification. The files sit in `images/` beside the article, and the studio serves the same files from `/writing/democratizing-data-products/images/`. Older pictures stay because saved drafts still name them.
 
 ## Scale figures included
 

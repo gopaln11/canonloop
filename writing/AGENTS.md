@@ -11,6 +11,8 @@ A piece is files, not a runner. Each role below writes one file. A later model m
 | Article | `article.md` | Copy a publisher page, invent a quote, or bring back a dropped analogy |
 | Sources | `sources/` | Overwrite a saved draft. A new pass copies the current article first |
 | Pictures | `images/` and `public/writing/<slug>/images/` | Leave a picture the article names missing from the public folder |
+| Validator | a finding list | Rewrite the article, invent a quote, or fetch a link |
+| Evaluator | pass or fail | Loosen a rule, or join the video bench |
 
 ## Order
 
@@ -19,6 +21,19 @@ A piece is files, not a runner. Each role below writes one file. A later model m
 3. Keep the grid short.
 4. Write the article from the grid, the brief, and the sources.
 5. Put every picture the article names in both image folders.
+
+## Guardrails
+
+- Save the current article before a rewrite.
+- Call the central function the Enterprise data office. Use org or organization for the wider firm.
+- The early work was machine learning models built by data science teams.
+- Industry quotes must speak to data products, domain ownership, or the bottleneck. Do not quote a firm only to prove it has lines of business.
+- Do not stack publisher or company names in one paragraph. Use the idea to frame the statement. A name may appear at most four times before Sources.
+- The leadership section carries no company names.
+- Enterprise engineers enable the domain, then transition ownership to it.
+- The standard layer covers integrating, ingestion, and standardisation, and removes redundant pipelines and process. Curation is the rest.
+- The marketplace holds technical, business, and operational metadata. Each domain has an application catalog as a sandbox. Teams must always consume from a source-aligned or domain-aligned product. A research catalog is for prototyping and carries an expiry date.
+- Run the validator and the evaluator before calling a draft done. Picture checks and Decker checks are in `writing/validate.ts`.
 
 ## This piece
 

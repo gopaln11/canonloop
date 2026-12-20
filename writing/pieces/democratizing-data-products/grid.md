@@ -1,6 +1,6 @@
 **Opening SHARP**
 
-A bank’s lines of business know their own data. One central team cannot hold that knowledge, or that capacity, for Retail Banking, Commercial Banking, and the lines beside them.
+A bank’s lines of business know their own data. The Enterprise data office cannot hold that knowledge, or that capacity, for Retail Banking, Commercial Banking, and the lines beside them.
 
 **Point of View**
 
@@ -8,11 +8,11 @@ Domain teams can build and support their own data products, when leadership, the
 
 **General Action Step**
 
-Take one line through sponsorship, the path, and certification.
+Take one line through.
 
 **Benefit**
 
-The organization gets a product from the team that knows the data.
+Products from the domain.
 
 **Key Point 1**
 
@@ -27,8 +27,8 @@ The work starts with people and a plan.
 People and the path are built before scale.
 
 - Curriculum and certification
-- Architecture and the platform pick the products
-- Reusable frameworks run the same way each time
+- Platform picks stay shared
+- Frameworks run the same way
 
 **Key Point 3**
 
@@ -44,11 +44,11 @@ Domain teams can build and support their own data products, when leadership, the
 
 **Specific Action Step**
 
-Certify the next cohort this quarter.
+Certify next cohort this quarter.
 
 **Benefit**
 
-More associates can build and support a line’s products.
+More certified domain creators.
 
 **Closing SHARP**
 
