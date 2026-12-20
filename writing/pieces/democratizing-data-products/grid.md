@@ -1,46 +1,46 @@
 **Opening SHARP**
 
-A data lake is useful only after someone turns raw data into a product a team can trust. For years, one central team did that work. The ferry and the causeway are the context. The work itself has technical names.
+An enterprise does not lack data. It lacks enough trusted data products for the work the organization runs. One central team cannot build them all. The ferry and the causeway are only the context.
 
 **Point of View**
 
-You can let domain teams build data products they can support, on a path the enterprise has already paved.
+You can federate data product creation and still give the organization products it can trust and support.
 
 **General Action Step**
 
-Pave one reusable path.
+Federate one domain first.
 
 **Benefit**
 
-Domains build without waiting.
+The organization waits less.
 
 **Key Point 1**
 
-Leadership named the roles.
+Leadership names the split.
 
-- Committees bought in sponsorship
-- Owners stayed accountable
-- Creators took the build
+- Sponsorship before tools
+- Domain owns the product
+- Center owns the platform
 
 **Key Point 2**
 
-Catalogs made sharing possible.
+Catalogs make sharing safe.
 
 - Source-aligned catalogs
 - Domain-aligned catalogs
-- Contracts traveled with products
+- Contracts travel with products
 
 **Key Point 3**
 
-The platform made the path real.
+One path serves every domain.
 
-- Workspaces on request
-- dbt and bitemporal views
-- Monitoring from day one
+- Curriculum before rollout
+- Workspaces and data factory
+- Support from day one
 
 **Point of View**
 
-You can let domain teams build data products they can support, on a path the enterprise has already paved.
+You can federate data product creation and still give the organization products it can trust and support.
 
 **Specific Action Step**
 
@@ -48,8 +48,8 @@ Certify one domain this quarter.
 
 **Benefit**
 
-A second team can publish.
+A second domain can publish.
 
 **Closing SHARP**
 
-The central team still runs the platform. The domain team builds the product, publishes it to the catalog, and supports it.
+The center still runs the platform. The domain builds the product, publishes it, and supports it. The organization gets the product without one build queue.

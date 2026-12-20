@@ -12,6 +12,10 @@ test("the rewrite carries the causeway and drops the refinery", async () => {
   assert.match(first, /refinery/i);
   const saved = await readFile(path.join(piece, "sources", "article-v3-causeway.md"), "utf8");
   assert.match(saved, /causeway/i);
+  const technical = await readFile(path.join(piece, "sources", "article-v4-technical.md"), "utf8");
+  assert.match(technical, /Domain teams can build/);
+  assert.match(article, /federate/i);
+  assert.match(article, /democratize/i);
   assert.match(article, /source-aligned/i);
   assert.match(article, /bitemporal/i);
   assert.match(article, /four-roles\.svg/);
