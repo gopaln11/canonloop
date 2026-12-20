@@ -35,13 +35,18 @@ The pictures use one industry case, CIBC's Retail and Commercial Banking lines. 
 - `sources/article-v3-causeway.md` is the causeway rewrite.
 - `sources/article-v4-technical.md` is the technical draft. The current article takes catalogs, workspaces, dbt, bitemporal views, and monitoring from it.
 - `sources/article-v5-strategy.md` is the strategy draft.
+- `sources/article-v6-readable.md` is the readable draft before the banking pictures.
+- `sources/article-v7-banking.md` is the banking-lines draft.
+- `sources/article-v8-cibc.md` is the accepted CIBC article, saved before the publisher pass.
+- `sources/style-notes.md` records the publisher articles and the three words taken from each.
+- `sources/diagrams/02-banking-lines.html` is the source for the v7 picture. The current article does not use it.
 - `sources/images-v1/` holds the first version's diagrams.
 - `sources/notes.md` is the short fact list used for the rewrite.
 - The attached talk is a Decker practice story about coaching a youth team. It is a model of an opening story. It is not part of this article, and the recording is not stored here.
 
 ## Pictures
 
-The current article uses PNG diagrams: banking lines at one desk or on a shared street, the four roles, the two catalogs, the six parts of the paved path, and the path from curriculum to certification. The files sit in `images/` beside the article, and the studio serves the same files from `/writing/democratizing-data-products/images/`.
+The current article uses PNG diagrams: CIBC before and after, the four roles, the two catalogs, the paved path, and the path from curriculum to certification. The files sit in `images/` beside the article, and the studio serves the same files from `/writing/democratizing-data-products/images/`. Older pictures stay because saved drafts still name them.
 
 ## Scale figures included
 

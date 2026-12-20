@@ -2,6 +2,8 @@
 
 Agents are grouped by domain. A domain can hold more than one agent later. This bench starts with one agent per domain, each with a single write on the spec.
 
+This folder is the video bench only. The writing stream has its own roles in `writing/AGENTS.md`. A writing role does not join this pipeline, and a video agent does not write a piece.
+
 ```
 agents/
   intake/briefkeeper/       goal, audience, length, monetization

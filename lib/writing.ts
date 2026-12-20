@@ -12,6 +12,7 @@ export type Piece = {
   savedVersion: string;
   technicalVersion: string;
   firstVersion: string;
+  acceptedVersion: string;
 };
 
 function safeSlug(slug: string): boolean {
@@ -38,15 +39,26 @@ export async function readPiece(slug: string): Promise<Piece | null> {
   if (!safeSlug(slug)) return null;
   const dir = path.join(ROOT, slug);
   try {
-    const [brief, grid, article, technicalVersion, savedVersion, firstVersion] = await Promise.all([
+    const [brief, grid, article, technicalVersion, savedVersion, firstVersion, acceptedVersion] = await Promise.all([
       readFile(path.join(dir, "brief.md"), "utf8"),
       readFile(path.join(dir, "grid.md"), "utf8"),
       readFile(path.join(dir, "article.md"), "utf8"),
       readFile(path.join(dir, "sources", "article-v4-technical.md"), "utf8"),
       readFile(path.join(dir, "sources", "article-v3-causeway.md"), "utf8"),
       readFile(path.join(dir, "sources", "article-v1.md"), "utf8"),
+      readFile(path.join(dir, "sources", "article-v8-cibc.md"), "utf8"),
     ]);
-    return { slug, title: titleOf(article, slug), brief, grid, article, technicalVersion, savedVersion, firstVersion };
+    return {
+      slug,
+      title: titleOf(article, slug),
+      brief,
+      grid,
+      article,
+      technicalVersion,
+      savedVersion,
+      firstVersion,
+      acceptedVersion,
+    };
   } catch {
     return null;
   }
