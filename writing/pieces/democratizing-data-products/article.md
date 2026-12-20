@@ -101,7 +101,7 @@ Data governance works with architecture on the catalog definition. A source cata
 
 A domain does not build in the open. It takes source data from the source catalog, and it takes products that other domains have already published. It builds the new data product in its application catalog. That catalog is local. Other teams do not use it. When the product is ready, the domain promotes it to the domain catalog, and only then can another team use it. The research catalog is local too. It is for prototyping, every entry comes with an expiry date, and it is not shared.
 
-![A domain builds in its application catalog from the source catalog and other domain catalogs, then promotes the product to its domain catalog.](images/catalogs.png)
+![The local bench holds the application catalog and the research catalog. The finished product is promoted to the domain catalog on the shared shelf.](images/catalogs.png)
 
 Teams must always consume from a source catalog or a domain catalog. The application catalog and the research catalog are for local use. They are not a production source, and they are not shared with other teams. Interoperability is the point of that rule: a consumer uses a published product, not a private extract and not a prototype that was never meant to last. The product has to be trustworthy, or the marketplace only lists a doubt.
 
