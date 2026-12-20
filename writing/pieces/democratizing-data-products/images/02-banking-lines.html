@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1100px; background: #f4f1ea; color: #1b2430; font-family: "Liberation Sans", Arial, sans-serif; }
+    .wrap { padding: 36px 36px 28px; }
+    h1 { font-size: 40px; letter-spacing: -0.03em; line-height: 1.1; }
+    .sub { margin-top: 10px; color: #4d5662; font-size: 22px; line-height: 1.35; }
+    .panel { margin-top: 22px; background: #fff; border: 1px solid #e3ddd2; border-radius: 20px; padding: 24px; }
+    .kicker { font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+    .before .kicker { color: #b42318; }
+    .after .kicker { color: #0f6e56; }
+    h2 { margin-top: 6px; font-size: 32px; line-height: 1.15; }
+    .queue { margin-top: 18px; display: grid; grid-template-columns: 1fr 280px; gap: 16px; align-items: stretch; }
+    .lines { display: grid; gap: 10px; }
+    .line { display: grid; grid-template-columns: 1fr 36px; align-items: center; gap: 8px; }
+    .card { border: 1.5px solid #d5cfc3; background: #faf8f4; border-radius: 12px; padding: 12px 14px; }
+    .card b { display: block; font-size: 24px; }
+    .card span { display: block; margin-top: 2px; color: #4d5662; font-size: 18px; }
+    .line i { display: block; height: 16px; position: relative; }
+    .line i:before { content: ""; position: absolute; left: 0; right: 10px; top: 7px; height: 3px; background: #b42318; }
+    .line i:after { content: ""; position: absolute; right: 0; top: 1px; border: 8px solid transparent; border-left-color: #b42318; }
+    .desk { align-self: center; background: #fde8e4; border: 2px solid #b42318; border-radius: 16px; padding: 28px 18px; text-align: center; }
+    .desk b { display: block; font-size: 28px; line-height: 1.2; color: #7a1c14; }
+    .desk span { display: block; margin-top: 10px; font-size: 18px; line-height: 1.35; color: #7a1c14; }
+    .note { margin-top: 16px; font-size: 20px; line-height: 1.4; color: #3d4652; }
+    .street { margin-top: 16px; border-radius: 16px; background: #d7efe6; border: 2px solid #0f6e56; padding: 16px; }
+    .road { background: #1f6b56; color: #fff; border-radius: 10px; padding: 12px 14px; text-align: center; font-weight: 700; font-size: 22px; }
+    .signs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .sign { background: #fff; border-radius: 8px; padding: 10px; text-align: center; font-size: 18px; font-weight: 700; color: #0f6e56; }
+    .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .shop { background: #fff; border: 1.5px solid #0f6e56; border-radius: 12px; padding: 12px 14px; }
+    .shop b { display: block; font-size: 24px; }
+    .shop span { display: block; margin-top: 3px; font-size: 18px; color: #24584a; }
+    .keep { margin-top: 12px; background: #16324f; color: #fff; border-radius: 12px; padding: 14px; text-align: center; font-weight: 700; font-size: 20px; }
+    .foot { margin-top: 16px; font-size: 18px; line-height: 1.4; color: #4d5662; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Six banking lines, one queue, or a counter of their own</h1>
+    <p class="sub">Industry examples of lines of business. These are not this organization’s internal unit names.</p>
+    <section class="panel before">
+      <p class="kicker">Before</p>
+      <h2>Every line waits at one records desk</h2>
+      <div class="queue">
+        <div class="lines">
+          <div class="line"><div class="card"><b>Consumer banking</b><span>Accounts in daily use</span></div><i></i></div>
+          <div class="line"><div class="card"><b>Cards</b><span>Authorizations and billing</span></div><i></i></div>
+          <div class="line"><div class="card"><b>Loans and deposits</b><span>Balances, rates, and arrears</span></div><i></i></div>
+          <div class="line"><div class="card"><b>Corporate banking</b><span>Facilities and covenants</span></div><i></i></div>
+          <div class="line"><div class="card"><b>Trade banking</b><span>Letters of credit</span></div><i></i></div>
+          <div class="line"><div class="card"><b>Treasury</b><span>Liquidity and funding</span></div><i></i></div>
+        </div>
+        <div class="desk"><b>Central team</b><span>One desk builds every product. The line waits.</span></div>
+      </div>
+      <p class="note">Demand grows with every line. The desk grows only as fast as it can hire, and it knows each line’s data less well than the line does.</p>
+    </section>
+    <section class="panel after">
+      <p class="kicker">After</p>
+      <h2>Each line keeps a counter on a shared street</h2>
+      <div class="street">
+        <div class="road">Shared street: platform, patterns, and guardrails</div>
+        <div class="signs">
+          <div class="sign">Catalog: the directory</div>
+          <div class="sign">Contract: the receipt</div>
+          <div class="sign">Owner: the counter</div>
+        </div>
+        <div class="shops">
+          <div class="shop"><b>Consumer banking</b><span>Customer and account products</span></div>
+          <div class="shop"><b>Cards</b><span>Card transaction products</span></div>
+          <div class="shop"><b>Loans and deposits</b><span>Deposit and loan products</span></div>
+          <div class="shop"><b>Corporate banking</b><span>Facility and exposure products</span></div>
+          <div class="shop"><b>Trade banking</b><span>Trade document products</span></div>
+          <div class="shop"><b>Treasury</b><span>Liquidity and funding products</span></div>
+        </div>
+      </div>
+      <div class="keep">The center keeps the street: platform, standards, training, and support</div>
+      <p class="note">Another line reads the directory, trusts the receipt, and uses the product. Capacity grows with every certified counter.</p>
+    </section>
+    <p class="foot">Line names follow published banking domain maps: consumer banking, cards, loans and deposits, corporate banking, trade banking, and treasury.</p>
+  </div>
+</body>
+</html>
