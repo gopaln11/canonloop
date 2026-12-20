@@ -14,6 +14,9 @@ test("the article starts from the first version and drops the refinery", async (
   assert.match(saved, /causeway/i);
   const technical = await readFile(path.join(piece, "sources", "article-v4-technical.md"), "utf8");
   assert.match(technical, /Domain teams can build/);
+  const accepted = await readFile(path.join(piece, "sources", "article-v8-cibc.md"), "utf8");
+  assert.match(accepted, /Democratize data product creation through domain teams/);
+  assert.doesNotMatch(accepted, /hub-and-spoke/);
   assert.match(article, /^# Democratize data product creation through domain teams/m);
   assert.match(article, /A strategy for enterprise teams to federated data product creation without giving up standards, support, or control\./);
   assert.match(article, /domain knowledge/i);
@@ -25,8 +28,36 @@ test("the article starts from the first version and drops the refinery", async (
   assert.match(article, /Retail Banking/);
   assert.match(article, /ten cohorts/i);
   assert.match(article, /Data Product Life Cycle/);
+  for (const word of [
+    "stewardship",
+    "hub-and-spoke",
+    "literacy",
+    "flywheel",
+    "reuse",
+    "definitive",
+    "monolith",
+    "marketplace",
+    "enablement",
+    "bottleneck",
+    "DataOps",
+    "trustworthy",
+    "sponsorship",
+    "pilot",
+    "trusted",
+    "interoperability",
+    "discoverable",
+    "observability",
+  ]) {
+    assert.match(article, new RegExp(word, "i"), word);
+  }
+  assert.match(article, /mckinsey\.com/);
+  assert.match(article, /deloitte\.com/);
+  assert.match(article, /pwc\.de/);
+  assert.match(article, /ey\.com/);
+  assert.match(article, /kpmg\.com/);
   assert.doesNotMatch(article, /Published industry maps|internal unit names|Group 1|oil|refinery|refineries|crude|ferry|causeway/i);
   assert.doesNotMatch(article, /[—–]/);
+  assert.doesNotMatch(article, /^\s*\d+\|/m);
   const order = [
     "Opening SHARP",
     "Point of View",

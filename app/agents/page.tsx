@@ -109,6 +109,19 @@ export default function AgentsPage() {
             ))}
           </ul>
         </section>
+        <section id="writing" className="mt-12">
+          <h2 className="font-display text-3xl">Writing stream</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Writing is a separate stream. It does not use these video agents, the review gate, or the Kling brief.
+            A piece is a brief, a grid, an article, and saved sources. The roles are in the writing notes, and the
+            current article is on the writing page.
+          </p>
+          <p className="mt-3 text-sm">
+            <Link href="/writing" className="text-primary">
+              Open the writing stream
+            </Link>
+          </p>
+        </section>
         <p className="mt-12 text-sm text-muted-foreground">
           An illustrated story leaves as a Kling shot list. A type-led explainer leaves as HyperFrames HTML.{" "}
           <a className="text-primary" href="https://github.com/heygen-com/hyperframes">

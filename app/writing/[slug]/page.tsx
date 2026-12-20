@@ -9,6 +9,7 @@ async function PieceView({ slug }: { slug: string }) {
   const piece = await readPiece(slug);
   if (!piece) notFound();
   const article = piece.article.replaceAll("](images/", `](/writing/${piece.slug}/images/`);
+  const accepted = piece.acceptedVersion.replaceAll("](images/", `](/writing/${piece.slug}/images/`);
   const first = piece.firstVersion.replaceAll("](images/", `](/writing/${piece.slug}/v1/`);
   return (
     <article className="space-y-12">
@@ -33,6 +34,15 @@ async function PieceView({ slug }: { slug: string }) {
         <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Article</p>
         <div className="mt-4">
           <WritingBody markdown={article} />
+        </div>
+      </section>
+      <section>
+        <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Saved CIBC version</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Kept as filed. This is the accepted article before the publisher pass.
+        </p>
+        <div className="mt-4">
+          <WritingBody markdown={accepted} />
         </div>
       </section>
       <section>
