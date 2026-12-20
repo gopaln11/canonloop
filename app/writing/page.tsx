@@ -12,10 +12,18 @@ async function PieceList() {
     <ul className="space-y-3">
       {pieces.map((piece) => (
         <li key={piece.slug} className="border border-border px-4 py-4">
-          <Link href={`/writing/${piece.slug}`} className="font-display text-2xl tracking-tight hover:text-primary">
+          <Link href={`/writing/${piece.slug}/read`} className="font-display text-2xl tracking-tight hover:text-primary">
             {piece.title}
           </Link>
-          <p className="mt-1 text-sm text-muted-foreground">Grid, article, and the first version.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            <Link href={`/writing/${piece.slug}/read`} className="text-primary">
+              Read the article
+            </Link>
+            {" · "}
+            <Link href={`/writing/${piece.slug}`} className="text-primary">
+              Grid and saved versions
+            </Link>
+          </p>
         </li>
       ))}
     </ul>

@@ -8,9 +8,15 @@ import { readPiece } from "../../../lib/writing";
 async function PieceView({ slug }: { slug: string }) {
   const piece = await readPiece(slug);
   if (!piece) notFound();
+  const article = piece.article.replaceAll("](images/", `](/writing/${piece.slug}/images/`);
   const first = piece.firstVersion.replaceAll("](images/", `](/writing/${piece.slug}/v1/`);
   return (
     <article className="space-y-12">
+      <p className="text-sm">
+        <Link href={`/writing/${piece.slug}/read`} className="text-primary">
+          Read the article
+        </Link>
+      </p>
       <section>
         <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Brief</p>
         <div className="mt-4">
@@ -26,7 +32,7 @@ async function PieceView({ slug }: { slug: string }) {
       <section>
         <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Article</p>
         <div className="mt-4">
-          <WritingBody markdown={piece.article} />
+          <WritingBody markdown={article} />
         </div>
       </section>
       <section>
