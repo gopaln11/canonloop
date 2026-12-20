@@ -36,3 +36,13 @@ A pilot cohort of experienced engineers came first. Larger cohorts followed. Eac
 ## External fact used
 
 Zhamak Dehghani, "How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh," martinfowler.com, 20 May 2019. The page says a centralized model can work for a simpler domain, and that it fails for enterprises with rich domains, many sources, and many consumers. Opened 20 December 2026.
+
+Boston Consulting Group, "Federated Data Governance Model." The financial-institution domain map names consumer banking, cards, loans and deposits, corporate banking, trade banking, and group treasury. Opened 20 December 2026.
+
+CIBC, "Evolving Data Strategy at Major Canadian Bank," DZone, 28 July 2023. Names Retail and Commercial Banking, and source data for mortgages, lines of credit, and loans. Opened 20 December 2026.
+
+JPMorgan Chase, AWS Big Data Blog, 5 May 2021. Describes data products across the bank's lines of business. Opened 20 December 2026.
+
+## Scale figures the owner asked to include
+
+Ten cohorts. Each cohort had one week of personal training and a capstone. Hundreds of associates graduated as data product creators.

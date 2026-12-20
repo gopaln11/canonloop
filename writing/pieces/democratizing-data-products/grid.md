@@ -1,6 +1,6 @@
 **Opening SHARP**
 
-The organization needs trusted data products. Domain teams know the data. One central team cannot hold that knowledge, or that capacity, for every group.
+A bank’s lines of business know their own data. One central team cannot hold that knowledge, or that capacity, for consumer banking, cards, loans, and the other lines at once.
 
 **Point of View**
 
@@ -8,7 +8,7 @@ Domain teams can build and support their own data products, when leadership, the
 
 **General Action Step**
 
-Certify one domain to build on the paved path.
+Take one line through sponsorship, the path, and certification.
 
 **Benefit**
 
@@ -16,27 +16,27 @@ The organization gets a product from the team that knows the data.
 
 **Key Point 1**
 
-Buy-in comes before tools.
+The work starts with people and a plan.
 
-- Leadership gives the mandate
-- Domains own the products
-- Four roles pass the work around
+- Leadership and sponsors take ownership
+- Governance brings them along
+- Workstreams align the rollout
 
 **Key Point 2**
 
-Catalogs make sharing safe.
+People and the path are built before scale.
 
-- Source-aligned catalogs
-- Domain-aligned catalogs
-- Contracts travel with products
+- Curriculum and certification
+- Architecture and the platform pick the products
+- Reusable frameworks run the same way each time
 
 **Key Point 3**
 
-One paved path serves every domain.
+Standards and ownership stay shared.
 
-- Curriculum before a wider rollout
-- Workspaces, orchestration, and the data factory
-- Support, monitoring, and bitemporal views
+- Standard layer and curation layer
+- Source-aligned and domain-aligned catalogs
+- The line owns the product
 
 **Point of View**
 
@@ -44,12 +44,12 @@ Domain teams can build and support their own data products, when leadership, the
 
 **Specific Action Step**
 
-Certify one domain this quarter.
+Certify the next cohort this quarter.
 
 **Benefit**
 
-A second domain can publish.
+More associates can build and support a line’s products.
 
 **Closing SHARP**
 
-The center still runs the platform. The domain builds the product, publishes it, and supports it. Capacity grows with every certified team, and the domain knowledge stays with the team that has it.
+Ten cohorts and hundreds of creators showed the path can scale. The next step is a data product life cycle, with AI skills, and with ownership still on the line.

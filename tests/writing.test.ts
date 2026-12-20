@@ -18,8 +18,12 @@ test("the article starts from the first version and drops the refinery", async (
   assert.match(article, /domain knowledge/i);
   assert.match(article, /source-aligned/i);
   assert.match(article, /bitemporal/i);
+  assert.match(article, /images\/02-banking-lines\.png/);
   assert.match(article, /images\/03-operating-model-loop\.png/);
-  assert.doesNotMatch(article, /oil|refinery|refineries|crude|ferry|causeway/i);
+  assert.match(article, /consumer banking/i);
+  assert.match(article, /ten cohorts/i);
+  assert.match(article, /Data Product Life Cycle/);
+  assert.doesNotMatch(article, /Group 1|oil|refinery|refineries|crude|ferry|causeway/i);
   assert.doesNotMatch(article, /[—–]/);
   const order = [
     "Opening SHARP",

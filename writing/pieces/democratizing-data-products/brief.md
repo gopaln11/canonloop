@@ -16,11 +16,12 @@ Show that domain teams can build and support their own data products, when leade
 
 ## Picture
 
-The first version's diagrams stay: the queue against the paved path, the four roles, the six parts of the path, and the path from curriculum to a certified team. A catalog diagram shows source-aligned and domain-aligned catalogs. The oil refinery is gone. The ferry and causeway explanation is gone.
+The before-and-after picture now names banking lines of business from published industry maps, and the after side uses a shared-street analogy. The four roles, the catalogs, the paved path, and the certification flow stay. The oil refinery is gone. The ferry and causeway explanation is gone.
 
 ## What stayed out
 
-- Headcounts, cohort dates, cohort sizes, and quality targets. Those figures were drafts and were not cleared.
+- Cohort dates and quality targets. Those figures were drafts and were not cleared.
+- Internal business-unit codes. The banking line names in the article are industry examples from published maps, not this organization’s units.
 - Internal site addresses, ticket keys, and people's names.
 - The company name, and the lake and crossing names used at work.
 - The oil and refinery comparison, including the quotes that carried it.
@@ -40,4 +41,8 @@ The first version's diagrams stay: the queue against the paved path, the four ro
 
 ## Pictures
 
-The current article uses PNG diagrams: the queue against the paved path, the four roles, the two catalogs, the six parts of the paved path, and the path from curriculum to certification. The files sit in `images/` beside the article, and the studio serves the same files from `/writing/democratizing-data-products/images/`.
+The current article uses PNG diagrams: banking lines at one desk or on a shared street, the four roles, the two catalogs, the six parts of the paved path, and the path from curriculum to certification. The files sit in `images/` beside the article, and the studio serves the same files from `/writing/democratizing-data-products/images/`.
+
+## Scale figures included
+
+The owner asked to include these: ten cohorts, one week of personal training and a capstone, and hundreds of associates graduating as data product creators.
