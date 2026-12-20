@@ -39,6 +39,7 @@ The pictures use one industry case, CIBC's Retail and Commercial Banking lines. 
 - `sources/article-v7-banking.md` is the banking-lines draft.
 - `sources/article-v8-cibc.md` is the accepted CIBC article, saved before the publisher pass.
 - `sources/article-v9-publishers.md` is the publisher pass, saved before the Enterprise data office rewrite.
+- `sources/article-v10-office.md` is the Enterprise data office rewrite, saved before the specialist and ML wording pass.
 - `sources/style-notes.md` records the publisher articles and the three words taken from each.
 - `sources/diagrams/02-banking-lines.html` is the source for the v7 picture. The current article does not use it.
 - `sources/images-v1/` holds the first version's diagrams.
