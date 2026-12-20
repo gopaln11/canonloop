@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; background: #0B2545; }
+    body { width: 1100px; height: 760px; font-family: Inter, "Noto Sans", sans-serif; color: #F7F4EE; }
+    .wrap { padding: 36px 42px; position: relative; height: 688px; }
+    .kicker { color: #B08D57; letter-spacing: 0.16em; font-size: 13px; text-transform: uppercase; }
+    h1 { margin: 8px 0 6px; font-size: 36px; }
+    .sub { color: #D9D3C7; font-size: 16px; }
+    .line { position: absolute; background: #102A43; border: 2px solid #7BA3C9; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .office { position: absolute; right: 36px; top: 196px; width: 320px; height: 320px; border-radius: 50%; background: #102A43; border: 3px solid #B08D57; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; box-sizing: border-box; }
+    h2 { margin: 0; font-size: 24px; }
+    .office h2 { font-size: 26px; line-height: 1.15; }
+    p { margin: 6px 12px 0; color: #D9D3C7; font-size: 15px; }
+    svg { position: absolute; inset: 0; }
+    .foot { position: absolute; left: 42px; bottom: 28px; color: #EFE6D6; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">Before</div>
+    <h1>Every request waits at one office</h1>
+    <div class="sub">CIBC's Retail and Commercial Banking lines, with mortgages and lines of credit.</div>
+    <svg viewBox="0 0 1100 760">
+      <path d="M250 210 C 420 120, 640 140, 800 250" stroke="#B08D57" stroke-width="3" fill="none"/>
+      <path d="M270 500 C 480 500, 620 450, 790 430" stroke="#B08D57" stroke-width="3" fill="none"/>
+      <path d="M500 300 C 620 310, 700 330, 800 350" stroke="#B08D57" stroke-width="3" fill="none"/>
+      <path d="M560 560 C 660 530, 720 490, 810 450" stroke="#B08D57" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="line" style="left: 48px; top: 190px; width: 210px; height: 150px;">
+      <h2>Retail Banking</h2><p>Deposits and accounts</p>
+    </div>
+    <div class="line" style="left: 48px; top: 430px; width: 230px; height: 150px;">
+      <h2>Commercial Banking</h2><p>Loans and facilities</p>
+    </div>
+    <div class="line" style="left: 340px; top: 250px; width: 160px; height: 120px;">
+      <h2>Mortgages</h2>
+    </div>
+    <div class="line" style="left: 330px; top: 500px; width: 230px; height: 120px;">
+      <h2 style="font-size: 22px;">Lines of credit</h2>
+    </div>
+    <div class="office">
+      <h2>Enterprise data office</h2>
+      <p>One queue builds every product</p>
+    </div>
+    <div class="foot">Demand grows with every line. The office grows only as fast as it can hire.</div>
+  </div>
+</body>
+</html>

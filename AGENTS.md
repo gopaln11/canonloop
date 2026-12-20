@@ -22,5 +22,5 @@ The living spec is the product. Agents under `agents/<domain>/` each write one s
 
 ## Writing
 
-Writing is a second stream. It does not use the video spec, the review gate, or the agents under `agents/`. Roles, files, and must-nots are in `writing/AGENTS.md`. A piece lives in `writing/pieces/<slug>/`. Save the current article under `sources/` before a rewrite. Do not copy a publisher page into the article. Do not commit the Decker training files.
+Writing is a second stream. It does not use the video spec, the review gate, or the agents under `agents/`. Roles, files, and must-nots are in `writing/AGENTS.md`. A piece lives in `writing/pieces/<slug>/`. Save the current article under `sources/` before a rewrite. Do not copy a publisher page into the article. Do not stack outside names in one paragraph. A name may appear at most four times before Sources. Do not commit the Decker training files. Run `writing/validate.ts` through the writing tests before calling a draft done.
 
