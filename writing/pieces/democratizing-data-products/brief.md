@@ -4,7 +4,7 @@ Slug: `democratizing-data-products`
 
 ## Thoughts
 
-The first blog told how a large enterprise moved data product creation from one central build team to domain teams on a paved path. The first version used oil and a refinery as the picture. That picture is gone. The causeway rewrite is saved as `sources/article-v3-causeway.md`. The current article uses that crossing only as context, then stays with the technical names.
+The first blog told how a large enterprise moved data product creation from one central build team to domain teams on a paved path. The first version used oil and a refinery as the picture. That picture is gone. The causeway rewrite is saved as `sources/article-v3-causeway.md`. The technical draft is saved as `sources/article-v4-technical.md`. The current article is a strategy piece for enterprise teams that want to federate development and democratize data product creation. The crossing is context only.
 
 ## Listener
 
