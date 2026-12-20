@@ -61,7 +61,7 @@ HyperFrames is Apache 2.0, with no per-render fee. That is the right master for 
 
 ## Writing
 
-Writing is a second stream in this repo. It does not use the video spec or the review gate. A piece lives in `writing/pieces/<slug>/`: a brief, the source notes, a Decker Grid, and the article. Pictures the page shows are in `public/writing/<slug>/`. Open `/writing` to read the first piece, a rewrite of the data-product article that carries one causeway crossing from the first line to the last.
+Writing is a second stream in this repo. It does not use the video spec or the review gate. A piece lives in `writing/pieces/<slug>/`: a brief, the source notes, a Decker Grid, and the article. Pictures the page shows are in `public/writing/<slug>/`. Open `/writing/democratizing-data-products/read` to read the current article. The studio page at `/writing/democratizing-data-products` keeps the grid and the saved drafts.
 
 The Decker training files are guidelines for that grid. They are not stored in the repository.
 

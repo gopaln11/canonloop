@@ -1,26 +1,26 @@
 **Opening SHARP**
 
-An enterprise does not lack data. It lacks enough trusted data products for the work the organization runs. One central team cannot build them all. The ferry and the causeway are only the context.
+The organization needs trusted data products. Domain teams know the data. One central team cannot hold that knowledge, or that capacity, for every group.
 
 **Point of View**
 
-You can federate data product creation and still give the organization products it can trust and support.
+Domain teams can build and support their own data products, when leadership, the domains, governance, architecture, and the platform share the work.
 
 **General Action Step**
 
-Federate one domain first.
+Certify one domain to build on the paved path.
 
 **Benefit**
 
-The organization waits less.
+The organization gets a product from the team that knows the data.
 
 **Key Point 1**
 
-Leadership names the split.
+Buy-in comes before tools.
 
-- Sponsorship before tools
-- Domain owns the product
-- Center owns the platform
+- Leadership gives the mandate
+- Domains own the products
+- Four roles pass the work around
 
 **Key Point 2**
 
@@ -32,15 +32,15 @@ Catalogs make sharing safe.
 
 **Key Point 3**
 
-One path serves every domain.
+One paved path serves every domain.
 
-- Curriculum before rollout
-- Workspaces and data factory
-- Support from day one
+- Curriculum before a wider rollout
+- Workspaces, orchestration, and the data factory
+- Support, monitoring, and bitemporal views
 
 **Point of View**
 
-You can federate data product creation and still give the organization products it can trust and support.
+Domain teams can build and support their own data products, when leadership, the domains, governance, architecture, and the platform share the work.
 
 **Specific Action Step**
 
@@ -52,4 +52,4 @@ A second domain can publish.
 
 **Closing SHARP**
 
-The center still runs the platform. The domain builds the product, publishes it, and supports it. The organization gets the product without one build queue.
+The center still runs the platform. The domain builds the product, publishes it, and supports it. Capacity grows with every certified team, and the domain knowledge stays with the team that has it.

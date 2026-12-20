@@ -5,7 +5,7 @@ import test from "node:test";
 
 const piece = path.join(process.cwd(), "writing", "pieces", "democratizing-data-products");
 
-test("the rewrite carries the causeway and drops the refinery", async () => {
+test("the article starts from the first version and drops the refinery", async () => {
   const article = await readFile(path.join(piece, "article.md"), "utf8");
   const grid = await readFile(path.join(piece, "grid.md"), "utf8");
   const first = await readFile(path.join(piece, "sources", "article-v1.md"), "utf8");
@@ -14,12 +14,12 @@ test("the rewrite carries the causeway and drops the refinery", async () => {
   assert.match(saved, /causeway/i);
   const technical = await readFile(path.join(piece, "sources", "article-v4-technical.md"), "utf8");
   assert.match(technical, /Domain teams can build/);
-  assert.match(article, /federate/i);
-  assert.match(article, /democratize/i);
+  assert.match(article, /^# Domain teams can build their own data products/m);
+  assert.match(article, /domain knowledge/i);
   assert.match(article, /source-aligned/i);
   assert.match(article, /bitemporal/i);
-  assert.match(article, /four-roles\.svg/);
-  assert.doesNotMatch(article, /oil|refinery|refineries|crude/i);
+  assert.match(article, /images\/03-operating-model-loop\.png/);
+  assert.doesNotMatch(article, /oil|refinery|refineries|crude|ferry|causeway/i);
   assert.doesNotMatch(article, /[—–]/);
   const order = [
     "Opening SHARP",

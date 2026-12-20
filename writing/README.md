@@ -15,4 +15,4 @@ A piece starts from thoughts and reference materials. The Decker Grid is the spi
 
 Pictures the page shows live under `public/writing/<slug>/`.
 
-The first piece is `pieces/democratizing-data-products`. Open `/writing` on the studio.
+The first piece is `pieces/democratizing-data-products`. Open `/writing/democratizing-data-products/read` on the studio to read the current article.

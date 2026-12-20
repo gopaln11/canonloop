@@ -40,9 +40,16 @@ export function WritingBody({ markdown }: { markdown: string }) {
         const image = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(lines[0] ?? "");
         if (image && lines.length === 1) {
           return (
-            <figure key={index} className="overflow-hidden border border-border">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image[2]} alt={image[1]} className="h-auto w-full" />
+            <figure key={index} className="overflow-hidden border border-border bg-card">
+              <a href={image[2]} target="_blank" rel="noreferrer" className="block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={image[2]} alt={image[1]} className="h-auto w-full" />
+              </a>
+              {image[1] ? (
+                <figcaption className="border-t border-border px-3 py-2 text-sm leading-snug text-muted-foreground">
+                  {image[1]}
+                </figcaption>
+              ) : null}
             </figure>
           );
         }

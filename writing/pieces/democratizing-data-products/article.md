@@ -1,64 +1,85 @@
-# Federate development so the organization can get the data products it needs
+# Domain teams can build their own data products
 
-*A strategy for enterprise teams that want to democratize data product creation without giving up standards, support, or control.*
+*Leadership, domains, governance, architecture, and the platform share the work. Domain teams build and support the products. The center keeps the path.*
 
-![A single car on a long causeway crossing a calm lake toward the far shore.](/writing/democratizing-data-products/cover.jpg)
+Democratizing data product creation is a collaborative effort. It needs buy-in from leadership, from the domains, and from the teams that govern, design, and run the platform. The aim is practical. The organization needs trusted data products, and the teams that know the data should be able to build and support them.
 
-An enterprise does not lack data. It lacks enough trusted data products for the decisions, reports, and operations the organization actually runs. For years, one central team turned raw data into those products. The picture is a ferry and a causeway. The ferry is the central team. The causeway is a shared path other teams can use. That picture is only the context. The strategy below uses the technical names.
+## A central team was the right start
 
-The constraint is capacity. A central team grows only as fast as it can hire. The need for data products grows with every domain. The teams that know the source data best wait for a team that knows it less well. In 2019, Zhamak Dehghani wrote that a central lake team does not scale when sources and consumers multiply. A federation strategy moves creation to the domains and puts a self-serve platform under them. Democratizing the work means more teams can build. It does not mean every team invents its own platform.
+Early on, the skills were rare. Parallel-processing frameworks and the data lakes built on them needed specialists who were hard to hire and slow to train. A single central team pooled that talent and got the first analytics and AI solutions out. That was the right call at the time.
 
-## Decide what stays central and what moves to the domain
+## The limit is capacity and domain knowledge
 
-Federated development splits the work on purpose. The domain owns the data product: the need, the build, the support, and the publication. The center owns the platform, the standards, and the teaching. If the center keeps every build, the queue remains. If the domain builds with no shared path, the organization gets products it cannot trust or support.
+The tools got better. Assisted development moved to the center of the work, and building a pipeline needed a rare skill set less and less. Demand did not slow down. Every group wanted data products.
 
-The strategy has four moves, in this order. Assemble leadership and buy in sponsorship. Name the roles. Teach a curriculum before a wide rollout. Pave one reusable path, with catalogs, workspaces, a data factory, and support. A team that skips the first three moves and buys tools will federate the backlog, not the capability.
+A central team has one kind of capacity: its own. Requests grow with every group it serves, while the team grows only as fast as it can hire. Capacity is only half the limit. The other half is domain knowledge. Business teams understand their data best. A central team understands that data less well, and it cannot hold the detail of every domain. Building each product for those teams leaves the knowledge where it started. The teams that know the domain need to be able to build and support the product themselves, on a path the center maintains.
 
-## Assemble leadership and name the roles
+In 2019, Zhamak Dehghani argued that a monolithic data lake owned by one specialized team does not scale with the number of sources and consumers. Her answer, data mesh, moved ownership to the domains and put a self-serve platform underneath them.
 
-Start with sponsorship, not a tool purchase. Leadership committees give the work a mandate and keep it tied to the business. Each domain names a business owner and a data owner, so one leader is accountable for that domain's data. A data governance role keeps definitions and quality rules day to day. An operating-model workstream brings together groups that have never had to agree on how data work gets done.
+![Before and after. On the left, every group queues at one central data team. On the right, domain teams build and support products on a shared paved path.](images/02-central-vs-federated.png)
 
-Four roles pass the work around. A consumer looks for a trusted data product and, if one exists, uses it without filing a request. If none exists, the owner of that domain decides whether the gap is worth filling. A creator builds the product to the shared standards, supports it, and publishes it. The platform provider supplies the tools, the policy, and the support. Owners drive demand. Creators manage supply. That loop is how the organization gets products without sending every request back to one team.
+## From central builder to platform provider
 
-![Four roles in a line: consumer, owner, creator, and platform provider.](/writing/democratizing-data-products/four-roles.svg)
+Enterprise data organizations tend to respond the same way. They mature into centers of excellence. They stop being the only builders and start vending platforms: a lake in the box that a group can request and use, with a paved path to follow.
 
-Name two creator roles, so the federation has a clear split of work. A Data Product Creator is accountable for the data products a business domain needs. Most do this part time, from business-aligned IT. An Enterprise Data Product Creator is a full-time specialist for complex or cross-domain work. Simple, local work stays in the domain. Complex or cross-cutting work goes to the specialist. A data steward keeps the definitions. Domain teams can then build and support their own products. The organization still has one place for the work that crosses domains.
+A paved path settles the questions that have one right answer, so teams spend their time on the ones that do not. A team may still work off the path. The path is the supported way, and it is faster because those choices are already made.
 
-## Teach the path before you widen who can build
+## Start with buy-in, not tools
 
-A platform nobody knows how to use is only a cost. Write the curriculum before the rollout. Cover the life of a data product in four phases: define and plan, implement, deploy, and operate. For each phase, name one paved path of technologies. Write the lessons for the way teams work now, including coding assistants.
+We did not start with technology. We started with sponsorship, and the work stayed collaborative.
 
-Train in cohorts. Start with a pilot of experienced engineers. Then run larger cohorts. Each cohort needs a readiness check, a hands-on week in a training environment, and a capstone that shows the team can build on the path. Badges add up to a certification. Certify people before you ask a domain to support what it builds. Democratizing creation without that proof moves the queue. It does not remove it.
+Leadership committees gave the work a mandate and kept it connected to the business. Business owners and data owners gave each domain one accountable leader. A data governance role looked after definitions and quality rules day to day. An operating-model workstream lined up groups that had never had to agree on how data work gets done. Platform engineers, data engineers, product managers, governance specialists, architecture, and operations all had a part. No one team could set this alone.
 
-## Put governance and architecture on the catalogs
+The model that came out of it has four roles: consumers, owners, creators, and platform providers. They pass work around a loop. A consumer looks for a trusted product and, if one exists, uses it without asking anyone. If not, the owner of that domain decides whether the gap is worth filling. A creator builds the product to shared standards and publishes it. The platform provider supplies the tools, policy, and support that make every step possible. Each product a creator publishes is one more thing the next consumer can find alone. That is how access scales past the size of the team answering requests.
 
-Federation fails when a team builds a product no other team can find or trust. Data governance and architecture define the catalogs together. Source-aligned catalogs describe data as the source system records it. Domain-aligned catalogs describe the data products a domain owns and shares. A team owns its product. Another team finds that product, reads the data contract, and uses it. Definitions, quality rules, and the contract travel with the product.
+![The operating model is a loop of four roles: consumers, owners, creators, and platform providers.](images/03-operating-model-loop.png)
 
-![Two catalogs side by side: a source-aligned catalog and a domain-aligned catalog.](/writing/democratizing-data-products/catalogs.svg)
+Two creator roles carry the build. A Data Product Creator is accountable for the data products a business domain needs. Most do this part time, from business-aligned IT. An Enterprise Data Product Creator is a full-time specialist for complex or cross-domain work. Simple, local work stays in the domain. Complex or cross-cutting work goes to the specialist. Owners drive demand. Creators manage supply. A data steward keeps the definitions.
 
-Guidelines say what good looks like. Governance says who decides. Guardrails stop the mistakes a guideline only warns about. Put those three rules on the path, so a domain does not invent its own controls for each product. Sharing then serves the organization, not only the team that built the product.
+## Teach the path before a wider rollout
 
-## Pave one reusable path
+A platform nobody knows how to use is only a cost. A separate workstream built a curriculum.
 
-The paved path is the strategy's reusable framework. Platform engineers, data engineers, product managers, governance specialists, and operations teams build it over years of use. It settles the questions that have one right answer. A domain team spends its time on the questions that do not. A team may still build off the path. The path is the supported way, and it is faster because the hard choices are already made.
+It covers the life of a data product in four phases: define and plan, implement, deploy, and operate. For each phase, it names one paved path of technologies. The curriculum was written when coding assistants were already in use, so the lessons assume that help.
 
-The platform team and the advanced data engineering team build the platform products and the reusable components. They vend engineering workspaces and analytical workspaces, so a domain can start with the access it needs. They provide the orchestration engines. Airflow on Astro schedules the work, and one pipeline can wait for another team's pipeline without a manual hand-off. They provide monitoring and alerting dashboards, tied to the service level the product promised. A federated product that cannot be supported is not finished.
+Platform engineers, data engineers, product managers, governance specialists, and operations and support teams then built the tools and the shared skills that make the curriculum real. It took years of learning and unlearning. A lot of what a central team knows is habit, and habit does not travel well to many teams.
 
-![Three platform products: workspaces, orchestration, and monitoring with alerting.](/writing/democratizing-data-products/platform.svg)
+## Governance and architecture define the catalogs
 
-## Give every domain the same data factory
+Data governance and architecture work together on the catalogs. They define source-aligned catalogs, which describe data as the source system records it, and domain-aligned catalogs, which describe the data products a domain owns and shares. A team owns its product. Another team finds that product, reads the data contract, and uses it. Definitions, quality rules, and the contract travel with the product, so sharing does not depend on a private hand-off.
 
-The data factory is the shared route for onboarding and curating datasets of several flavors. The first step looks the same for every team, whether the source is a file, a database, or a feed the domain already runs. Ingestion, storage, curation, and publishing follow one pattern. That sameness is what lets many domains create products the organization can reuse.
+![Source-aligned and domain-aligned catalogs, defined by governance and architecture.](images/catalogs.png)
 
-Curation uses dbt frameworks that teams reuse rather than rewrite. Those frameworks build bitemporal views. One clock records when a fact was true. The other records when the firm stored that fact. Audit and regulatory review ask both questions. A bitemporal view answers both without a rebuild. A democratized product still has to stand up to that review.
+Guidelines say what good looks like. Governance says who decides. Guardrails stop the mistakes a guideline only warns about.
 
-![The data factory path: onboard, curate with dbt, keep a bitemporal view, and publish.](/writing/democratizing-data-products/data-factory.svg)
+## The paved path
 
-## What the organization gets
+The paved path is a reusable framework, built with that shared expertise over years. Here is what a creator gets, in the order they meet it.
 
-A certified creator in a domain can request a workspace, take a dataset through the data factory, curate it with the shared dbt framework, publish the product to the domain catalog, and support it with the monitoring the platform already runs. The central team does not disappear. It runs the platform, keeps the standards, and teaches. The organization gets data products from the domains that know the need, on a path the enterprise can support.
+1. **Workspaces.** One request vends an engineering workspace or an analytical workspace, with the access a team needs to start. A Databricks workspace is the engineering form of that lake in the box.
+2. **Orchestration.** Airflow on Astro schedules the work. Plugins handle dependencies across deployments, so one team's pipeline can wait for another's without a manual hand-off.
+3. **A data factory.** One route onboards and curates datasets of several flavors, so the first step looks the same for every team.
+4. **Standard layers.** Ingestion, storage, curation, and publishing follow one pattern, wrapped in guidelines, governance, and guardrails.
+5. **Reusable curation frameworks.** dbt frameworks build bitemporal views, which track change along more than one time dimension. One clock records when something happened. The other records when it was stored. Regulators and auditors ask both questions, and a bitemporal record answers both without a rebuild.
+6. **Support from day one.** Standard operating procedures, monitoring dashboards, and alerting, built for demanding service levels. A product that cannot be supported is not finished.
 
-Federate one domain first. Give that domain an owner, a certified creator, a workspace, and a catalog entry. Then widen the rollout. The measure is not how many tools were bought. The measure is whether the organization can get a trusted data product without waiting on one build team.
+![The six parts of the paved path, from a workspace to support, with guidelines, governance, and guardrails around every step.](images/04-paved-path.png)
+
+None of these is clever on its own. The value is that they arrive together, already agreed with governance, architecture, and operations, so a team never has to pick between them.
+
+The platform team and the advanced data engineering team build these platform products and the reusable components behind them: the workspaces, the orchestration engines, and the monitoring and alerting dashboards.
+
+## Cohorts build the ability to do the work
+
+The last piece is people again. Training runs in cohorts. A pilot of experienced engineers came first. Larger cohorts followed. Each cohort gets a readiness check, a hands-on week in a training environment, and a capstone that shows the team can build on the path. People who pass are certified.
+
+![From curriculum and cohort to certification and a team that can build on the path.](images/05-curriculum-to-certification.png)
+
+Cohort after cohort, domain teams gain people who can build and support their own data products. Capacity no longer depends only on how fast the central team hires. It grows with every team that is certified. Domain knowledge stays with the team that has it.
+
+The central team has not gone away. It runs the platform, keeps the standards honest, and teaches. Domain teams are no longer waiting in a queue. They build what they need, support what they build, and spend their time on what the data tells them.
+
+That was the goal from the start. The organization gets trusted data products, built by the teams that know the domain, on a path the center can support.
 
 ## Source
 
