@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import test from "node:test";
+
+const piece = path.join(process.cwd(), "writing", "pieces", "democratizing-data-products");
+
+test("the rewrite carries the causeway and drops the refinery", async () => {
+  const article = await readFile(path.join(piece, "article.md"), "utf8");
+  const grid = await readFile(path.join(piece, "grid.md"), "utf8");
+  const first = await readFile(path.join(piece, "sources", "article-v1.md"), "utf8");
+  assert.match(first, /refinery/i);
+  assert.match(article, /causeway/i);
+  assert.match(article, /ferry/i);
+  assert.doesNotMatch(article, /oil|refinery|refineries|crude/i);
+  assert.doesNotMatch(article, /[—–]/);
+  const order = [
+    "Opening SHARP",
+    "Point of View",
+    "General Action Step",
+    "Benefit",
+    "Key Point 1",
+    "Key Point 2",
+    "Key Point 3",
+    "Point of View",
+    "Specific Action Step",
+    "Benefit",
+    "Closing SHARP",
+  ];
+  let cursor = 0;
+  for (const label of order) {
+    const at = grid.indexOf(`**${label}**`, cursor);
+    assert.ok(at >= 0, label);
+    cursor = at + label.length;
+  }
+});

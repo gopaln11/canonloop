@@ -7,7 +7,7 @@
     "build": "next build && node scripts/migrate.mjs",
     "start": "next start -H 127.0.0.1 -p 3847",
     "lint": "eslint",
-    "test": "tsx --test tests/pipeline.test.ts"
+    "test": "tsx --test tests/pipeline.test.ts tests/writing.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
