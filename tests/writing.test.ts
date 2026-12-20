@@ -80,3 +80,10 @@ test("the article starts from the first version and drops the refinery", async (
     cursor = at + label.length;
   }
 });
+
+test("the publication PDF is filed and served", async () => {
+  const filed = await readFile(path.join(process.cwd(), "publications", "democratizing-data-products", "democratize-data-product-creation.pdf"));
+  const served = await readFile(path.join(process.cwd(), "public", "publications", "democratize-data-product-creation.pdf"));
+  assert.equal(filed.subarray(0, 4).toString(), "%PDF");
+  assert.ok(filed.equals(served));
+});

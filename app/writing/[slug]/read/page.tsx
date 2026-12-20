@@ -32,6 +32,19 @@ async function ArticleRoute({ params }: { params: Promise<{ slug: string }> }) {
   return <ArticleView slug={slug} />;
 }
 
+async function PdfLink({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (slug !== "democratizing-data-products") return null;
+  return (
+    <>
+      {" · "}
+      <a href="/publications/democratize-data-product-creation.pdf" download="democratize-data-product-creation.pdf" className="text-primary">
+        Download the PDF
+      </a>
+    </>
+  );
+}
+
 export default function WritingReadPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
@@ -41,6 +54,9 @@ export default function WritingReadPage({ params }: { params: Promise<{ slug: st
           <Link href="/writing" className="text-primary">
             All pieces
           </Link>
+          <Suspense fallback={null}>
+            <PdfLink params={params} />
+          </Suspense>
         </p>
         <Suspense fallback={<p className="text-sm text-muted-foreground">Opening the article…</p>}>
           <ArticleRoute params={params} />
