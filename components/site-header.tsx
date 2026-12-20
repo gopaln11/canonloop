@@ -7,9 +7,12 @@ export function SiteHeader() {
         <Link href="/" className="font-display text-xl tracking-tight text-foreground">
           Canonloop
         </Link>
-        <nav className="flex items-center gap-5 text-sm text-muted-foreground">
+        <nav className="flex flex-wrap items-center justify-end gap-x-5 gap-y-1 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground">
             Bench
+          </Link>
+          <Link href="/writing" className="hover:text-foreground">
+            Writing
           </Link>
           <Link href="/agents" className="hover:text-foreground">
             Agents

@@ -38,6 +38,11 @@ export default function HomePage() {
               See the agents and the tools they should grow into
             </Link>
           </p>
+          <p className="mt-3 text-sm">
+            <Link href="/writing" className="text-primary">
+              Writing is a second stream: notes and references become a Decker Grid and an article
+            </Link>
+          </p>
         </section>
         <section>
           <div className="mb-3 flex items-baseline justify-between">

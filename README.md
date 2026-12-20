@@ -59,6 +59,12 @@ npx hyperframes render
 
 HyperFrames is Apache 2.0, with no per-render fee. That is the right master for a channel you plan to monetize, because you own the file and the same spec renders the same frames. License the voice and the music before you upload. The scene list ships with no music bed. Artlist and Epidemic Sound are the beds that clear YouTube Content ID. A HeyGen avatar or an ElevenLabs voice belongs on a commercial plan, and only after the spec is locked.
 
+## Writing
+
+Writing is a second stream in this repo. It does not use the video spec or the review gate. A piece lives in `writing/pieces/<slug>/`: a brief, the source notes, a Decker Grid, and the article. Pictures the page shows are in `public/writing/<slug>/`. Open `/writing` to read the first piece, a rewrite of the data-product article that carries one causeway crossing from the first line to the last.
+
+The Decker training files are guidelines for that grid. They are not stored in the repository.
+
 ## Add an agent
 
 See `agents/README.md`. New work belongs in a domain folder, with a single write section, and a line in the bench only if it has a place in the order.
