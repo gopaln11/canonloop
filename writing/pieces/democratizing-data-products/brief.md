@@ -16,12 +16,12 @@ Show that domain teams can build and support their own data products, when leade
 
 ## Picture
 
-The before-and-after picture now names banking lines of business from published industry maps, and the after side uses a shared-street analogy. The four roles, the catalogs, the paved path, and the certification flow stay. The oil refinery is gone. The ferry and causeway explanation is gone.
+The pictures use one industry case, CIBC's Retail and Commercial Banking lines. Before and after are separate pictures. The lake-in-the-box path, the catalogs, the four roles, and certification use the same navy and bronze shapes. The oil refinery is gone. The ferry and causeway explanation is gone.
 
 ## What stayed out
 
 - Cohort dates and quality targets. Those figures were drafts and were not cleared.
-- Internal business-unit codes. The banking line names in the article are industry examples from published maps, not this organization’s units.
+- Internal business-unit codes. The article quotes industry cases and uses CIBC's lines in the pictures.
 - Internal site addresses, ticket keys, and people's names.
 - The company name, and the lake and crossing names used at work.
 - The oil and refinery comparison, including the quotes that carried it.
