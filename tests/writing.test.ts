@@ -14,16 +14,18 @@ test("the article starts from the first version and drops the refinery", async (
   assert.match(saved, /causeway/i);
   const technical = await readFile(path.join(piece, "sources", "article-v4-technical.md"), "utf8");
   assert.match(technical, /Domain teams can build/);
-  assert.match(article, /^# Domain teams can build their own data products/m);
+  assert.match(article, /^# Democratize data product creation through domain teams/m);
+  assert.match(article, /A strategy for enterprise teams to federated data product creation without giving up standards, support, or control\./);
   assert.match(article, /domain knowledge/i);
   assert.match(article, /source-aligned/i);
   assert.match(article, /bitemporal/i);
-  assert.match(article, /images\/02-banking-lines\.png/);
+  assert.match(article, /images\/02-before-cibc\.png/);
+  assert.match(article, /images\/02-after-cibc\.png/);
   assert.match(article, /images\/03-operating-model-loop\.png/);
-  assert.match(article, /consumer banking/i);
+  assert.match(article, /Retail Banking/);
   assert.match(article, /ten cohorts/i);
   assert.match(article, /Data Product Life Cycle/);
-  assert.doesNotMatch(article, /Group 1|oil|refinery|refineries|crude|ferry|causeway/i);
+  assert.doesNotMatch(article, /Published industry maps|internal unit names|Group 1|oil|refinery|refineries|crude|ferry|causeway/i);
   assert.doesNotMatch(article, /[—–]/);
   const order = [
     "Opening SHARP",

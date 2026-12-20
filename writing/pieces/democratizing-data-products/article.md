@@ -1,18 +1,22 @@
-# Domain teams can build their own data products
+# Democratize data product creation through domain teams
 
-*Leadership, domains, governance, architecture, and the platform share the work. Domain teams build and support the products. The center keeps the path.*
+*A strategy for enterprise teams to federated data product creation without giving up standards, support, or control.*
 
 ## Context
 
-Democratizing data product creation is a collaborative effort. It needs buy-in from leadership, from the domains, and from the teams that govern, design, and run the platform. The aim is practical. The organization needs trusted data products, and the teams that know the data should be able to build and support them.
+Democratizing data product creation is a collaborative effort. It needs buy-in from leadership, from the domains, and from the teams that govern, design, and run the platform. The aim is practical. The organization needs trusted data products, and the teams that know the data should be able to build and support them, without giving up standards, support, or control.
 
 A central team was the right start. Early on, the skills were rare. Parallel-processing frameworks and the data lakes built on them needed specialists who were hard to hire and slow to train. A single central team pooled that talent and got the first analytics and AI solutions out.
 
 The limit later was capacity and domain knowledge. The tools got better, and building a pipeline needed a rare skill set less and less. Demand did not slow down. A central team grows only as fast as it can hire. Business teams understand their data best. A central team cannot hold the detail of every line.
 
-In a bank, that detail sits in the lines of business. Published industry maps name lines such as consumer banking, cards, loans and deposits, corporate banking, trade banking, and treasury. CIBC has described deposit and loan data coming from Retail and Commercial Banking, and source data for mortgages, lines of credit, and loans. JPMorgan Chase has described data products aligned to its lines of business. Those names are industry examples. They are not this organization’s internal unit names.
+Banks have described the same shape. JPMorgan Chase wrote that the firm "is comprised of multiple lines of business (LOBs) and corporate functions (CFs) that span the organization." CIBC described "deposit and loan data produced by different systems across Retail and Commercial Banking LOBs," and source data for mortgages, lines of credit, and loans. ANZ's Institutional Division wrote that domain teams can "respond more quickly to business needs, creating and iterating on data products without relying on a centralized bottleneck."
 
-![Before and after. Above, six banking lines wait at one central records desk. Below, each line keeps its own counter on a shared street.](images/02-banking-lines.png)
+The pictures use one of those cases: CIBC's Retail and Commercial Banking lines, with mortgages and lines of credit beside them.
+
+![Before. Retail Banking, Commercial Banking, mortgages, and lines of credit all wait on one central team.](images/02-before-cibc.png)
+
+![After. The same CIBC lines keep their own products on a shared path the center maintains.](images/02-after-cibc.png)
 
 In 2019, Zhamak Dehghani argued that a monolithic data lake owned by one specialized team does not scale with the number of sources and consumers. Her answer, data mesh, moved ownership to the domains and put a self-serve platform underneath them.
 
@@ -22,6 +26,8 @@ The response was a platform, and a path, rather than a larger queue. The central
 
 A paved path settles the questions that have one right answer, so teams spend their time on the ones that do not. A team may still work off the path. The path is the supported way, and it is faster because those choices are already made.
 
+ANZ put the ownership point plainly: "Domain ownership recognizes that the teams generating the data have the deepest understanding of it and are therefore best suited to manage, govern, and share it effectively."
+
 That path did not arrive as a tool purchase. It came from a sequence of shared work: leadership and sponsorship, workstreams, curriculum and certification, vending, and a standing collaboration on standards and ownership.
 
 ## Aligning leadership and sponsorship
@@ -29,6 +35,8 @@ That path did not arrive as a tool purchase. It came from a sequence of shared w
 We did not start with technology. We started with sponsorship.
 
 Leadership committees gave the work a mandate and kept it connected to the business. Business owners and data owners gave each domain one accountable leader. Data governance worked as the liaison. With leadership and the sponsors, governance brought people into the vision and into ownership: who owns the product, who keeps the definitions, and who answers when the product is used.
+
+Capital One described the same duty: "each business domain is responsible for hosting, preparing and serving its data to its own domain and larger audience."
 
 Architecture sat in that conversation from the start. A domain cannot own a product the platform cannot run, and a platform cannot serve a domain whose owner is unnamed.
 
@@ -54,6 +62,8 @@ Certification is the proof. A person who passes can build on the path and suppor
 
 Architecture and the platform team collaborate on the platform product picks. They choose the workspace, the orchestration, and the support tools a line will actually receive. A pick that architecture cannot defend, or that the platform cannot operate, does not go on the path.
 
+Capital One described the platform side of that bargain: "Self-serve data infrastructure as a platform enables the domain teams to easily own their data products by creating a high-level abstraction of infrastructure that removes the complexity and friction of provisioning and managing the lifecycle of data products."
+
 A creator then meets the path in order.
 
 1. **Workspaces.** One request vends an engineering workspace or an analytical workspace, with the access a team needs to start. A Databricks workspace is the engineering form of that lake in the box.
@@ -61,7 +71,7 @@ A creator then meets the path in order.
 3. **A data factory.** One route onboards and curates datasets of several flavors, so the first step looks the same for every team.
 4. **Support from day one.** Standard operating procedures, monitoring dashboards, and alerting, built for demanding service levels. A product that cannot be supported is not finished.
 
-![The six parts of the paved path, from a workspace to support, with guidelines, governance, and guardrails around every step.](images/04-paved-path.png)
+![A lake in the box, then orchestration, the data factory, standard layers, curation frameworks, and support.](images/04-paved-path.png)
 
 Architecture and the advanced data engineering team build the reusable frameworks behind that path. They containerize the components, so a run is deterministic: the same inputs, the same container, and the same result. A line does not rebuild the engine for each product.
 
@@ -73,7 +83,7 @@ The standard layer is the shared pattern for ingestion, storage, curation, and p
 
 The curation layer is the reusable framework on top of that pattern. dbt frameworks build bitemporal views, which track change along more than one time dimension. One clock records when something happened. The other records when it was stored. Regulators and auditors ask both questions, and a bitemporal record answers both without a rebuild.
 
-Data governance works with architecture on the catalog definition. They define source-aligned catalogs, which describe data as the source system records it, and domain-aligned catalogs, which describe the data products a domain owns and shares. A team owns its product. Another team finds that product, reads the data contract, and uses it. Definitions, quality rules, and the contract travel with the product.
+Data governance works with architecture on the catalog definition. They define source-aligned catalogs, which describe data as the source system records it, and domain-aligned catalogs, which describe the data products a domain owns and shares. CIBC's rule fits that split: "Source-aligned data products must be owned by a team that originates the data." A team owns its product. Another team finds that product, reads the data contract, and uses it. Definitions, quality rules, and the contract travel with the product.
 
 ![Source-aligned and domain-aligned catalogs, defined by governance and architecture.](images/catalogs.png)
 
@@ -97,8 +107,10 @@ That is the next form of the same goal. The organization gets trusted data produ
 
 Zhamak Dehghani, [How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh](https://martinfowler.com/articles/data-monolith-to-mesh.html), 20 May 2019.
 
-Boston Consulting Group, [Federated Data Governance Model](https://media-publications.bcg.com/Federated-Data-Governance-Model.pdf). The financial-institution domain map names consumer banking, cards, loans and deposits, corporate banking, trade banking, and treasury.
+JPMorgan Chase, [How JPMorgan Chase built a data mesh architecture](https://aws.amazon.com/blogs/big-data/how-jpmorgan-chase-built-a-data-mesh-architecture-to-drive-significant-value-to-enhance-their-enterprise-data-platform/), AWS Big Data Blog, 5 May 2021.
 
-CIBC, [Evolving Data Strategy at Major Canadian Bank](https://dzone.com/articles/evolving-data-strategy-at-a-major-canadian-bank), DZone, 28 July 2023. The article names Retail and Commercial Banking, and source data for mortgages, lines of credit, and loans.
+CIBC, [Evolving Data Strategy at Major Canadian Bank](https://dzone.com/articles/evolving-data-strategy-at-a-major-canadian-bank), DZone, 28 July 2023.
 
-JPMorgan Chase, [How JPMorgan Chase built a data mesh architecture](https://aws.amazon.com/blogs/big-data/how-jpmorgan-chase-built-a-data-mesh-architecture-to-drive-significant-value-to-enhance-their-enterprise-data-platform/), AWS Big Data Blog, 5 May 2021. The article describes data products across the bank’s lines of business.
+ANZ Institutional Division, [How ANZ Institutional Division built a federated data platform](https://aws.amazon.com/blogs/big-data/how-anz-institutional-division-built-a-federated-data-platform-to-enable-their-domain-teams-to-build-data-products-to-support-business-outcomes/), AWS Big Data Blog, 4 December 2024.
+
+Capital One, [Introducing data mesh 2.0: A new era of data governance](https://www.capitalone.com/tech/cloud/data-mesh-for-data-governance/), 25 January 2024.

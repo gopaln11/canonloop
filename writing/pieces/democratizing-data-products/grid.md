@@ -1,6 +1,6 @@
 **Opening SHARP**
 
-A bank’s lines of business know their own data. One central team cannot hold that knowledge, or that capacity, for consumer banking, cards, loans, and the other lines at once.
+A bank’s lines of business know their own data. One central team cannot hold that knowledge, or that capacity, for Retail Banking, Commercial Banking, and the lines beside them.
 
 **Point of View**
 
