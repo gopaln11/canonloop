@@ -13,7 +13,17 @@ export type Piece = {
   technicalVersion: string;
   firstVersion: string;
   acceptedVersion: string;
+  reviewTracker: string;
+  reviewExchange: string;
 };
+
+async function readOptional(file: string): Promise<string> {
+  try {
+    return await readFile(file, "utf8");
+  } catch {
+    return "";
+  }
+}
 
 function safeSlug(slug: string): boolean {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
@@ -48,6 +58,10 @@ export async function readPiece(slug: string): Promise<Piece | null> {
       readFile(path.join(dir, "sources", "article-v1.md"), "utf8"),
       readFile(path.join(dir, "sources", "article-v8-cibc.md"), "utf8"),
     ]);
+    const [reviewTracker, reviewExchange] = await Promise.all([
+      readOptional(path.join(dir, "sources", "review-tracker.md")),
+      readOptional(path.join(dir, "sources", "review-kelly.md")),
+    ]);
     return {
       slug,
       title: titleOf(article, slug),
@@ -58,6 +72,8 @@ export async function readPiece(slug: string): Promise<Piece | null> {
       savedVersion,
       firstVersion,
       acceptedVersion,
+      reviewTracker,
+      reviewExchange,
     };
   } catch {
     return null;

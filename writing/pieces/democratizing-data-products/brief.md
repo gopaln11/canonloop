@@ -22,7 +22,7 @@ The pictures use one industry case, CIBC's Retail and Commercial Banking lines. 
 
 - Cohort dates and quality targets. Those figures were drafts and were not cleared.
 - Internal business-unit codes. The article quotes industry cases and uses CIBC's lines in the pictures.
-- Internal site addresses, ticket keys, and people's names.
+- Internal site addresses, ticket keys, and people's names. The review from Kelly stays in sources. It is not written into the article.
 - The company name, and the lake and crossing names used at work.
 - The oil and refinery comparison, including the quotes that carried it.
 - The ferry and causeway explanation.
@@ -46,6 +46,8 @@ The pictures use one industry case, CIBC's Retail and Commercial Banking lines. 
 - `sources/diagrams/02-banking-lines.html` is the source for the v7 picture. The current article does not use it.
 - `sources/images-v1/` holds the first version's diagrams.
 - `sources/notes.md` is the short fact list used for the rewrite.
+- `sources/review-kelly.md` is Kelly's review of 24 December 2026, and Gopal's draft reply. The reply has not been sent.
+- `sources/review-tracker.md` tracks her questions, the draft answers, and what the article does not yet say.
 - The attached talk is a Decker practice story about coaching a youth team. It is a model of an opening story. It is not part of this article, and the recording is not stored here.
 
 ## Pictures

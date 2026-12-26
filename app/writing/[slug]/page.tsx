@@ -24,6 +24,28 @@ async function PieceView({ slug }: { slug: string }) {
           <WritingBody markdown={piece.brief} />
         </div>
       </section>
+      {piece.reviewTracker ? (
+        <section>
+          <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Review tracker</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Filed for a later pass. The article is unchanged, and the draft reply has not been sent.
+          </p>
+          <div className="mt-4">
+            <WritingBody markdown={piece.reviewTracker} />
+          </div>
+        </section>
+      ) : null}
+      {piece.reviewExchange ? (
+        <section>
+          <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Review exchange</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Kept as filed. This is the review and the draft reply.
+          </p>
+          <div className="mt-4">
+            <WritingBody markdown={piece.reviewExchange} />
+          </div>
+        </section>
+      ) : null}
       <section>
         <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Decker Grid</p>
         <div className="mt-4">

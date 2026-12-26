@@ -9,7 +9,7 @@ A piece starts from thoughts and reference materials. The Decker Grid is the spi
 | File | What it holds |
 | --- | --- |
 | `brief.md` | Listener, objective, analogy, and what stayed out |
-| `sources/` | Saved drafts, notes, and the publisher style note |
+| `sources/` | Saved drafts, notes, the publisher style note, and review feedback |
 | `grid.md` | The Decker Grid, in the required order |
 | `article.md` | The blog |
 

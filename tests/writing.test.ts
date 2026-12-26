@@ -81,6 +81,21 @@ test("the article starts from the first version and drops the refinery", async (
   }
 });
 
+test("the review stays in sources and out of the article", async () => {
+  const exchange = await readFile(path.join(piece, "sources", "review-kelly.md"), "utf8");
+  const tracker = await readFile(path.join(piece, "sources", "review-tracker.md"), "utf8");
+  const article = await readFile(path.join(piece, "article.md"), "utf8");
+  assert.match(exchange, /Who should resolve competing definitions of the same business metric\?/);
+  assert.match(exchange, /Who should pay for products consumed across multiple domains\?/);
+  assert.match(exchange, /What would happen if a domain cannot maintain its published products\?/);
+  assert.match(exchange, /Who could validate if a product met the enterprise quality requirements\?/);
+  assert.match(exchange, /How are products retired when they are no longer useful\?/);
+  assert.match(exchange, /consumer catalogs/);
+  assert.match(exchange, /has not been sent/);
+  assert.match(tracker, /The current article is unchanged/);
+  assert.doesNotMatch(article, /Kelly|kelly\.nunez@|[redacted]/i);
+});
+
 test("the publication PDF is filed and served", async () => {
   const filed = await readFile(path.join(process.cwd(), "publications", "democratizing-data-products", "democratize-data-product-creation.pdf"));
   const served = await readFile(path.join(process.cwd(), "public", "publications", "democratize-data-product-creation.pdf"));
