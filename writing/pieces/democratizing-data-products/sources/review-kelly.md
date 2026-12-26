@@ -1,10 +1,10 @@
 # Review from Kelly
 
-Filed as received. The reply below is a draft. It has not been sent.
+Filed as received. The reply below is the finalized response. It has not been sent from this project.
 
 ## Kelly, 24 December 2026, 8:30 PM
 
-From: Kelly <[redacted]>
+From: Kelly
 
 Hi Gopal - I like the topic. The creation of Data Products has been a recurring topic but it's still hard for people to understand what they need to do. I like that you push for governance to help enable the platform and operating model, that accountability is key, and the relationship to AI is a strong one.
 
@@ -22,23 +22,22 @@ Thanks
 
 Kelly
 
-## Gopal's draft response
+## Gopal's finalized response
 
-Kelly,
+Hi Kelly,
 
-That's awesome glad to hear there is more interest in this topic.
-We need a village to get this federated development discipline adopted across the org. Definitely the buy in should be top down.
+That’s great to hear—I’m glad there’s strong interest in this topic. Adopting a federated development discipline across the organization really takes a village, and top-down buy-in is essential. In this model, the Enterprise Data Office (EDO) acts as an enabler, helping socialize and support business groups as they create and own their own data products.
 
-Enterprise data office Becomes the enablers assist and socialize orgs own data product creation.
+Here are my thoughts on your questions:
 
-1. Enterprise Data governance along with domain counterparts navigate through these complexities. Remember domain teams still publish the product in domain catalogs, which are then shall be consumed by consumer catalogs that spans across domains. Complex/advanced data products will still be managed by Enterprise Data office.
-2. Enterprise data office should own data products spanning across domains to support enterprise and executive business solutions.
-3. AI driven DPLC process is aimed at solving operational efficiency, enterprise teams own shared platform products for observability and monitoring to identify and self heal to improve efficiency. As enablers EDO operations offers plans for groups that needs operations support.
-4. Application to Domain catalog promotions comes with Data Quality rules gate, an ai driven DQ rules combined with custom rules generation that helps certify data products for domain readiness. EDO builds the tool sets
-5. As data products are organized in the domain catalog and owned by the business groups, we are solving the problem of segregating with transparent ownership. Life cycle management stays with domain groups. EDO helps with process that assists with audit.
+1. Resolving competing metric definitions: Enterprise Data Governance and domain counterparts resolve them together. Domain teams still publish products in their domain catalogs—which feed cross-domain consumer catalogs—while complex or advanced data products remain managed by the EDO.
+2. Paying for cross-domain products: Consumers of the product fund the initiative, while the EDO owns complex and advanced products that span across domains to support enterprise and executive business solutions.
+3. When a domain can’t maintain its published products: EDO Operations offers support plans for groups that need operational assistance. To keep operational overhead low in the first place, an AI-driven DPLC process and shared enterprise platform products provide observability, monitoring, and self-healing.
+4. Validating enterprise quality requirements: Automated Data Quality (DQ) gates—built by the EDO—validate products before promotion from the application layer to the domain catalog. These gates combine AI-driven DQ rules with custom rules to certify domain readiness.
+5. Retiring products that are no longer useful: Domain groups handle lifecycle management and retirement, while the EDO provides the process to support audits. Organizing data products in domain catalogs establishes clear, transparent business-group ownership.
 
-These are great questions. I would love to get into a call to discuss further on this topic. See how we should incorporate some of these ideas into the article.
+These are great questions, and I’d love to hop on a call to discuss them further and see how we should incorporate these ideas into the article.
 
 Thanks,
 
-Gopal.
+Gopal

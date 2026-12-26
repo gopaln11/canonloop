@@ -86,14 +86,15 @@ test("the review stays in sources and out of the article", async () => {
   const tracker = await readFile(path.join(piece, "sources", "review-tracker.md"), "utf8");
   const article = await readFile(path.join(piece, "article.md"), "utf8");
   assert.match(exchange, /Who should resolve competing definitions of the same business metric\?/);
-  assert.match(exchange, /Who should pay for products consumed across multiple domains\?/);
-  assert.match(exchange, /What would happen if a domain cannot maintain its published products\?/);
-  assert.match(exchange, /Who could validate if a product met the enterprise quality requirements\?/);
-  assert.match(exchange, /How are products retired when they are no longer useful\?/);
-  assert.match(exchange, /consumer catalogs/);
+  assert.match(exchange, /Consumers of the product fund the initiative/);
+  assert.match(exchange, /EDO Operations offers support plans/);
+  assert.match(exchange, /Automated Data Quality \(DQ\) gates/);
+  assert.match(exchange, /Domain groups handle lifecycle management and retirement/);
   assert.match(exchange, /has not been sent/);
+  assert.doesNotMatch(exchange, /@/);
   assert.match(tracker, /The current article is unchanged/);
-  assert.doesNotMatch(article, /Kelly|kelly\.nunez@|[redacted]/i);
+  assert.match(tracker, /consumers of the product fund the initiative/i);
+  assert.doesNotMatch(article, /@/);
 });
 
 test("the publication PDF is filed and served", async () => {

@@ -28,7 +28,7 @@ async function PieceView({ slug }: { slug: string }) {
         <section>
           <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Review tracker</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Filed for a later pass. The article is unchanged, and the draft reply has not been sent.
+            Filed for a later pass. The article is unchanged, and the finalized reply has not been sent.
           </p>
           <div className="mt-4">
             <WritingBody markdown={piece.reviewTracker} />
@@ -39,7 +39,7 @@ async function PieceView({ slug }: { slug: string }) {
         <section>
           <p className="font-mono text-xs tracking-[0.16em] text-primary uppercase">Review exchange</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Kept as filed. This is the review and the draft reply.
+            Kept as filed. This is the review and the finalized reply.
           </p>
           <div className="mt-4">
             <WritingBody markdown={piece.reviewExchange} />
